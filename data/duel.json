@@ -1,0 +1,273 @@
+{
+  "updated": "2026-12-03",
+  "note": {
+    "en": "Usual Dark War: Survival duel themes. The in-game Duel panel and your leader's mail always win.",
+    "ar": "مواضيع المبارزة المعتادة بـ Dark War: Survival. لوحة المبارزة باللعبة ورسائل قائدك هي المرجع."
+  },
+  "items": {
+    "gather": {
+      "icon": "gather",
+      "en": "Gathering (counts when troops return)",
+      "ar": "جمع الموارد (ينحسب لما ترجع القوات)"
+    },
+    "build_su": {
+      "icon": "hammer",
+      "en": "Construction speed-ups",
+      "ar": "مسرّعات البناء"
+    },
+    "research_su": {
+      "icon": "flask",
+      "en": "Research speed-ups",
+      "ar": "مسرّعات الأبحاث"
+    },
+    "wisdom": {
+      "icon": "medal",
+      "en": "Wisdom Medals",
+      "ar": "ميداليات الحكمة"
+    },
+    "radar": {
+      "icon": "radar",
+      "en": "Radar missions",
+      "ar": "مهام الرادار"
+    },
+    "hero_shard": {
+      "icon": "shard",
+      "en": "Hero shards",
+      "ar": "شظايا الأبطال"
+    },
+    "recruit": {
+      "icon": "ticket",
+      "en": "Recruit tickets",
+      "ar": "تذاكر التجنيد"
+    },
+    "train_su": {
+      "icon": "train",
+      "en": "Troop training speed-ups",
+      "ar": "مسرّعات تدريب القوات"
+    },
+    "core": {
+      "icon": "core",
+      "en": "Energy Cores",
+      "ar": "نوى الطاقة"
+    },
+    "gear_chest": {
+      "icon": "chest",
+      "en": "Hero equipment lucky chests",
+      "ar": "صناديق حظ معدات الأبطال"
+    },
+    "truck": {
+      "icon": "truck",
+      "en": "Truck tickets",
+      "ar": "تذاكر الشاحنات"
+    },
+    "shadow": {
+      "icon": "mask",
+      "en": "Shadow Operations tickets",
+      "ar": "تذاكر Shadow"
+    },
+    "stamina": {
+      "icon": "bolt",
+      "en": "Stamina",
+      "ar": "الستامينا"
+    },
+    "vehicle": {
+      "icon": "wrench",
+      "en": "Mod Vehicle materials",
+      "ar": "مواد تطوير المركبة"
+    },
+    "hero_res": {
+      "icon": "hero",
+      "en": "Hero EXP & skill books",
+      "ar": "خبرة الأبطال وكتب المهارات"
+    },
+    "gear": {
+      "icon": "gear",
+      "en": "Equipment materials",
+      "ar": "مواد المعدات"
+    },
+    "pet": {
+      "icon": "paw",
+      "en": "Pet resources",
+      "ar": "موارد الحيوانات الأليفة"
+    },
+    "kill": {
+      "icon": "swords",
+      "en": "Kill enemies with your alliance",
+      "ar": "قتل الأعداء ويا التحالف"
+    },
+    "heal": {
+      "icon": "heal",
+      "en": "Healing speed-ups",
+      "ar": "مسرّعات العلاج"
+    },
+    "shield": {
+      "icon": "shield",
+      "en": "Shields",
+      "ar": "الدروع"
+    },
+    "long_build": {
+      "icon": "clock",
+      "en": "Start your longest builds & research",
+      "ar": "ابدأ أطول بناء وأطول بحث"
+    },
+    "night_gather": {
+      "icon": "moon",
+      "en": "Send gathering marches tonight",
+      "ar": "دز الجمع الليلة"
+    },
+    "rest": {
+      "icon": "rest",
+      "en": "Nothing special: rest and plan",
+      "ar": "ما أكو شي خاص: ارتاح وخطط"
+    }
+  },
+  "days": [
+    {
+      "theme": {
+        "en": "Shelter development",
+        "ar": "تطوير الملجأ"
+      },
+      "use": [
+        "gather",
+        "build_su",
+        "research_su",
+        "wisdom"
+      ],
+      "keep": [
+        "build_su",
+        "research_su",
+        "wisdom",
+        "night_gather"
+      ],
+      "tip": {
+        "en": "Builds count when they finish, gathering when troops come home.",
+        "ar": "البناء ينحسب لما يخلص، والجمع لما ترجع القوات."
+      }
+    },
+    {
+      "theme": {
+        "en": "Hero development",
+        "ar": "تطوير الأبطال"
+      },
+      "use": [
+        "radar",
+        "hero_shard",
+        "recruit"
+      ],
+      "keep": [
+        "radar",
+        "hero_shard",
+        "recruit"
+      ],
+      "tip": {
+        "en": "Upgrade your main heroes first, then use tickets to top up points.",
+        "ar": "طوّر أبطالك الأساسيين أول شي، وبعدها استخدم التذاكر."
+      }
+    },
+    {
+      "theme": {
+        "en": "Troops & equipment",
+        "ar": "القوات والمعدات"
+      },
+      "use": [
+        "train_su",
+        "core",
+        "gear_chest",
+        "truck",
+        "shadow"
+      ],
+      "keep": [
+        "train_su",
+        "core",
+        "gear_chest",
+        "truck",
+        "shadow"
+      ],
+      "tip": {
+        "en": "Check how many points each chest gives before opening them all.",
+        "ar": "شوف شگد نقطة يعطي كل صندوق قبل ما تفتحهم كلهم."
+      }
+    },
+    {
+      "theme": {
+        "en": "Arms Expert (radar & vehicles)",
+        "ar": "خبير الأسلحة (رادار ومركبات)"
+      },
+      "use": [
+        "radar",
+        "stamina",
+        "vehicle"
+      ],
+      "keep": [
+        "radar",
+        "stamina",
+        "vehicle"
+      ],
+      "tip": {
+        "en": "Compare points per stamina and spend it where it scores most.",
+        "ar": "قارن النقاط لكل ستامينا واصرفها وين تعطي أكثر."
+      }
+    },
+    {
+      "theme": {
+        "en": "All-round development",
+        "ar": "تطوير شامل"
+      },
+      "use": [
+        "hero_res",
+        "research_su",
+        "gear",
+        "pet"
+      ],
+      "keep": [
+        "hero_res",
+        "gear",
+        "pet"
+      ],
+      "tip": {
+        "en": "Check your shield covers your offline time before logging off.",
+        "ar": "تأكد إن الدرع يغطي وقت غيابك قبل ما تطلع."
+      }
+    },
+    {
+      "theme": {
+        "en": "Kill Event (KE)",
+        "ar": "يوم القتل (KE)"
+      },
+      "use": [
+        "kill",
+        "heal",
+        "shield",
+        "truck",
+        "shadow"
+      ],
+      "keep": [
+        "heal",
+        "shield",
+        "truck",
+        "shadow"
+      ],
+      "tip": {
+        "en": "Not fighting? Shield up and bring every march home. Shields do not protect troops outside.",
+        "ar": "إذا ما تقاتل: شغّل الدرع ورجّع كل القوات. الدرع ما يحمي القوات اللي برّا."
+      }
+    },
+    {
+      "theme": {
+        "en": "Rest & prepare",
+        "ar": "راحة وتحضير"
+      },
+      "use": [
+        "long_build",
+        "night_gather"
+      ],
+      "keep": [
+        "rest"
+      ],
+      "tip": {
+        "en": "Time everything so it finishes or returns after Monday's reset.",
+        "ar": "وقّت كل شي حتى يخلص أو يرجع بعد ريست الإثنين."
+      }
+    }
+  ]
+}

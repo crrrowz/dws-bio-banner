@@ -24,7 +24,8 @@ That's it.
 
 - The bio is **very wide and short** (about **5.6 : 1**). Wide pictures fill it best.
 - Big shapes and strong colours look better than small details.
-- Want to reshape a picture first? Give an AI image tool the prompt in **[PROMPT.md](PROMPT.md)**.
+- **Best results:** ask an AI image tool for *pixel art on the 140 × 25 grid* with the prompt in **[PROMPT.md](PROMPT.md)**. Those images convert almost perfectly.
+- Using a photo? Keep **Auto enhance** on and use **Zoom** so the face or main shape fills the banner.
 
 ## Features
 

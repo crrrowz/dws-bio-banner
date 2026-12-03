@@ -83,7 +83,10 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 </style>
 <section class="panel ctl" aria-label="Settings">
   <h2 style="font-size:22px"><span data-i18n="set">Settings</span></h2>
-  <div class="row" id="posRow" hidden><label for="pos"><span data-i18n="pos">Crop position (top ↔ bottom)</span> <output id="posO">50%</output></label><input type="range" id="pos" min="0" max="100" value="50"><small><span data-i18n="posh">The image is taller than the bio field, so choose which part shows.</span></small></div>
+  <label class="chk"><input type="checkbox" id="au" checked> <span data-i18n="au">Auto enhance (fixes dark or dull photos)</span></label>
+  <div class="row" id="zRow" hidden><label for="zm"><span data-i18n="zm">Zoom on the subject</span> <output id="zmO">1.0×</output></label><input type="range" id="zm" min="1" max="4" step="0.05" value="1"><small><span data-i18n="zmh">The banner is tiny. Zoom in so the person or logo fills it.</span></small></div>
+  <div class="row" id="pxRow" hidden><label for="px"><span data-i18n="px2">Left ↔ right</span> <output id="pxO">50%</output></label><input type="range" id="px" min="0" max="100" value="50"></div>
+  <div class="row" id="pyRow" hidden><label for="py"><span data-i18n="py2">Up ↔ down</span> <output id="pyO">50%</output></label><input type="range" id="py" min="0" max="100" value="50"></div>
   <div class="row"><label for="br"><span data-i18n="br">Brightness</span> <output id="brO">0</output></label><input type="range" id="br" min="-1" max="1" step="0.05" value="0"></div>
   <div class="row"><label for="co"><span data-i18n="co">Contrast</span> <output id="coO">0.1</output></label><input type="range" id="co" min="-0.5" max="0.8" step="0.05" value="0.1"></div>
   <div class="row"><label for="sa"><span data-i18n="sa">Colour</span> <output id="saO">0.2</output></label><input type="range" id="sa" min="-1" max="1" step="0.05" value="0.2"></div>
@@ -134,7 +137,7 @@ sub:'حوّل أي صورة لبانر ملوّن بوصف حسابك بـ <b>Da
 prev:'شلون راح يطلع بالوصف',empty:'اختار صورة حتى تشوفها هنا',
 drop:'اسحب صورة هنا، أو اضغط حتى تختار، أو الصقها (Ctrl+V)',
 px:'البكسلات:',len:'طول الكود:',segs:'تغييرات اللون:',set:'الإعدادات',
-pos:'مكان القص (فوق ↔ جوه)',posh:'الصورة أطول من مربع الوصف، فاختار أي جزء منها يظهر.',
+au:'تحسين تلقائي (يصلّح الصور الغامقة أو الباهتة)',zm:'تقريب على الشخص أو الشعار',zmh:'البانر صغير جداً. قرّب حتى الشخص أو الشعار يملي البانر.',px2:'يمين ↔ يسار',py2:'فوق ↔ جوه',
 br:'الإضاءة',co:'التباين',sa:'قوة الألوان',st:'التفاصيل بالأماكن المزدحمة',
 sth:'أعلى = تفاصيل أكثر بالوجوه والحواف، وأقل بالخلفية.',sm:'نعّم الخلفيات المشوشة (ثلج، حبيبات)',
 adv:'متقدم',psz:'حجم البكسل',pszh:'9 هو المجرّب باللعبة. أصغر = صورة أدق بس كود أطول.',
@@ -184,6 +187,14 @@ function makeGrid(crop,W,H,o){
   const d=new Float32Array(W*H*3);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)for(let c=0;c<3;c++){let s=0;
     for(let dy=0;dy<f;dy++)for(let dx=0;dx<f;dx++)s+=big[((y*f+dy)*W*f+(x*f+dx))*3+c];d[(y*W+x)*3+c]=s/(f*f)}
+  if(o.auto){ // stretch luminance to the 1st–99th percentile, then lift dark images
+    const n=W*H,L=new Float32Array(n);for(let i=0;i<n;i++)L[i]=.3*d[i*3]+.59*d[i*3+1]+.11*d[i*3+2];
+    const s=Array.from(L).sort((a,b)=>a-b),lo=s[Math.floor(n*.01)],hi=s[Math.floor(n*.99)];
+    if(hi-lo>8){const k=255/(hi-lo);for(let i=0;i<d.length;i++)d[i]=cl((d[i]-lo)*k)}
+    let m=0;for(let i=0;i<n;i++)m+=.3*d[i*3]+.59*d[i*3+1]+.11*d[i*3+2];m=Math.max(.02,Math.min(.98,m/n/255));
+    const ag=Math.max(.55,Math.min(1.3,Math.log(.45)/Math.log(m)));
+    for(let i=0;i<d.length;i++)d[i]=255*Math.pow(d[i]/255,ag);
+  }
   const gam=Math.pow(2,-o.br*1.2),con=1+o.co,sat=1+o.sa;
   for(let i=0;i<d.length;i+=3){let r=Math.pow(d[i]/255,gam),g=Math.pow(d[i+1]/255,gam),b=Math.pow(d[i+2]/255,gam);
     const l=.3*r+.59*g+.11*b;r=l+(r-l)*sat;g=l+(g-l)*sat;b=l+(b-l)*sat;
@@ -240,18 +251,20 @@ function fit(g,w,cp,target){
 function layout(){
   const bw=+$('bw').value||1010,bh=+$('bh').value||185,px=.8*size;
   const W=Math.max(8,Math.floor(bw/px)),maxH=Math.max(2,Math.floor(bh/px));
-  let H=Math.max(1,Math.round(W*img.height/img.width));
-  const crop={x:0,y:0,w:img.width,h:img.height};let tall=false;
-  if(H>maxH){tall=true;H=maxH;const hh=img.width*H/W;crop.y=(img.height-hh)*(+$('pos').value/100);crop.h=hh}
-  return {W,H,crop,tall};
+  const fa=W/maxH,z=+$('zm').value||1;
+  const cw=Math.min(img.width,img.width/z),ch=Math.min(img.height,cw/fa);
+  const crop={x:(img.width-cw)*(+$('px').value/100),y:(img.height-ch)*(+$('py').value/100),w:cw,h:ch};
+  const H=Math.max(1,Math.min(maxH,Math.round(W*ch/cw)));
+  return {W,H,crop,canX:cw<img.width-1,canY:ch<img.height-1};
 }
 
 function run(){
-  ['br','co','sa','st','pos'].forEach(id=>$(id+'O').textContent=id==='pos'?$('pos').value+'%':$(id).value);
+  ['br','co','sa','st'].forEach(id=>$(id+'O').textContent=$(id).value);
+  $('zmO').textContent=(+$('zm').value).toFixed(1)+'×';$('pxO').textContent=$('px').value+'%';$('pyO').textContent=$('py').value+'%';
   const lim=Math.max(500,parseInt($('lim').value,10)||17400);$('limO').textContent=lim.toLocaleString('en-US');
   if(!img)return;
-  const L=layout();$('posRow').hidden=!L.tall;
-  const g=makeGrid(L.crop,L.W,L.H,{smooth:$('sm').checked,br:+$('br').value,co:+$('co').value,sa:+$('sa').value});
+  const L=layout();$('zRow').hidden=false;$('pxRow').hidden=!L.canX;$('pyRow').hidden=!L.canY;
+  const g=makeGrid(L.crop,L.W,L.H,{auto:$('au').checked,smooth:$('sm').checked,br:+$('br').value,co:+$('co').value,sa:+$('sa').value});
   const w=importance(g,+$('st').value),cp=$('cp').checked,res=fit(g,w,cp,lim);
   const code=buildCode(res.rows,cp);last=code;
   $('code').value=code;
@@ -274,7 +287,7 @@ const later=()=>{clearTimeout(timer);timer=setTimeout(run,120)};
 function load(f){
   if(!f||!f.type||!f.type.startsWith('image/'))return;
   const u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{img=im;$('pos').value=50;run();URL.revokeObjectURL(u)};
+  im.onload=()=>{img=im;$('zm').value=1;$('px').value=50;$('py').value=50;run();URL.revokeObjectURL(u)};
   im.src=u;
 }
 $('file').addEventListener('change',e=>load(e.target.files[0]));
@@ -283,7 +296,7 @@ const dr=$('drop');
 ['dragleave','drop'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove('on')}));
 dr.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
 document.addEventListener('paste',e=>{const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it)load(it.getAsFile())});
-['br','co','sa','st','pos','sm','lim','bw','bh','cp'].forEach(id=>$(id).addEventListener('input',later));
+['br','co','sa','st','au','zm','px','py','sm','lim','bw','bh','cp'].forEach(id=>$(id).addEventListener('input',later));
 $('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=+b.textContent;
   document.querySelectorAll('#sizes button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));later()});
 $('copy').addEventListener('click',async()=>{

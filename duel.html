@@ -119,6 +119,15 @@ en:{days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'
   ['Hero, research, equipment and pet resources'],
   ['Kill enemies with your alliance','Healing','Trucks & Shadow Operations'],
   ['Start your longest builds and research','Send gathering marches that return after reset']],
+
+ keep:[
+  ['Construction speed-ups','Research speed-ups','Wisdom Medals','Send gathering marches Sunday night'],
+  ['Radar missions','Hero shards','Recruit tickets'],
+  ['Troop training speed-ups','Energy Cores','Hero equipment lucky chests','Truck & Shadow tickets'],
+  ['Radar missions','Stamina','Mod Vehicle upgrade materials'],
+  ['Hero, research, equipment and pet resources'],
+  ['Healing speed-ups','Shields','Truck & Shadow tickets','Keep your troops healed'],
+  ['Nothing special: rest and plan Monday']],
  tip:[
   'Builds count when they finish, gathering when troops come home.',
   'Upgrade your main heroes first, then use tickets to top up points.',
@@ -142,6 +151,15 @@ ar:{days:['الإثنين','الثلاثاء','الأربعاء','الخميس',
   ['موارد الأبطال والأبحاث والمعدات والحيوانات'],
   ['قتل الأعداء ويا التحالف','العلاج','الشاحنات وShadow'],
   ['ابدأ أطول بناء وأطول بحث','دز الجمع حتى يرجع بعد الريست']],
+
+ keep:[
+  ['مسرّعات البناء','مسرّعات الأبحاث','Wisdom Medals','دز الجمع ليلة الأحد'],
+  ['مهام الرادار','شظايا الأبطال','تذاكر التجنيد'],
+  ['مسرّعات تدريب القوات','Energy Cores','صناديق حظ معدات الأبطال','تذاكر الشاحنات وShadow'],
+  ['مهام الرادار','الستامينا','مواد تطوير المركبة'],
+  ['موارد الأبطال والأبحاث والمعدات والحيوانات'],
+  ['مسرّعات العلاج','الدروع','تذاكر الشاحنات وShadow','خلي قواتك معالجة'],
+  ['ما أكو شي خاص: ارتاح وخطط للإثنين']],
  tip:[
   'البناء ينحسب لما يخلص، والجمع لما ترجع القوات.',
   'طوّر أبطالك الأساسيين أول شي، وبعدها استخدم التذاكر.',
@@ -169,8 +187,8 @@ function render(){
   $('tdName').textContent=L.days[t];$('tdTheme').textContent=L.theme[t];
   $('tdUse').innerHTML=L.use[t].map(x=>'<li>'+esc(x)+'</li>').join('');$('tdTip').textContent=L.tip[t];
   $('tmName').textContent=L.days[m];$('tmTheme').textContent=L.theme[m];
-  $('tmUse').innerHTML=L.use[m].map(x=>'<li>'+esc(x)+'</li>').join('');$('tmTip').textContent=L.tip[m];
-  $('days').innerHTML=L.days.map((d,i)=>'<div class="day'+(i===t?' now':'')+'"><h3>'+esc(d)+'</h3><div class="th">'+esc(L.theme[i])+'</div><p><b>'+esc(L.ui.use)+':</b> '+esc(L.use[i].join(lang==='ar'?'، ':', '))+'</p><p class="sv"><b>'+esc(L.ui.save)+':</b> '+esc(L.use[(i+1)%7].join(lang==='ar'?'، ':', '))+'</p></div>').join('');
+  $('tmUse').innerHTML=L.keep[m].map(x=>'<li>'+esc(x)+'</li>').join('');$('tmTip').textContent=L.tip[m];
+  $('days').innerHTML=L.days.map((d,i)=>'<div class="day'+(i===t?' now':'')+'"><h3>'+esc(d)+'</h3><div class="th">'+esc(L.theme[i])+'</div><p><b>'+esc(L.ui.use)+':</b> '+esc(L.use[i].join(lang==='ar'?'، ':', '))+'</p><p class="sv"><b>'+esc(L.ui.save)+':</b> '+esc(L.keep[(i+1)%7].join(lang==='ar'?'، ':', '))+'</p></div>').join('');
   tick();
 }
 function tick(){
@@ -188,7 +206,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.documentElem
 
 $('copy').addEventListener('click',async()=>{
   const Lg=L(),m=(dayIdx(srvNow())+1)%7;
-  const txt=Lg.copyHead(Lg.days[m],Lg.theme[m])+'\n'+Lg.use[m].map(x=>'- '+x).join('\n')+'\n'+Lg.copyTail;
+  const txt=Lg.copyHead(Lg.days[m],Lg.theme[m])+'\n'+Lg.keep[m].map(x=>'- '+x).join('\n')+'\n'+Lg.copyTail;
   try{await navigator.clipboard.writeText(txt);$('msg').textContent=Lg.ui.copied}
   catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='width:100%;min-height:120px;margin-top:8px';$('msg').replaceChildren(Lg.ui.sel,ta);ta.select()}
 });

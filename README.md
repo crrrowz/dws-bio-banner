@@ -67,6 +67,17 @@ It may also work in other Unity games that render TextMeshPro rich text in profi
 
 </details>
 
+<details>
+<summary><b>Updating the Duel Planner list</b></summary>
+
+The planner reads its list from [`data/duel.json`](data/duel.json), so nobody needs to touch the code. If the game changes a duel day, edit that file on GitHub (pencil icon), change the `use` / `keep` lists or add a new item under `items`, and commit. Every open page picks up the change within an hour, or right away on refresh.
+
+- `use`: what scores on that day.
+- `keep`: what to save the day before, for that day.
+- `icon`: one of `radar bolt hammer flask medal shard ticket train core chest truck mask wrench hero gear paw swords heal shield clock moon gather`.
+
+</details>
+
 ## بالعربي
 
 **[مخطط المبارزة](https://crrrowz.github.io/dws-bio-banner/duel.html)**: شنو تستخدم اليوم وشنو تحتفظ بيه لباچر، ويا رسالة جاهزة لشات التحالف.

@@ -1,91 +1,91 @@
 # Dark War Bio Banner Maker
 
-Turn any image into a **pixel-art banner for your Dark War: Survival profile bio**.
+Turn any image into a **pixel-art banner** for your **Dark War: Survival** profile bio.
 
-Pick a picture, copy the generated code, paste it into the profile text field in the game, and your bio shows the picture in colour. Everything runs in your browser: no install, no account, and your image is never uploaded anywhere.
+### ▶ [Open the tool](https://crrrowz.github.io/dws-bio-banner/)
 
-**Use it online:** `https://<your-username>.github.io/dws-bio-banner/` (see [Hosting it yourself](#hosting-it-yourself))
-
-> Fan-made and unofficial. Not affiliated with, endorsed by or connected to *Dark War: Survival* or its publisher, Florere Game Limited. Game names belong to their owners.
+Free, no download, no sign-up. It runs in your browser, and your image never leaves your device. English and Arabic.
 
 ---
 
-## Features
-
-- **Image to bio banner** in one step: choose, drop or paste (Ctrl+V) an image.
-- **Live preview** of how the banner will look in the bio field.
-- **Fits the game's limit automatically.** The bio field holds about 18,400 characters. The tool spends colour changes where they matter most (faces, edges, colourful areas) and merges flat areas into long runs, then keeps lowering detail until the code fits.
-- **Never too wide.** Rows are sized to the bio field, because a row that wraps makes the whole field show up blank.
-- **Adjustments:** brightness, contrast, colour strength, detail on busy areas, and smoothing for noisy backgrounds (snow, grain).
-- **Tall images:** choose which part of the picture shows.
-- **Advanced:** pixel size (6–12), character limit, field width and height, and a compatibility mode.
-- **One file, no dependencies.** The whole tool is a single `index.html`.
-
 ## How to use
 
-1. Open the tool and choose an image. Wide, simple, high-contrast pictures work best.
-2. Adjust brightness, contrast or detail if you like.
-3. Press **Copy code**.
-4. In Dark War: Survival, open your profile and tap the bio text field.
-5. Delete the old text, paste the code and confirm.
+1. **[Open the tool](https://crrrowz.github.io/dws-bio-banner/)** and choose a picture.
+2. Press **Copy code**.
+3. In the game, open your profile, tap the bio, delete the old text, **paste**, and confirm.
 
-**Blank field in game?** The code is too long or too wide. Under **Advanced**, lower the character limit or raise the pixel size.
+That's it.
 
-## Getting the best image
+**Bio shows up blank?** The code is too long or too wide. Open **Advanced** and lower the character limit, or raise the pixel size.
 
-The banner is very wide and short: with the default settings it is **140 × 25 pixels**, an aspect ratio of about **5.6 : 1**. A picture with that shape fills the field with nothing cut off.
+## Tips for a great banner
 
-[`PROMPT.md`](PROMPT.md) has a ready-made prompt you can give an AI image tool to turn any picture into a 2800 × 500 banner that converts cleanly.
+- The bio is **very wide and short** (about **5.6 : 1**). Wide pictures fill it best.
+- Big shapes and strong colours look better than small details.
+- Want to reshape a picture first? Give an AI image tool the prompt in **[PROMPT.md](PROMPT.md)**.
 
-## How it works
+## Features
 
-The profile field in Dark War: Survival accepts Unity **TextMeshPro rich text**. The tool turns each pixel into a highlighted space:
+- Live preview of how it will look in your bio
+- Automatically fits the game's ~18,400 character limit
+- Rows sized to the bio field, so it never breaks
+- Brightness, contrast, colour and detail controls
+- Choose which part of a tall picture shows
+- English / العربية
+
+---
+
+<details>
+<summary><b>How it works (for developers)</b></summary>
+
+The bio field accepts Unity **TextMeshPro rich text**. Each pixel is a highlighted space:
 
 ```
 <size=9><mspace=0.5em><line-height=32%><mark=#FF0000>   <mark=#FFD000>  ...<br>...
 ```
 
-- `<size>`, `<mspace=0.5em>` and `<line-height=32%>` make every space a small square pixel.
-- `<mark=#RRGGBB>` followed by spaces paints a run of pixels in one colour. Each colour change costs 14 characters.
-- `<br>` starts the next row. Each row ends with an invisible character so trailing spaces are kept.
+- `<mspace=0.5em>` and `<line-height=32%>` turn each space into a square pixel.
+- `<mark=#RRGGBB>` plus spaces paints a run of pixels. Each colour change costs 14 characters.
+- `<br>` starts the next row.
 
-Each row is split into colour runs with dynamic programming, which trades colour accuracy against the number of runs. The tool then searches for the most detailed result that still fits the character limit.
-
-### Default settings
+Each row is split into colour runs with dynamic programming, spending more colour changes on edges and colourful areas. The tool then picks the most detailed result that fits the character limit.
 
 | Setting | Default |
 | --- | --- |
 | Pixel size | 9 |
-| Character limit | 17,400 (a safety margin below ~18,400) |
-| Field width × height | 1010 × 185 |
-| Grid at defaults | 140 × 25 pixels |
+| Character limit | 17,400 (safety margin below ~18,400) |
+| Field size | 1010 × 185 |
+| Grid | 140 × 25 pixels |
 
-## Other games
+The whole tool is one file, [`index.html`](index.html), with no dependencies. To run your own copy, fork this repo and turn on **Settings → Pages → Deploy from a branch → `main`**.
 
-The same rich text works in any text field that renders TextMeshPro tags, so the code may also work in other Unity games' profile or alliance descriptions. This is untested: adjust the field width, height and character limit under **Advanced** for each game.
+It may also work in other Unity games that render TextMeshPro rich text in profile or alliance descriptions. This is untested; adjust the field size and limit under **Advanced**.
 
-## Hosting it yourself
+</details>
 
-The tool is one static HTML file, so GitHub Pages can host it for free:
+## بالعربي
 
-1. Fork or upload this repository to your GitHub account.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-4. After a minute your tool is live at `https://<your-username>.github.io/dws-bio-banner/`.
+أداة مجانية تحوّل أي صورة لبانر ملوّن بوصف حسابك بلعبة **Dark War: Survival**.
 
-You can also download `index.html` and open it in any browser, with no internet needed except for the fonts.
+1. **[افتح الأداة](https://crrrowz.github.io/dws-bio-banner/)** واختار صورة.
+2. اضغط **انسخ الكود**.
+3. باللعبة افتح بروفايلك، واضغط على الوصف، وامسح القديم، والصق الكود وأكّد.
+
+إذا الوصف طلع فارغ: افتح **متقدم** ونزّل الحد الأقصى للأحرف، أو كبّر حجم البكسل.
+
+---
 
 ## Contributing
 
-Issues and pull requests are welcome, especially:
-
-- In-game test results for different devices and screen sizes
-- Translations
-- Text overlay and focus areas (marking parts of the image that need more detail)
+Ideas, in-game test results and translations are welcome. Open an issue or a pull request.
 
 ## Credits
 
-The output format and encoding approach (highlighted spaces, per-row colour runs fitted to a character budget, and the tested default values) are based on [DWS Banner Maker](https://dws-signature.pages.dev/). Thanks to its author for working out what the game accepts.
+The output format and encoding approach are based on [DWS Banner Maker](https://dws-signature.pages.dev/). Thanks to its author for working out what the game accepts.
+
+## Disclaimer
+
+Fan-made and unofficial. Not affiliated with *Dark War: Survival* or its publisher, Florere Game Limited.
 
 ## License
 

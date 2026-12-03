@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dark War Bio Banner Maker</title>
+<meta property="og:title" content="Dark War Bio Banner Maker">
+<meta property="og:description" content="Turn any image into a pixel-art banner for your Dark War: Survival profile bio.">
 <meta name="description" content="Turn any image into a pixel-art banner for your Dark War: Survival profile bio. Free, open source, runs in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: practical game-workshop tool, friendly, plain English labels.
    IDEA: the game's own parchment "Survivor Profile" card, with the bio box as the live picture.
@@ -16,7 +18,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#efe6d6,#1d1611);--card:light-dark(#e3d5bd,#2b211a);--wood:light-dark(#5a3f2c,#3a2a1f);--ink:light-dark(#2e2118,#f1e6d4);--mut:light-dark(#6f5a49,#bba893);--acc:#7cb342;--accd:light-dark(#4f7d24,#9ccc65);--line:light-dark(#cdbb9d,#4a382b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,Cairo,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
 button,input,select,textarea{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -27,11 +29,12 @@ button,input,select,textarea{font:inherit}
 <style>
 .top{background:var(--wood);color:#f6ead6;padding:18px max(5vw,16px)}
 .top h1{font-size:clamp(26px,4vw,38px);text-shadow:0 2px 0 #00000055}
+.top{position:relative}.lang{float:inline-end;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #ffffff55;background:#ffffff1a;color:#f6ead6;font-weight:700;cursor:pointer;margin-inline-start:12px}
 .top p{margin:4px 0 0;color:#e6d3b8;font-size:15px}
 </style>
-<header class="top">
-  <h1>Dark War Bio Banner Maker</h1>
-  <p>Turn any image into a pixel-art banner for your <b>Dark War: Survival</b> profile bio. Everything runs in your browser; your image is never uploaded.</p>
+<header class="top"><button class="lang" id="lang" type="button">العربية</button>
+  <h1><span data-i18n="title">Dark War Bio Banner Maker</span></h1>
+  <p><span data-i18n="sub">Turn any image into a pixel-art banner for your <b>Dark War: Survival</b> profile bio. Everything runs in your browser; your image is never uploaded.</span></p>
 </header>
 
 <style>
@@ -53,10 +56,10 @@ button,input,select,textarea{font:inherit}
 </style>
 <main class="wrap">
 <section class="panel" aria-label="Preview">
-  <h2 style="font-size:22px;margin-bottom:10px">How it will look in your bio</h2>
-  <div class="field"><div class="empty" id="empty">Choose an image to see it here</div><canvas id="pv" hidden></canvas></div>
-  <label class="drop" id="drop">Drop an image here, tap to choose one, or paste it (Ctrl+V)<input type="file" id="file" accept="image/*"></label>
-  <div class="stats"><span>Pixels: <b id="sz">-</b></span><span>Code length: <b id="len">-</b> / <b id="limO">17,400</b></span><span>Colour changes: <b id="segs">-</b></span></div>
+  <h2 style="font-size:22px;margin-bottom:10px"><span data-i18n="prev">How it will look in your bio</span></h2>
+  <div class="field"><div class="empty" id="empty"><span data-i18n="empty">Choose an image to see it here</span></div><canvas id="pv" hidden></canvas></div>
+  <label class="drop" id="drop"><span data-i18n="drop">Drop an image here, tap to choose one, or paste it (Ctrl+V)</span><input type="file" id="file" accept="image/*"></label>
+  <div class="stats"><span><span data-i18n="px">Pixels:</span> <b id="sz">-</b></span><span><span data-i18n="len">Code length:</span> <b id="len">-</b> / <b id="limO">17,400</b></span><span><span data-i18n="segs">Colour changes:</span> <b id="segs">-</b></span></div>
   <div class="meter" aria-hidden="true"><i id="mbar"></i></div>
   <p class="warn" id="warn" hidden></p>
 </section>
@@ -79,23 +82,23 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .num input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px;direction:ltr}
 </style>
 <section class="panel ctl" aria-label="Settings">
-  <h2 style="font-size:22px">Settings</h2>
-  <div class="row" id="posRow" hidden><label for="pos">Crop position (top ↔ bottom) <output id="posO">50%</output></label><input type="range" id="pos" min="0" max="100" value="50"><small>The image is taller than the bio field, so choose which part shows.</small></div>
-  <div class="row"><label for="br">Brightness <output id="brO">0</output></label><input type="range" id="br" min="-1" max="1" step="0.05" value="0"></div>
-  <div class="row"><label for="co">Contrast <output id="coO">0.1</output></label><input type="range" id="co" min="-0.5" max="0.8" step="0.05" value="0.1"></div>
-  <div class="row"><label for="sa">Colour <output id="saO">0.2</output></label><input type="range" id="sa" min="-1" max="1" step="0.05" value="0.2"></div>
-  <div class="row"><label for="st">Detail on busy areas <output id="stO">0.6</output></label><input type="range" id="st" min="0" max="1.5" step="0.05" value="0.6"><small>Higher = more detail on faces and edges, less on the background.</small></div>
-  <label class="chk"><input type="checkbox" id="sm"> Smooth noisy backgrounds (snow, grain)</label>
+  <h2 style="font-size:22px"><span data-i18n="set">Settings</span></h2>
+  <div class="row" id="posRow" hidden><label for="pos"><span data-i18n="pos">Crop position (top ↔ bottom)</span> <output id="posO">50%</output></label><input type="range" id="pos" min="0" max="100" value="50"><small><span data-i18n="posh">The image is taller than the bio field, so choose which part shows.</span></small></div>
+  <div class="row"><label for="br"><span data-i18n="br">Brightness</span> <output id="brO">0</output></label><input type="range" id="br" min="-1" max="1" step="0.05" value="0"></div>
+  <div class="row"><label for="co"><span data-i18n="co">Contrast</span> <output id="coO">0.1</output></label><input type="range" id="co" min="-0.5" max="0.8" step="0.05" value="0.1"></div>
+  <div class="row"><label for="sa"><span data-i18n="sa">Colour</span> <output id="saO">0.2</output></label><input type="range" id="sa" min="-1" max="1" step="0.05" value="0.2"></div>
+  <div class="row"><label for="st"><span data-i18n="st">Detail on busy areas</span> <output id="stO">0.6</output></label><input type="range" id="st" min="0" max="1.5" step="0.05" value="0.6"><small><span data-i18n="sth">Higher = more detail on faces and edges, less on the background.</span></small></div>
+  <label class="chk"><input type="checkbox" id="sm"> <span data-i18n="sm">Smooth noisy backgrounds (snow, grain)</span></label>
   <details>
-    <summary>Advanced</summary>
-    <div class="row"><span style="font-weight:600">Pixel size</span>
+    <summary><span data-i18n="adv">Advanced</span></summary>
+    <div class="row"><span style="font-weight:600"><span data-i18n="psz">Pixel size</span></span>
       <div class="seg" id="sizes"><button>6</button><button>7</button><button>8</button><button aria-pressed="true">9</button><button>10</button><button>11</button><button>12</button></div>
-      <small>9 is tested in game. Smaller = sharper picture but longer code.</small></div>
-    <div class="num"><label for="lim">Character limit</label><input type="number" id="lim" min="1000" max="100000" step="100" value="17400"></div>
-    <div class="num"><label for="bw">Field width</label><input type="number" id="bw" min="300" max="2000" step="5" value="1010"></div>
-    <div class="num"><label for="bh">Field height</label><input type="number" id="bh" min="50" max="600" step="5" value="185"></div>
-    <label class="chk"><input type="checkbox" id="cp"> Compatibility mode (#RRGGBBFF + &lt;/mark&gt;, longer code)</label>
-    <small style="color:var(--mut);font-size:13px">Defaults are tested in the Dark War: Survival profile field. Only change them if the banner wraps, is cut off or the game rejects it.</small>
+      <small><span data-i18n="pszh">9 is tested in game. Smaller = sharper picture but longer code.</span></small></div>
+    <div class="num"><label for="lim"><span data-i18n="lim">Character limit</span></label><input type="number" id="lim" min="1000" max="100000" step="100" value="17400"></div>
+    <div class="num"><label for="bw"><span data-i18n="bw">Field width</span></label><input type="number" id="bw" min="300" max="2000" step="5" value="1010"></div>
+    <div class="num"><label for="bh"><span data-i18n="bh">Field height</span></label><input type="number" id="bh" min="50" max="600" step="5" value="185"></div>
+    <label class="chk"><input type="checkbox" id="cp"> <span data-i18n="cp">Compatibility mode (#RRGGBBFF + &lt;/mark&gt;, longer code)</span></label>
+    <small style="color:var(--mut);font-size:13px"><span data-i18n="def">Defaults are tested in the Dark War: Survival profile field. Only change them if the banner wraps, is cut off or the game rejects it.</span></small>
   </details>
 </section>
 
@@ -109,21 +112,52 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .steps{margin:14px 0 0;padding-inline-start:1.2em;color:var(--mut);font-size:15px}
 </style>
 <section class="panel out" aria-label="Code">
-  <h2 style="font-size:22px">Code</h2>
+  <h2 style="font-size:22px"><span data-i18n="code">Code</span></h2>
   <textarea id="code" readonly placeholder="Your code appears here after you choose an image"></textarea>
-  <div class="bar"><button class="btn" id="copy">Copy code</button><span class="msg" id="msg" aria-live="polite"></span></div>
+  <div class="bar"><button class="btn" id="copy"><span data-i18n="copy">Copy code</span></button><span class="msg" id="msg" aria-live="polite"></span></div>
   <ol class="steps">
-    <li>Open your profile in Dark War: Survival and tap the bio text field.</li>
-    <li>Delete the old text, paste the code and confirm.</li>
-    <li>Blank field? The code is too long or too wide. Under Advanced, lower the character limit or raise the pixel size.</li>
+    <li><span data-i18n="s1">Open your profile in Dark War: Survival and tap the bio text field.</span></li>
+    <li><span data-i18n="s2">Delete the old text, paste the code and confirm.</span></li>
+    <li><span data-i18n="s3">Blank field? The code is too long or too wide. Under Advanced, lower the character limit or raise the pixel size.</span></li>
   </ol>
 </section>
 </main>
-<footer style="text-align:center;color:var(--mut);font-size:13px;padding:0 16px 28px">Fan-made, free and open source (MIT). Not affiliated with Dark War: Survival or its publisher. Encoding approach based on <a href="https://dws-signature.pages.dev/" style="color:var(--accd)">DWS Banner Maker</a>.</footer>
+<footer style="text-align:center;color:var(--mut);font-size:13px;padding:0 16px 28px"><span data-i18n="foot">Fan-made, free and open source (MIT). Not affiliated with Dark War: Survival or its publisher. Encoding approach based on <a href="https://dws-signature.pages.dev/" style="color:var(--accd)">DWS Banner Maker</a>.</span> · <a href="https://github.com/crrrowz/dws-bio-banner" style="color:var(--accd)">GitHub</a></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
+
+const T={en:{},ar:{
+title:'صانع صورة البايو',
+sub:'حوّل أي صورة لبانر ملوّن بوصف حسابك بـ <b>Dark War: Survival</b>. كل شي يشتغل بمتصفحك، وصورتك ما تنرفع لأي مكان.',
+prev:'شلون راح يطلع بالوصف',empty:'اختار صورة حتى تشوفها هنا',
+drop:'اسحب صورة هنا، أو اضغط حتى تختار، أو الصقها (Ctrl+V)',
+px:'البكسلات:',len:'طول الكود:',segs:'تغييرات اللون:',set:'الإعدادات',
+pos:'مكان القص (فوق ↔ جوه)',posh:'الصورة أطول من مربع الوصف، فاختار أي جزء منها يظهر.',
+br:'الإضاءة',co:'التباين',sa:'قوة الألوان',st:'التفاصيل بالأماكن المزدحمة',
+sth:'أعلى = تفاصيل أكثر بالوجوه والحواف، وأقل بالخلفية.',sm:'نعّم الخلفيات المشوشة (ثلج، حبيبات)',
+adv:'متقدم',psz:'حجم البكسل',pszh:'9 هو المجرّب باللعبة. أصغر = صورة أدق بس كود أطول.',
+lim:'الحد الأقصى للأحرف',bw:'عرض المربع',bh:'ارتفاع المربع',
+cp:'وضع التوافق (#RRGGBBFF و &lt;/mark&gt;، كود أطول)',
+def:'الإعدادات الافتراضية مجرّبة بوصف اللعبة. غيّرها بس إذا البانر انكسر أو انقطع أو اللعبة رفضته.',
+code:'الكود',copy:'انسخ الكود',
+s1:'افتح بروفايلك باللعبة واضغط على مربع الوصف.',s2:'امسح النص القديم، والصق الكود، وأكّد.',
+s3:'إذا المربع طلع فارغ: الكود طويل أو عريض. من "متقدم" نزّل الحد الأقصى للأحرف أو كبّر حجم البكسل.',
+foot:'أداة مجانية ومفتوحة المصدر (MIT) من صنع المعجبين، وما إلها علاقة بلعبة Dark War: Survival أو ناشرها. طريقة التحويل مبنية على <a href="https://dws-signature.pages.dev/" style="color:var(--accd)">DWS Banner Maker</a>.',
+ph:'الكود يطلع هنا بعد ما تختار صورة',
+mFirst:'اختار صورة أول شي',mCopied:'انسخ ✓ هسه الصقه بالوصف',mSel:'الكود متحدد، اضغط Ctrl+C حتى تنسخه',
+mOver:'حتى بأقل عدد ألوان الكود أطول من الحد. من "متقدم" كبّر حجم البكسل أو صغّر عرض المربع.',other:'English'}};
+document.querySelectorAll('[data-i18n]').forEach(e=>T.en[e.dataset.i18n]=e.innerHTML);
+Object.assign(T.en,{ph:$('code').placeholder,mFirst:'Choose an image first',mCopied:'Copied ✓ now paste it into your bio',mSel:'Code selected, press Ctrl+C to copy it',
+mOver:'Even with the fewest colours the code is over the limit. Under Advanced, raise the pixel size or lower the field width.',other:'العربية'});
+let lang='en';
+function setLang(l){lang=l;const t=T[l];document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const v=t[e.dataset.i18n];if(v!=null)e.innerHTML=v});
+  $('code').placeholder=t.ph;$('lang').textContent=t.other;$('warn').textContent=t.mOver;$('msg').textContent='';
+  try{localStorage.setItem('dws-lang',l)}catch(e){}}
+$('lang').addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
+{let s=null;try{s=localStorage.getItem('dws-lang')}catch(e){}setLang(s||((navigator.language||'').startsWith('ar')?'ar':'en'))}
 const pv=$('pv'),pctx=pv.getContext('2d');
 let img=null,size=9,timer=0,last=null;
 
@@ -226,7 +260,7 @@ function run(){
   $('segs').textContent=res.rows.reduce((n,r)=>n+r.length,0).toLocaleString('en-US');
   $('mbar').style.width=Math.min(100,code.length/lim*100)+'%';$('mbar').classList.toggle('over',!res.fits);
   $('warn').hidden=res.fits;
-  $('warn').textContent='Even with the fewest colours the code is over the limit. Under Advanced, raise the pixel size or lower the field width.';
+  $('warn').textContent=T[lang].mOver;
   draw(res.rows,L.W,L.H);
 }
 function draw(rows,W,H){
@@ -253,9 +287,9 @@ document.addEventListener('paste',e=>{const it=[...(e.clipboardData||{}).items||
 $('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=+b.textContent;
   document.querySelectorAll('#sizes button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));later()});
 $('copy').addEventListener('click',async()=>{
-  const t=$('code');if(!t.value){$('msg').textContent='Choose an image first';return}
-  try{await navigator.clipboard.writeText(t.value);$('msg').textContent='Copied ✓ now paste it into your bio'}
-  catch(err){t.select();$('msg').textContent='Code selected, press Ctrl+C to copy it'}
+  const t=$('code');if(!t.value){$('msg').textContent=T[lang].mFirst;return}
+  try{await navigator.clipboard.writeText(t.value);$('msg').textContent=T[lang].mCopied}
+  catch(err){t.select();$('msg').textContent=T[lang].mSel}
 });
 run();
 }

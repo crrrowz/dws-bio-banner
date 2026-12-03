@@ -199,7 +199,7 @@ function renderLive(){
   box.innerHTML=cs.length?cs.map(c=>'<span class="code">'+esc(c.code)+' <button type="button" data-c="'+esc(c.code)+'">'+esc(U.copyC)+'</button></span>').join(''):'<span class="small">'+esc(U.noCodes)+'</span>';
   const hrs=live.checked?Math.floor((Date.now()-Date.parse(live.checked))/3600e3):null;
   $('checked').textContent=hrs===null?'-':U.ago(hrs);
-  $('srcs').innerHTML=(live.sources||[]).filter(s=>/^https:\/\//.test(s.url)).map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>').join(', ');
+  $('srcs').innerHTML=(live.sources||[]).filter(s=>s.ok&&/^https:\/\//.test(s.url)).map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>').join(', ');
 }
 $('codeList').addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;
   try{await navigator.clipboard.writeText(b.dataset.c);b.textContent=UI[lang].copiedC}catch(err){}});

@@ -4,11 +4,7 @@ Turn any image into a **pixel-art banner** for your **Dark War: Survival** profi
 
 ### ▶ [Open the tool](https://crrrowz.github.io/dws-bio-banner/)
 
-### ▶ [Duel Planner](https://crrrowz.github.io/dws-bio-banner/duel.html)
-
-What to use today and what to **save for tomorrow** in the Alliance Duel, with a countdown to reset and a one-tap message for your alliance chat.
-
-Both tools are free, no download, no sign-up. It runs in your browser, and your image never leaves your device. English and Arabic.
+Free, no download, no sign-up. It runs in your browser, and your image never leaves your device. English and Arabic.
 
 ---
 
@@ -67,20 +63,7 @@ It may also work in other Unity games that render TextMeshPro rich text in profi
 
 </details>
 
-<details>
-<summary><b>Updating the Duel Planner list</b></summary>
-
-The planner reads its list from [`data/duel.json`](data/duel.json), so nobody needs to touch the code. If the game changes a duel day, edit that file on GitHub (pencil icon), change the `use` / `keep` lists or add a new item under `items`, and commit. Every open page picks up the change within an hour, or right away on refresh.
-
-- `use`: what scores on that day.
-- `keep`: what to save the day before, for that day.
-- `icon`: one of `radar bolt hammer flask medal shard ticket train core chest truck mask wrench hero gear paw swords heal shield clock moon gather`.
-
-</details>
-
 ## بالعربي
-
-**[مخطط المبارزة](https://crrrowz.github.io/dws-bio-banner/duel.html)**: شنو تستخدم اليوم وشنو تحتفظ بيه لباچر، ويا رسالة جاهزة لشات التحالف.
 
 أداة مجانية تحوّل أي صورة لبانر ملوّن بوصف حسابك بلعبة **Dark War: Survival**.
 

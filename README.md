@@ -4,7 +4,11 @@ Turn any image into a **pixel-art banner** for your **Dark War: Survival** profi
 
 ### ▶ [Open the tool](https://crrrowz.github.io/dws-bio-banner/)
 
-Free, no download, no sign-up. It runs in your browser, and your image never leaves your device. English and Arabic.
+### ▶ [Duel Planner](https://crrrowz.github.io/dws-bio-banner/duel.html)
+
+What to use today and what to **save for tomorrow** in the Alliance Duel, with a countdown to reset and a one-tap message for your alliance chat.
+
+Both tools are free, no download, no sign-up. It runs in your browser, and your image never leaves your device. English and Arabic.
 
 ---
 
@@ -64,6 +68,8 @@ It may also work in other Unity games that render TextMeshPro rich text in profi
 </details>
 
 ## بالعربي
+
+**[مخطط المبارزة](https://crrrowz.github.io/dws-bio-banner/duel.html)**: شنو تستخدم اليوم وشنو تحتفظ بيه لباچر، ويا رسالة جاهزة لشات التحالف.
 
 أداة مجانية تحوّل أي صورة لبانر ملوّن بوصف حسابك بلعبة **Dark War: Survival**.
 

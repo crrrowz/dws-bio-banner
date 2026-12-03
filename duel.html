@@ -172,7 +172,7 @@ function tick(){
 }
 async function load(){
   try{const r=await fetch('data/duel.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;data=await r.json();render()}
-  catch(e){if(!data){$('tdUse').innerHTML=$('tmUse').innerHTML='<li class="loading">'+esc(UI[lang].fail)+'</li>'}}
+  catch(e){if(!data){$('tdUse').innerHTML=$('tmUse').innerHTML='<li class="loading">'+esc(UI[lang].fail)+'</li>';setTimeout(load,5000)}}
 }
 function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-t]').forEach(e=>{const v=UI[l][e.dataset.t];if(typeof v==='string')e.textContent=v});

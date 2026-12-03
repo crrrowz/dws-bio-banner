@@ -1,20 +1,16 @@
-# Dark War: Survival Tools
+# Dark War Bio Banner Maker
 
-Free tools for **Dark War: Survival** players and alliances. Made by **crrowz**.
+Made by **crrowz**.
 
-### ▶ [Duel Planner](https://crrrowz.github.io/dws-bio-banner/duel.html)
+Turn any image into a **pixel-art banner** for your **Dark War: Survival** profile bio.
 
-What to use **today** and what to **save for tomorrow** in the Alliance Duel, with a reset countdown, a one-tap message for alliance chat, and **gift codes that update automatically**.
+### ▶ [Open the tool](https://crrrowz.github.io/dws-bio-banner/)
 
-### ▶ [Bio Banner Maker](https://crrrowz.github.io/dws-bio-banner/)
-
-Turn any image into a **pixel-art banner** for your profile bio.
-
-Both are free, no download, no sign-up. It runs in your browser, and your image never leaves your device. English and Arabic.
+Free, no download, no sign-up. It runs in your browser, and your image never leaves your device. English and Arabic.
 
 ---
 
-## Bio Banner Maker: how to use
+## How to use
 
 1. **[Open the tool](https://crrrowz.github.io/dws-bio-banner/)** and choose a picture.
 2. Press **Copy code**.
@@ -23,15 +19,6 @@ Both are free, no download, no sign-up. It runs in your browser, and your image 
 That's it.
 
 **Bio shows up blank?** The code is too long or too wide. Open **Advanced** and lower the character limit, or raise the pixel size.
-
-## Duel Planner
-
-- **Switches day by itself** at server reset (pick your server's time zone once).
-- **Today / Save tonight** cards with a clear icon for every item.
-- **Copy message** button: a ready list for your alliance chat, in English or Arabic.
-- **Gift codes** collected automatically every 6 hours from public code lists, with a button to the official Gift Center.
-
-The duel list lives in [`data/duel.json`](data/duel.json). If the game changes a day, edit that file on GitHub and every open page updates within an hour. Gift codes are written to [`data/live.json`](data/live.json) by a GitHub Action ([`update-live.yml`](.github/workflows/update-live.yml)).
 
 ## Tips for a great banner
 
@@ -80,8 +67,6 @@ It may also work in other Unity games that render TextMeshPro rich text in profi
 
 ## بالعربي
 
-**[مخطط المبارزة](https://crrrowz.github.io/dws-bio-banner/duel.html)**: شنو تستخدم اليوم وشنو تحتفظ بيه لباچر، ويا رسالة جاهزة لشات التحالف، وأكواد هدايا تتحدث أوتوماتيكياً.
-
 أداة مجانية تحوّل أي صورة لبانر ملوّن بوصف حسابك بلعبة **Dark War: Survival**.
 
 1. **[افتح الأداة](https://crrrowz.github.io/dws-bio-banner/)** واختار صورة.
@@ -97,8 +82,6 @@ It may also work in other Unity games that render TextMeshPro rich text in profi
 Ideas, in-game test results and translations are welcome. Open an issue or a pull request.
 
 ## Credits
-
-Icons by [game-icons.net](https://game-icons.net/), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 
 The output format and encoding approach are based on [DWS Banner Maker](https://dws-signature.pages.dev/). Thanks to its author for working out what the game accepts.

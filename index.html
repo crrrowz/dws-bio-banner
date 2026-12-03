@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark War Bio Banner Maker</title>
+<meta name="description" content="Turn any image into a pixel-art banner for your Dark War: Survival profile bio. Free, open source, runs in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical game-workshop tool, friendly, plain English labels.
+   IDEA: the game's own parchment "Survivor Profile" card, with the bio box as the live picture.
+   PICTURE: the live banner preview, drawn exactly as the code will paint the bio field.
+   COLOUR and TYPE: parchment tan, wood brown, game green accent; Lilita One for the title, Cairo for text.
+   LAYOUT: one column on phone; preview beside controls above 900px; code box under it. */
+:root{color-scheme:light dark;--bg:light-dark(#efe6d6,#1d1611);--card:light-dark(#e3d5bd,#2b211a);--wood:light-dark(#5a3f2c,#3a2a1f);--ink:light-dark(#2e2118,#f1e6d4);--mut:light-dark(#6f5a49,#bba893);--acc:#7cb342;--accd:light-dark(#4f7d24,#9ccc65);--line:light-dark(#cdbb9d,#4a382b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--wood);color:#f6ead6;padding:18px max(5vw,16px)}
+.top h1{font-size:clamp(26px,4vw,38px);text-shadow:0 2px 0 #00000055}
+.top p{margin:4px 0 0;color:#e6d3b8;font-size:15px}
+</style>
+<header class="top">
+  <h1>Dark War Bio Banner Maker</h1>
+  <p>Turn any image into a pixel-art banner for your <b>Dark War: Survival</b> profile bio. Everything runs in your browser; your image is never uploaded.</p>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px);display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.field{background:#d8cab1;border-radius:10px;padding:12px;position:relative}
+.field canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:4px}
+.empty{color:#6f5a49;text-align:center;padding:50px 10px;font-weight:600}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;cursor:pointer;margin-top:12px;font-weight:600;min-height:44px}
+.drop.on{border-color:var(--acc);background:light-dark(#dfe9cf,#26301b)}
+.drop input{display:none}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;color:var(--mut);font-size:14px}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.meter i.over{background:#d9452b}
+.warn{margin:8px 0 0;color:light-dark(#b23a22,#ff8a70);font-weight:600;font-size:14px}
+</style>
+<main class="wrap">
+<section class="panel" aria-label="Preview">
+  <h2 style="font-size:22px;margin-bottom:10px">How it will look in your bio</h2>
+  <div class="field"><div class="empty" id="empty">Choose an image to see it here</div><canvas id="pv" hidden></canvas></div>
+  <label class="drop" id="drop">Drop an image here, tap to choose one, or paste it (Ctrl+V)<input type="file" id="file" accept="image/*"></label>
+  <div class="stats"><span>Pixels: <b id="sz">-</b></span><span>Code length: <b id="len">-</b> / <b id="limO">17,400</b></span><span>Colour changes: <b id="segs">-</b></span></div>
+  <div class="meter" aria-hidden="true"><i id="mbar"></i></div>
+  <p class="warn" id="warn" hidden></p>
+</section>
+
+<style>
+.ctl{display:grid;gap:12px;align-content:start}
+.row label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.row output{font-variant-numeric:tabular-nums;color:var(--accd)}
+.row small{display:block;color:var(--mut);font-size:13px;line-height:1.4}
+input[type=range]{width:100%;accent-color:var(--acc);height:40px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#14200a;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.chk input{width:22px;height:22px;accent-color:var(--acc)}
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.num{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:6px 0}
+.num input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px;direction:ltr}
+</style>
+<section class="panel ctl" aria-label="Settings">
+  <h2 style="font-size:22px">Settings</h2>
+  <div class="row" id="posRow" hidden><label for="pos">Crop position (top ↔ bottom) <output id="posO">50%</output></label><input type="range" id="pos" min="0" max="100" value="50"><small>The image is taller than the bio field, so choose which part shows.</small></div>
+  <div class="row"><label for="br">Brightness <output id="brO">0</output></label><input type="range" id="br" min="-1" max="1" step="0.05" value="0"></div>
+  <div class="row"><label for="co">Contrast <output id="coO">0.1</output></label><input type="range" id="co" min="-0.5" max="0.8" step="0.05" value="0.1"></div>
+  <div class="row"><label for="sa">Colour <output id="saO">0.2</output></label><input type="range" id="sa" min="-1" max="1" step="0.05" value="0.2"></div>
+  <div class="row"><label for="st">Detail on busy areas <output id="stO">0.6</output></label><input type="range" id="st" min="0" max="1.5" step="0.05" value="0.6"><small>Higher = more detail on faces and edges, less on the background.</small></div>
+  <label class="chk"><input type="checkbox" id="sm"> Smooth noisy backgrounds (snow, grain)</label>
+  <details>
+    <summary>Advanced</summary>
+    <div class="row"><span style="font-weight:600">Pixel size</span>
+      <div class="seg" id="sizes"><button>6</button><button>7</button><button>8</button><button aria-pressed="true">9</button><button>10</button><button>11</button><button>12</button></div>
+      <small>9 is tested in game. Smaller = sharper picture but longer code.</small></div>
+    <div class="num"><label for="lim">Character limit</label><input type="number" id="lim" min="1000" max="100000" step="100" value="17400"></div>
+    <div class="num"><label for="bw">Field width</label><input type="number" id="bw" min="300" max="2000" step="5" value="1010"></div>
+    <div class="num"><label for="bh">Field height</label><input type="number" id="bh" min="50" max="600" step="5" value="185"></div>
+    <label class="chk"><input type="checkbox" id="cp"> Compatibility mode (#RRGGBBFF + &lt;/mark&gt;, longer code)</label>
+    <small style="color:var(--mut);font-size:13px">Defaults are tested in the Dark War: Survival profile field. Only change them if the banner wraps, is cut off or the game rejects it.</small>
+  </details>
+</section>
+
+<style>
+.out{grid-column:1/-1}
+.out textarea{width:100%;min-height:160px;direction:ltr;text-align:left;font:12px/1.4 ui-monospace,Consolas,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--acc);color:#14200a;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 3px 0 #3d6119}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #3d6119}
+.msg{color:var(--accd);font-weight:600}
+.steps{margin:14px 0 0;padding-inline-start:1.2em;color:var(--mut);font-size:15px}
+</style>
+<section class="panel out" aria-label="Code">
+  <h2 style="font-size:22px">Code</h2>
+  <textarea id="code" readonly placeholder="Your code appears here after you choose an image"></textarea>
+  <div class="bar"><button class="btn" id="copy">Copy code</button><span class="msg" id="msg" aria-live="polite"></span></div>
+  <ol class="steps">
+    <li>Open your profile in Dark War: Survival and tap the bio text field.</li>
+    <li>Delete the old text, paste the code and confirm.</li>
+    <li>Blank field? The code is too long or too wide. Under Advanced, lower the character limit or raise the pixel size.</li>
+  </ol>
+</section>
+</main>
+<footer style="text-align:center;color:var(--mut);font-size:13px;padding:0 16px 28px">Fan-made, free and open source (MIT). Not affiliated with Dark War: Survival or its publisher. Encoding approach based on <a href="https://dws-signature.pages.dev/" style="color:var(--accd)">DWS Banner Maker</a>.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pv=$('pv'),pctx=pv.getContext('2d');
+let img=null,size=9,timer=0,last=null;
+
+// ---------- grid: crop + resize (3× supersample) + colour adjust ----------
+function canvas(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
+function shrink(crop,tw,th){
+  let cur=canvas(crop.w,crop.h);cur.getContext('2d').drawImage(img,crop.x,crop.y,crop.w,crop.h,0,0,cur.width,cur.height);
+  while(cur.width/2>=tw&&cur.height/2>=th){const n=canvas(cur.width/2,cur.height/2),c=n.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(cur,0,0,n.width,n.height);cur=n}
+  const o=canvas(tw,th),c=o.getContext('2d',{willReadFrequently:true});c.imageSmoothingQuality='high';c.drawImage(cur,0,0,tw,th);
+  return c.getImageData(0,0,tw,th).data;
+}
+function median(a,w,h){
+  const o=new Float32Array(a.length),b=new Float32Array(9);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)for(let ch=0;ch<3;ch++){let n=0;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=Math.min(h-1,Math.max(0,y+dy)),xx=Math.min(w-1,Math.max(0,x+dx));b[n++]=a[(yy*w+xx)*3+ch]}
+    b.sort();o[(y*w+x)*3+ch]=b[4]}
+  return o;
+}
+const cl=v=>v<0?0:v>255?255:v;
+function makeGrid(crop,W,H,o){
+  const f=3,id=shrink(crop,W*f,H*f);let big=new Float32Array(W*f*H*f*3);
+  for(let i=0,j=0;i<id.length;i+=4,j+=3){big[j]=id[i];big[j+1]=id[i+1];big[j+2]=id[i+2]}
+  if(o.smooth)big=median(big,W*f,H*f);
+  const d=new Float32Array(W*H*3);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)for(let c=0;c<3;c++){let s=0;
+    for(let dy=0;dy<f;dy++)for(let dx=0;dx<f;dx++)s+=big[((y*f+dy)*W*f+(x*f+dx))*3+c];d[(y*W+x)*3+c]=s/(f*f)}
+  const gam=Math.pow(2,-o.br*1.2),con=1+o.co,sat=1+o.sa;
+  for(let i=0;i<d.length;i+=3){let r=Math.pow(d[i]/255,gam),g=Math.pow(d[i+1]/255,gam),b=Math.pow(d[i+2]/255,gam);
+    const l=.3*r+.59*g+.11*b;r=l+(r-l)*sat;g=l+(g-l)*sat;b=l+(b-l)*sat;
+    d[i]=cl(((r-.5)*con+.5)*255);d[i+1]=cl(((g-.5)*con+.5)*255);d[i+2]=cl(((b-.5)*con+.5)*255)}
+  return {W,H,d};
+}
+
+// ---------- importance: edges + colourful areas get more colour changes ----------
+function blur(a,w,h){const o=new Float32Array(a.length);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let s=0,n=0;
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=y+dy,xx=x+dx;if(yy<0||yy>=h||xx<0||xx>=w)continue;s+=a[yy*w+xx];n++}o[y*w+x]=s/n}return o}
+function importance(g,str){
+  const {W,H,d}=g,N=W*H,lum=new Float32Array(N),sat=new Float32Array(N);
+  for(let i=0;i<N;i++){const r=d[i*3],gg=d[i*3+1],b=d[i*3+2];lum[i]=.3*r+.59*gg+.11*b;const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);sat[i]=mx>0?(mx-mn)/mx:0}
+  let e=new Float32Array(N);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const gx=lum[y*W+Math.min(W-1,x+1)]-lum[y*W+Math.max(0,x-1)],gy=lum[Math.min(H-1,y+1)*W+x]-lum[Math.max(0,y-1)*W+x];e[y*W+x]=Math.hypot(gx,gy)}
+  e=blur(blur(e,W,H),W,H);
+  const p95=Array.from(e).sort((a,b)=>a-b)[Math.floor(N*.95)]||1,w=new Float32Array(N);
+  for(let k=0;k<N;k++)w[k]=.35+str*(.75*Math.min(1,e[k]/p95)+.25*sat[k])*2.5;
+  return w;
+}
+
+// ---------- encoder: split each row into colour runs (dynamic programming) ----------
+const WT=[.3,.59,.11];
+function segRow(g,w,y,lam){
+  const W=g.W,n1=W+1,P1=new Float64Array(n1*3),P2=new Float64Array(n1*3),Pw=new Float64Array(n1),base=y*W;
+  for(let x=0;x<W;x++){const ww=w[base+x],o=(base+x)*3;Pw[x+1]=Pw[x]+ww;
+    for(let c=0;c<3;c++){const v=g.d[o+c];P1[(x+1)*3+c]=P1[x*3+c]+v*ww;P2[(x+1)*3+c]=P2[x*3+c]+v*v*ww}}
+  const best=new Float64Array(n1),arg=new Int32Array(n1);
+  for(let j=1;j<=W;j++){let bj=Infinity,aj=0;
+    for(let i=0;i<j;i++){const n=Pw[j]-Pw[i];let err=0;
+      for(let k=0;k<3;k++){const s1=P1[j*3+k]-P1[i*3+k];err+=WT[k]*(P2[j*3+k]-P2[i*3+k]-s1*s1/n)}
+      const t=best[i]+err+lam;if(t<bj){bj=t;aj=i}}
+    best[j]=bj;arg[j]=aj}
+  const segs=[];let e=W;
+  while(e>0){const s=arg[e],n=Pw[e]-Pw[s],c=k=>Math.round(cl((P1[e*3+k]-P1[s*3+k])/n));segs.push({s,e,r:c(0),g:c(1),b:c(2)});e=s}
+  return segs.reverse();
+}
+const encode=(g,w,lam)=>Array.from({length:g.H},(_,y)=>segRow(g,w,y,lam));
+const head=()=>'<size='+size+'><mspace=0.5em><line-height=32%>';
+const hx=v=>v.toString(16).toUpperCase().padStart(2,'0');
+function codeLen(rows,cp){let n=head().length;const per=cp?23:14;
+  rows.forEach((r,y)=>{if(y)n+=15;n+=r.length*per+12;r.forEach(s=>n+=s.e-s.s)});return n}
+function buildCode(rows,cp){
+  return head()+rows.map((r,y)=>(y?'<br><alpha=#FF>':'')+r.map(s=>'<mark=#'+hx(s.r)+hx(s.g)+hx(s.b)+(cp?'FF':'')+'>'+' '.repeat(s.e-s.s)+(cp?'</mark>':'')).join('')+'<alpha=#00>.').join('');
+}
+function fit(g,w,cp,target){
+  let lo=.5,hi=1e9,rows=encode(g,w,hi);
+  if(codeLen(rows,cp)>target)return {rows,fits:false};
+  for(let it=0;it<24&&hi/lo>=1.01;it++){const mid=Math.sqrt(lo*hi),r=encode(g,w,mid);if(codeLen(r,cp)>target)lo=mid;else{hi=mid;rows=r}}
+  return {rows,fits:true};
+}
+
+// ---------- layout: one space = one pixel, 0.8 × size wide and tall ----------
+function layout(){
+  const bw=+$('bw').value||1010,bh=+$('bh').value||185,px=.8*size;
+  const W=Math.max(8,Math.floor(bw/px)),maxH=Math.max(2,Math.floor(bh/px));
+  let H=Math.max(1,Math.round(W*img.height/img.width));
+  const crop={x:0,y:0,w:img.width,h:img.height};let tall=false;
+  if(H>maxH){tall=true;H=maxH;const hh=img.width*H/W;crop.y=(img.height-hh)*(+$('pos').value/100);crop.h=hh}
+  return {W,H,crop,tall};
+}
+
+function run(){
+  ['br','co','sa','st','pos'].forEach(id=>$(id+'O').textContent=id==='pos'?$('pos').value+'%':$(id).value);
+  const lim=Math.max(500,parseInt($('lim').value,10)||17400);$('limO').textContent=lim.toLocaleString('en-US');
+  if(!img)return;
+  const L=layout();$('posRow').hidden=!L.tall;
+  const g=makeGrid(L.crop,L.W,L.H,{smooth:$('sm').checked,br:+$('br').value,co:+$('co').value,sa:+$('sa').value});
+  const w=importance(g,+$('st').value),cp=$('cp').checked,res=fit(g,w,cp,lim);
+  const code=buildCode(res.rows,cp);last=code;
+  $('code').value=code;
+  $('len').textContent=code.length.toLocaleString('en-US');
+  $('sz').textContent=L.W+' × '+L.H;
+  $('segs').textContent=res.rows.reduce((n,r)=>n+r.length,0).toLocaleString('en-US');
+  $('mbar').style.width=Math.min(100,code.length/lim*100)+'%';$('mbar').classList.toggle('over',!res.fits);
+  $('warn').hidden=res.fits;
+  $('warn').textContent='Even with the fewest colours the code is over the limit. Under Advanced, raise the pixel size or lower the field width.';
+  draw(res.rows,L.W,L.H);
+}
+function draw(rows,W,H){
+  const cell=Math.max(4,Math.floor(1400/W));
+  pv.width=W*cell;pv.height=H*cell;pctx.imageSmoothingEnabled=false;
+  rows.forEach((r,y)=>r.forEach(s=>{pctx.fillStyle='rgb('+s.r+','+s.g+','+s.b+')';pctx.fillRect(s.s*cell,y*cell,(s.e-s.s)*cell,cell)}));
+  pv.hidden=false;$('empty').hidden=true;
+}
+const later=()=>{clearTimeout(timer);timer=setTimeout(run,120)};
+
+function load(f){
+  if(!f||!f.type||!f.type.startsWith('image/'))return;
+  const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{img=im;$('pos').value=50;run();URL.revokeObjectURL(u)};
+  im.src=u;
+}
+$('file').addEventListener('change',e=>load(e.target.files[0]));
+const dr=$('drop');
+['dragover','dragenter'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.add('on')}));
+['dragleave','drop'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove('on')}));
+dr.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+document.addEventListener('paste',e=>{const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it)load(it.getAsFile())});
+['br','co','sa','st','pos','sm','lim','bw','bh','cp'].forEach(id=>$(id).addEventListener('input',later));
+$('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=+b.textContent;
+  document.querySelectorAll('#sizes button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));later()});
+$('copy').addEventListener('click',async()=>{
+  const t=$('code');if(!t.value){$('msg').textContent='Choose an image first';return}
+  try{await navigator.clipboard.writeText(t.value);$('msg').textContent='Copied ✓ now paste it into your bio'}
+  catch(err){t.select();$('msg').textContent='Code selected, press Ctrl+C to copy it'}
+});
+run();
+}
+</script>
+</body>
+</html>

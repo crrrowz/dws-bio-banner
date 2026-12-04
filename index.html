@@ -99,8 +99,8 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
       <small><span data-i18n="pszh">9 is tested in game. Smaller = sharper picture but longer code.</span></small></div>
     <div class="num"><label for="lim"><span data-i18n="lim">Character limit</span></label><input type="number" id="lim" min="1000" max="100000" step="100" value="17400"></div>
     <div class="num"><label for="bw"><span data-i18n="bw">Field width</span></label><input type="number" id="bw" min="300" max="2000" step="5" value="1010"></div>
-    <div class="num"><label for="bh"><span data-i18n="bh">Field height</span></label><input type="number" id="bh" min="50" max="600" step="5" value="185"></div>
-    <div class="num"><label for="lh"><span data-i18n="lh">Row spacing %</span></label><input type="number" id="lh" min="5" max="200" step="1" value="92"></div>
+    <div class="num"><label for="bh"><span data-i18n="bh">Field height</span></label><input type="number" id="bh" min="50" max="600" step="5" value="125"></div>
+    <div class="num"><label for="lh"><span data-i18n="lh">Row spacing %</span></label><input type="number" id="lh" min="5" max="200" step="1" value="88"></div>
     <label class="chk"><input type="checkbox" id="cp"> <span data-i18n="cp">Compatibility mode (#RRGGBBFF + &lt;/mark&gt;, longer code)</span></label>
     <small style="color:var(--mut);font-size:13px"><span data-i18n="def">Defaults are tested in the Dark War: Survival profile field. Only change them if the banner wraps, is cut off or the game rejects it.</span></small>
   </details>
@@ -127,7 +127,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 </section>
 <section class="panel out" aria-label="Fix old banner">
   <h2 style="font-size:22px"><span data-i18n="fx">Fix an old banner</span></h2>
-  <p style="color:var(--mut);font-size:15px;margin:6px 0 10px"><span data-i18n="fxh">Made a banner before the game update and now only one line shows? Paste the old code here. It gets the new row spacing, the picture stays the same.</span></p>
+  <p style="color:var(--mut);font-size:15px;margin:6px 0 10px"><span data-i18n="fxh">Made a banner before the game update and now only one line shows? Paste the old code here. It gets the new row spacing. The game now shows fewer rows, so a little is trimmed from the top and bottom. For the best result, make it again from the original picture.</span></p>
   <textarea id="fxIn" placeholder="Paste your old banner code here"></textarea>
   <div class="bar"><button class="btn" id="fxBtn"><span data-i18n="fxb">Fix and copy</span></button><span class="msg" id="fxMsg" aria-live="polite"></span></div>
 </section>
@@ -154,7 +154,7 @@ def:'الإعدادات الافتراضية مجرّبة بوصف اللعبة.
 code:'الكود',copy:'انسخ الكود',
 s1:'افتح بروفايلك باللعبة واضغط على مربع الوصف.',s2:'امسح النص القديم، والصق الكود، وأكّد.',
 s3:'إذا المربع طلع فارغ: الكود طويل أو عريض. من "متقدم" نزّل الحد الأقصى للأحرف أو كبّر حجم البكسل.',
-by:'من صنع',fx:'صلّح بانر قديم',fxh:'سويت بانر قبل تحديث اللعبة وهسه يطلع سطر واحد بس؟ الصق الكود القديم هنا. ياخذ المسافة الجديدة بين الأسطر والصورة تبقى نفسها.',fxb:'صلّح وانسخ',fxph:'الصق كود البانر القديم هنا',fxOk:'تصلّح وانسخ ✓ الصقه بالوصف',fxNo:'هذا مو كود بانر',fxEmpty:'الصق الكود القديم أول شي',
+by:'من صنع',fx:'صلّح بانر قديم',fxh:'سويت بانر قبل تحديث اللعبة وهسه يطلع سطر واحد بس؟ الصق الكود القديم هنا. ياخذ المسافة الجديدة بين الأسطر. اللعبة هسه تبين أسطر أقل، فينقص شوية من فوق وجوه. للأحسن نتيجة سوّيه من جديد من الصورة الأصلية.',fxb:'صلّح وانسخ',fxph:'الصق كود البانر القديم هنا',fxOk:'تصلّح وانسخ ✓ الصقه بالوصف',fxNo:'هذا مو كود بانر',fxEmpty:'الصق الكود القديم أول شي',
 ph:'الكود يطلع هنا بعد ما تختار صورة',
 mFirst:'اختار صورة أول شي',mCopied:'انسخ ✓ هسه الصقه بالوصف',mSel:'الكود متحدد، اضغط Ctrl+C حتى تنسخه',
 mOver:'حتى بأقل عدد ألوان الكود أطول من الحد. من "متقدم" كبّر حجم البكسل أو صغّر عرض المربع.',other:'English'}};
@@ -240,7 +240,7 @@ function segRow(g,w,y,lam){
   return segs.reverse();
 }
 const encode=(g,w,lam)=>Array.from({length:g.H},(_,y)=>segRow(g,w,y,lam));
-const head=()=>'<size='+size+'><mspace=0.5em><line-height='+(Math.max(1,Math.min(300,parseInt($('lh').value,10)||92)))+'%>';
+const head=()=>'<size='+size+'><mspace=0.5em><line-height='+(Math.max(1,Math.min(300,parseInt($('lh').value,10)||88)))+'%>';
 const hx=v=>v.toString(16).toUpperCase().padStart(2,'0');
 function codeLen(rows,cp){let n=head().length;const per=cp?23:14;
   rows.forEach((r,y)=>{if(y)n+=15;n+=r.length*per+12;r.forEach(s=>n+=s.e-s.s)});return n}
@@ -256,7 +256,7 @@ function fit(g,w,cp,target){
 
 // ---------- layout: one space = one pixel, 0.8 × size wide and tall ----------
 function layout(){
-  const bw=+$('bw').value||1010,bh=+$('bh').value||185,px=.8*size;
+  const bw=+$('bw').value||1010,bh=+$('bh').value||125,px=.8*size;
   const W=Math.max(8,Math.floor(bw/px)),maxH=Math.max(2,Math.floor(bh/px)-2);
   const fa=W/maxH,z=+$('zm').value||1;
   const cw=Math.min(img.width,img.width/z),ch=Math.min(img.height,cw/fa);
@@ -316,10 +316,15 @@ $('fxBtn').addEventListener('click',async()=>{
   const t=$('fxIn'),m=$('fxMsg');let v=t.value.trim();
   if(!v){m.textContent=T[lang].fxEmpty;return}
   if(!/<mark=/i.test(v)){m.textContent=T[lang].fxNo;return}
-  const nl='<line-height='+(Math.max(1,Math.min(300,parseInt($('lh').value,10)||92)))+'%>';
-  if(/<line-height=[^>]*>/i.test(v))v=v.replace(/<line-height=[^>]*>/gi,nl);
-  else if(/<mspace=[^>]*>/i.test(v))v=v.replace(/(<mspace=[^>]*>)/i,'$1'+nl);
-  else v=nl+v;
+  const nl='<line-height='+(Math.max(1,Math.min(300,parseInt($('lh').value,10)||88)))+'%>';
+  const rows=v.split(/<br>/i),hm=rows[0].match(/^(<size=[^>]*>)?(<mspace=[^>]*>)?(<line-height=[^>]*>)?/i);
+  const sz=hm[1]?parseFloat(hm[1].slice(6)):9;
+  const head=(hm[1]||'<size=9>')+(hm[2]||'<mspace=0.5em>')+nl;
+  let body=[rows[0].slice(hm[0].length),...rows.slice(1).map(r=>r.replace(/^<alpha=#FF>/i,''))];
+  // the game now shows fewer rows: keep the middle ones
+  const maxR=Math.max(2,Math.floor((+$('bh').value||125)/(.8*sz))-2);
+  if(body.length>maxR){const c=Math.floor((body.length-maxR)/2);body=body.slice(c,c+maxR)}
+  v=head+body.join('<br><alpha=#FF>');
   t.value=v;
   try{await navigator.clipboard.writeText(v);m.textContent=T[lang].fxOk}
   catch(err){t.select();m.textContent=T[lang].mSel}

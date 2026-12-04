@@ -63,7 +63,7 @@ Each row is split into colour runs with dynamic programming, spending more colou
 | --- | --- |
 | Pixel size | 9 |
 | Character limit | 17,400 (safety margin below ~18,400) |
-| Field size | 1000 × 139 (the most the game field has) |
+| Field size | fixed, measured from the game (text area 1002 × 139 units) |
 | Grid | 137 × 16 pixels (row spacing auto: 91% at size 9, 97% at size 8) |
 
 The whole tool is one file, [`index.html`](index.html), with no dependencies. To run your own copy, fork this repo and turn on **Settings → Pages → Deploy from a branch → `main`**.

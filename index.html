@@ -121,8 +121,8 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
       <small><span data-i18n="pszh">Recommended: 9 (tested in game). Smaller = sharper picture but longer code.</span></small></div>
     <div class="num"><label for="lim"><span data-i18n="lim">Character limit</span><span class="rec"><span data-i18n="recm">Recommended</span>: 17,400</span></label><input type="number" id="lim" min="1000" max="100000" step="100" value="17400"></div>
     <div class="num"><label for="bw"><span data-i18n="bw">Field width</span><span class="rec"><span data-i18n="recm">Recommended</span>: 1000</span></label><input type="number" id="bw" min="300" max="2000" step="5" value="1000"></div>
-    <div class="num"><label for="bh"><span data-i18n="bh">Field height</span><span class="rec"><span data-i18n="recm">Recommended</span>: 125</span></label><input type="number" id="bh" min="50" max="600" step="5" value="125"></div>
-    <div class="num"><label for="lh"><span data-i18n="lh">Row spacing %</span><span class="rec"><span data-i18n="recm">Recommended</span>: 88</span></label><input type="number" id="lh" min="5" max="200" step="1" value="88"></div>
+    <div class="num"><label for="bh"><span data-i18n="bh">Field height</span><span class="rec"><span data-i18n="recm">Recommended</span>: 132</span></label><input type="number" id="bh" min="50" max="600" step="1" value="132"></div>
+    <div class="num"><label for="lh"><span data-i18n="lh">Row spacing %</span><span class="rec"><span data-i18n="recm">Recommended</span>: <span data-i18n="auto">auto</span> (<span id="lhA">91</span>%)</span></label><input type="number" id="lh" min="5" max="200" step="1" value="" placeholder="auto"></div>
     <label class="chk"><input type="checkbox" id="cp"> <span data-i18n="cp">Compatibility mode (#RRGGBBFF + &lt;/mark&gt;, longer code)</span></label>
     <small style="color:var(--mut);font-size:13px"><span data-i18n="def">The recommended values are tested in the game (after the December 2026 update). A changed value gets an orange border. Only change them if the banner is cut off, squashed, or the game shows nothing.</span></small>
     <div class="bar"><button class="btn2" id="rst" type="button"><span data-i18n="rst">Reset everything to recommended</span></button></div>
@@ -167,7 +167,7 @@ sub:'حوّل أي صورة لبانر ملوّن بوصف حسابك بـ <b>Da
 prev:'شلون راح يطلع بالوصف',empty:'اختار صورة حتى تشوفها هنا',
 drop:'اسحب صورة هنا، أو اضغط حتى تختار، أو الصقها (Ctrl+V)',
 px:'البكسلات:',len:'طول الكود:',segs:'تغييرات اللون:',set:'الإعدادات',
-frm:'شلون تدخل الصورة',fFill:'ملء (قص)',fFit:'الصورة كاملة',fStr:'ضغط',frmh:'البانر عريض كلش (تقريباً 9 : 1). الملء يقص من فوق وجوه، الصورة كاملة تضيف أطراف على الجوانب، والضغط يكبس الصورة.',noX:'ماكو مجال تحرك يمين ويسار: العرض كله ظاهر. قرّب أول شي.',noY:'ماكو مجال تحرك فوق وجوه: الارتفاع كله ظاهر.',enh:'تصليح الصورة',eOff:'بدون',eAuto:'تلقائي',eDark:'صورة غامقة',eBright:'صورة فاتحة',eFlat:'صورة باهتة',hOff:'الصورة تبقى مثل ما هي. الأحسن لصور الـ pixel art والصور الواضحة.',hAuto:'يقرر وحده حسب الإضاءة، وبشكل خفيف.',hDark:'يفتّح الصور الغامقة والليلية.',hBright:'يغمّق الصور الفاتحة أو المحروقة بالضوء.',hFlat:'يقوّي التباين والألوان للصور الباهتة.',recm:'المقترح',rst:'رجّع كل شي للمقترح',fxE:'الصق كود بانر جوه حتى تشوفه هنا',tNew:'بانر جديد من صورة',tOld:'افحص أو صلّح كود',oldSet:'الفحص والتصليح يستخدمون هذي الإعدادات. حجم البكسل ياخذه من الكود الملصوق.',fxc:'انسخ الكود',iNone:'ماكو مشاكل. هذا الكود يشتغل باللعبة الحالية.',iNo:'هذا مو كود بانر.',iLh:'المسافة بين الأسطر {a}%. من تحديث اللعبة (ديسمبر 2026) هذا يبين سطر واحد بس. لازم {b}%.',iLhM:'ماكو مسافة بين الأسطر بالكود، فالأسطر تطلع متباعدة.',iRows:'البانر بيه {a} سطر، والوصف هسه يبين {b} بس. الباقي يختفي.',iWide:'عرض الأسطر {a} بكسل، والوصف يتحمل {b}. كل سطر ينكسر لسطرين، فيطلع آخر سطر بس أو الوصف فارغ.',wLh:'⚠ المسافة بين الأسطر مو 88%: الصورة راح تنضغط أو تنمط باللعبة. هذا ما يزيد عدد الأسطر.',wBh:'⚠ ارتفاع المربع أكثر من 125: الأسطر الزايدة ما تبين باللعبة. حتى تحصل أسطر أكثر صغّر حجم البكسل (7 أو 6).',wBw:'⚠ عرض المربع أكثر من 1000: الأسطر تنكسر والوصف يطلع غلط.',prevh:'مرسومة مثل ما اللعبة ترسمها: نفس حجم المربع والمسافة بين الأسطر والقص.',gWrap:'⚠ باللعبة {a} سطر ينكسر لسطرين لأنه أعرض من المربع، فيبين آخر سطر بس.',gHid:'⚠ باللعبة {a} سطر ما يبين لأن المربع ما يتحمله.',iCov:'آخر سطر يطلع أطول من الباقي بثلاث مرات تقريباً (من تحديث اللعبة). التصليح يضيف سطر مخفي يغطيه.',iLong:'طول الكود {a} حرف، أكثر من الحد {b}. اللعبة ممكن ترفضه.',fxDone:'تصلّحت ✓ انسخه والصقه بالوصف',zm:'تقريب على الشخص أو الشعار',zmh:'البانر صغير جداً. قرّب حتى الشخص أو الشعار يملي البانر.',px2:'يمين ↔ يسار',py2:'فوق ↔ جوه',
+frm:'شلون تدخل الصورة',fFill:'ملء (قص)',fFit:'الصورة كاملة',fStr:'ضغط',frmh:'البانر عريض كلش (تقريباً 9 : 1). الملء يقص من فوق وجوه، الصورة كاملة تضيف أطراف على الجوانب، والضغط يكبس الصورة.',noX:'ماكو مجال تحرك يمين ويسار: العرض كله ظاهر. قرّب أول شي.',noY:'ماكو مجال تحرك فوق وجوه: الارتفاع كله ظاهر.',enh:'تصليح الصورة',eOff:'بدون',eAuto:'تلقائي',eDark:'صورة غامقة',eBright:'صورة فاتحة',eFlat:'صورة باهتة',hOff:'الصورة تبقى مثل ما هي. الأحسن لصور الـ pixel art والصور الواضحة.',hAuto:'يقرر وحده حسب الإضاءة، وبشكل خفيف.',hDark:'يفتّح الصور الغامقة والليلية.',hBright:'يغمّق الصور الفاتحة أو المحروقة بالضوء.',hFlat:'يقوّي التباين والألوان للصور الباهتة.',recm:'المقترح',auto:'تلقائي',rst:'رجّع كل شي للمقترح',fxE:'الصق كود بانر جوه حتى تشوفه هنا',tNew:'بانر جديد من صورة',tOld:'افحص أو صلّح كود',oldSet:'الفحص والتصليح يستخدمون هذي الإعدادات. حجم البكسل ياخذه من الكود الملصوق.',fxc:'انسخ الكود',iNone:'ماكو مشاكل. هذا الكود يشتغل باللعبة الحالية.',iNo:'هذا مو كود بانر.',iLh:'المسافة بين الأسطر {a}%، والصحيحة لهذا حجم البكسل {b}%. باللعبة الصورة تنضغط أو تنمط (وتحت 50% تقريباً يبين سطر واحد بس).',iLhM:'ماكو مسافة بين الأسطر بالكود، فالأسطر تطلع متباعدة.',iRows:'البانر بيه {a} سطر، والوصف هسه يبين {b} بس. الباقي يختفي.',iWide:'عرض الأسطر {a} بكسل، والوصف يتحمل {b}. كل سطر ينكسر لسطرين، فيطلع آخر سطر بس أو الوصف فارغ.',wLh:'⚠ المسافة بين الأسطر مو التلقائية: الصورة راح تنضغط أو تنمط باللعبة. هذا ما يزيد عدد الأسطر.',wBh:'⚠ ارتفاع المربع أكثر من 132: الأسطر الزايدة ما تبين باللعبة. حتى تحصل أسطر أكثر صغّر حجم البكسل (7 أو 6).',wBw:'⚠ عرض المربع أكثر من 1000: الأسطر تنكسر والوصف يطلع غلط.',prevh:'مرسومة مثل ما اللعبة ترسمها: نفس حجم المربع والمسافة بين الأسطر والقص.',gWrap:'⚠ باللعبة {a} سطر ينكسر لسطرين لأنه أعرض من المربع، فيبين آخر سطر بس.',gHid:'⚠ باللعبة {a} سطر ما يبين لأن المربع ما يتحمله.',iCov:'آخر سطر يطلع أطول من الباقي بثلاث مرات تقريباً (من تحديث اللعبة). التصليح يضيف سطر مخفي يغطيه.',iLong:'طول الكود {a} حرف، أكثر من الحد {b}. اللعبة ممكن ترفضه.',fxDone:'تصلّحت ✓ انسخه والصقه بالوصف',zm:'تقريب على الشخص أو الشعار',zmh:'البانر صغير جداً. قرّب حتى الشخص أو الشعار يملي البانر.',px2:'يمين ↔ يسار',py2:'فوق ↔ جوه',
 lh:'المسافة بين الأسطر %',br:'الإضاءة',co:'التباين',sa:'قوة الألوان',st:'التفاصيل بالأماكن المزدحمة',
 sth:'أعلى = تفاصيل أكثر بالوجوه والحواف، وأقل بالخلفية.',sm:'نعّم الخلفيات المشوشة (ثلج، حبيبات)',
 adv:'متقدم',psz:'حجم البكسل',pszh:'المقترح: 9 (مجرّب باللعبة). أصغر = صورة أدق بس كود أطول.',
@@ -182,7 +182,7 @@ ph:'الكود يطلع هنا بعد ما تختار صورة',
 mFirst:'اختار صورة أول شي',mCopied:'انسخ ✓ هسه الصقه بالوصف',mSel:'الكود متحدد، اضغط Ctrl+C حتى تنسخه',
 mOver:'حتى بأقل عدد ألوان الكود أطول من الحد. من "متقدم" كبّر حجم البكسل أو صغّر عرض المربع.',other:'English'}};
 document.querySelectorAll('[data-i18n]').forEach(e=>T.en[e.dataset.i18n]=e.innerHTML);
-Object.assign(T.en,{fxph:$('fxIn').placeholder,fxEmpty:'Paste a code first',hOff:'The picture stays as it is. Best for pixel art and clear pictures.',hAuto:'Decides by itself from the lighting, gently.',hDark:'Brightens dark and night photos.',hBright:'Darkens bright or overexposed photos.',hFlat:'Boosts contrast and colour in dull photos.',iNone:'No problems. This code works with the current game.',iNo:'This is not a banner code.',iLh:'Row spacing is {a}%. Since the December 2026 game update this shows only one line. Needs {b}%.',iLhM:'The code has no row spacing, so rows show far apart.',iRows:'The banner has {a} rows, but the bio now shows only {b}. The rest is hidden.',iWide:'Rows are {a} pixels wide, but the bio fits {b}. Each row wraps onto two lines, so only the last line shows or the bio is blank.',wLh:'⚠ Row spacing is not 88%: the picture will be squashed or stretched in the game. It does not add rows.',wBh:'⚠ Field height is over 125: the extra rows are hidden in the game. For more rows, use a smaller pixel size (7 or 6).',wBw:'⚠ Field width is over 1000: rows wrap and the bio breaks.',gWrap:'⚠ In the game {a} rows wrap onto two lines because they are wider than the field, so only the last row shows.',gHid:'⚠ In the game {a} rows are hidden because the field has no room for them.',iCov:'The last row shows about 3 times taller than the others (since the game update). The fix adds a hidden row that covers it.',iLong:'The code is {a} characters, over the {b} limit. The game may reject it.',fxDone:'Fixed ✓ copy it and paste it into your bio',ph:$('code').placeholder,mFirst:'Choose an image first',mCopied:'Copied ✓ now paste it into your bio',mSel:'Code selected, press Ctrl+C to copy it',
+Object.assign(T.en,{fxph:$('fxIn').placeholder,fxEmpty:'Paste a code first',hOff:'The picture stays as it is. Best for pixel art and clear pictures.',hAuto:'Decides by itself from the lighting, gently.',hDark:'Brightens dark and night photos.',hBright:'Darkens bright or overexposed photos.',hFlat:'Boosts contrast and colour in dull photos.',iNone:'No problems. This code works with the current game.',iNo:'This is not a banner code.',iLh:'Row spacing is {a}%, the right value for this pixel size is {b}%. In the game the picture gets squashed or stretched (below about 50% only one line shows).',iLhM:'The code has no row spacing, so rows show far apart.',iRows:'The banner has {a} rows, but the bio now shows only {b}. The rest is hidden.',iWide:'Rows are {a} pixels wide, but the bio fits {b}. Each row wraps onto two lines, so only the last line shows or the bio is blank.',wLh:'⚠ Row spacing is not the automatic one: the picture will be squashed or stretched in the game. It does not add rows.',wBh:'⚠ Field height is over 132: the extra rows are hidden in the game. For more rows, use a smaller pixel size (7 or 6).',wBw:'⚠ Field width is over 1000: rows wrap and the bio breaks.',gWrap:'⚠ In the game {a} rows wrap onto two lines because they are wider than the field, so only the last row shows.',gHid:'⚠ In the game {a} rows are hidden because the field has no room for them.',iCov:'The last row shows about 3 times taller than the others (since the game update). The fix adds a hidden row that covers it.',iLong:'The code is {a} characters, over the {b} limit. The game may reject it.',fxDone:'Fixed ✓ copy it and paste it into your bio',ph:$('code').placeholder,mFirst:'Choose an image first',mCopied:'Copied ✓ now paste it into your bio',mSel:'Code selected, press Ctrl+C to copy it',
 mOver:'Even with the fewest colours the code is over the limit. Under Advanced, raise the pixel size or lower the field width.',other:'العربية'});
 let lang='en';
 function setLang(l){lang=l;const t=T[l];document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
@@ -193,7 +193,7 @@ $('lang').addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
 {let s=null;try{s=localStorage.getItem('dws-lang')}catch(e){}setLang(s||((navigator.language||'').startsWith('ar')?'ar':'en'))}
 const pv=$('pv'),pctx=pv.getContext('2d');
 let img=null,size=9,timer=0,last=null,enhMode='off',mode='new',frame='fill';
-const REC={size:9,lim:17400,bw:1000,bh:125,lh:88,br:0,co:.1,sa:.2,st:.6,sm:false,cp:false,enh:'off'};
+const REC={size:9,lim:17400,bw:1000,bh:132,lh:'',br:0,co:.1,sa:.2,st:.6,sm:false,cp:false,enh:'off'};
 
 // ---------- grid: crop + resize (3× supersample) + colour adjust ----------
 function canvas(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
@@ -273,8 +273,10 @@ function segRow(g,w,y,lam){
   return segs.reverse();
 }
 const encode=(g,w,lam)=>Array.from({length:g.H},(_,y)=>segRow(g,w,y,lam));
-const lhNow=()=>Math.max(1,Math.min(300,parseInt($('lh').value,10)||REC.lh));
-const head=(sz=size)=>'<size='+sz+'><mspace=0.5em><line-height='+lhNow()+'%>';
+// row spacing that gives square pixels for a pixel size (from the step model below); the field can override it
+const lhAuto=sz=>Math.round(40+455/sz);
+const lhNow=(sz=size)=>{const v=parseInt($('lh').value,10);return isNaN(v)?lhAuto(sz):Math.max(1,Math.min(300,v))};
+const head=(sz=size)=>'<size='+sz+'><mspace=0.5em><line-height='+lhNow(sz)+'%>';
 const hx=v=>v.toString(16).toUpperCase().padStart(2,'0');
 // since the update the colour block of the last row hangs ~3 rows low, so the last picture row looks stretched.
 // An extra row in the bio's own background colour covers that overhang and is invisible itself.
@@ -298,14 +300,17 @@ function fit(g,w,cp,target,sz){
 // the colour block of the last row hangs about 2 rows lower since the update
 // ---------- the game's bio field, measured from screenshots after the December 2026 update ----------
 // units: the game's text units; one pixel (one space) is 0.8 x size wide.
-const REAL={FW:1002,CAP:123};       // what really fits: row width, height from the first row's top to the lowest visible block
-const HB=2.9;                        // a row's colour block is ~2.9 pixels tall; the next row paints over all but the top part
-const stepOf=lh=>1+(lh-88)*.0273;    // row-to-row distance in pixels (88% = square pixels, 32% = rows go upward)
-function lineCount(capU,cw,lh){const st=stepOf(lh);return st<=0?1:Math.max(1,Math.floor((capU/cw-HB)/st+1e-6)+1)}
+const REAL={FW:1002,CAP:139};       // what really fits: row width, height from the first row's top to the lowest visible block
+// row-to-row distance in units, fitted to in-game measurements at sizes 8 and 9 and spacings 32-100%:
+// it grows with size x spacing minus a fixed offset (so small spacings make rows go upward)
+const stepU=(sz,lh)=>.02*sz*lh-9.1;
+const hbU=sz=>2.32*sz;               // a row's colour block is ~2.9 pixels tall; the next row paints over all but its top
+function lineCount(capU,sz,lh){const st=stepU(sz,lh);return st<=0?1:Math.max(1,Math.floor((capU-hbU(sz))/st+1e-6)+1)}
 function fieldGrid(sz){const bw=+$('bw').value||REC.bw,bh=+$('bh').value||REC.bh,cw=.8*sz;
   // every row ends with an invisible '.', so it needs one cell more than its pixels; a row that does not fit wraps onto two lines.
   // the last line is the hidden cover row, so the picture gets one line less than what fits.
-  return {W:Math.max(8,Math.floor(bw/cw)-1),H:Math.max(2,lineCount(bh,cw,lhNow())-1)}}
+  const st=stepU(sz,lhNow(sz));
+  return {W:Math.max(8,Math.floor(bw/cw)-1),H:Math.max(2,lineCount(bh,sz,lhNow(sz))-1),ar:st>0?st/cw:1}}
 // whole picture inside the banner shape, side or top/bottom bars in the picture's own edge colour
 let padCache=null;
 function padded(fa){
@@ -320,12 +325,12 @@ function padded(fa){
   padCache={img,fa,c};return c;
 }
 function layout(){
-  const F=fieldGrid(size),W=F.W,maxH=F.H,fa=W/maxH;
+  const F=fieldGrid(size),W=F.W,maxH=F.H,fa=W/(maxH*F.ar);   // banner shape as the game shows it
   if(frame==='stretch')return {W,H:maxH,crop:{x:0,y:0,w:img.width,h:img.height},canX:false,canY:false};
   const src=frame==='fit'?padded(fa):img,z=+$('zm').value||1;
   const cw=src.width/z,ch=Math.min(src.height,cw/fa),cw2=Math.min(cw,ch*fa);
   const crop={src,x:(src.width-cw2)*(+$('px').value/100),y:(src.height-ch)*(+$('py').value/100),w:cw2,h:ch};
-  const H=Math.max(1,Math.min(maxH,Math.round(W*ch/cw2)));
+  const H=Math.max(1,Math.min(maxH,Math.round(W*ch/cw2/F.ar)));
   return {W,H,crop,canX:cw2<src.width-1,canY:ch<src.height-1};
 }
 
@@ -359,7 +364,7 @@ function parseRaw(v){
   return {sz:sm?+sm[1]:16,lh:lm?+lm[1]:120,rows};
 }
 function simulate(v){
-  const p=parseRaw(v),cw=.8*p.sz,st=stepOf(p.lh)*cw,hb=HB*cw,lines=[];let wrapped=0;
+  const p=parseRaw(v),cw=.8*p.sz,st=stepU(p.sz,p.lh),hb=hbU(p.sz),lines=[];let wrapped=0;
   p.rows.forEach(r=>{const w=r.reduce((n,s)=>n+s.n,0);lines.push(r);if((w+1)*cw>REAL.FW+.01){wrapped++;lines.push([])}});
   const ys=lines.map((_,i)=>i*st),y0=Math.min(0,...ys);let vis=0;
   while(vis<lines.length&&ys[vis]-y0+hb<=REAL.CAP+.01)vis++;
@@ -402,8 +407,8 @@ function enhHint(){$('enhH').textContent=T[lang]['h'+enhMode[0].toUpperCase()+en
 function setEnh(m){enhMode=m;document.querySelectorAll('#enh button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false'));enhHint()}
 $('enh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setEnh(b.dataset.m);later()});
 function setSize(n){size=n;document.querySelectorAll('#sizes button').forEach(x=>x.setAttribute('aria-pressed',+x.textContent===n?'true':'false'))}
-function markChanged(){['lim','bw','bh','lh'].forEach(k=>$(k).classList.toggle('chg',+$(k).value!==REC[k]));
-  const m=[],t=T[lang];if(Math.abs((+$('lh').value||REC.lh)-REC.lh)>2)m.push(t.wLh);if((+$('bh').value||0)>REC.bh+3)m.push(t.wBh);if((+$('bw').value||0)>REC.bw)m.push(t.wBw);
+function markChanged(){['lim','bw','bh'].forEach(k=>$(k).classList.toggle('chg',+$(k).value!==REC[k]));$('lh').classList.toggle('chg',$('lh').value!=='');$('lhA').textContent=lhAuto(size);$('lh').placeholder=(T[lang].auto||'auto')+' '+lhAuto(size);
+  const m=[],t=T[lang];if($('lh').value!==''&&Math.abs(lhNow()-lhAuto(size))>3)m.push(t.wLh);if((+$('bh').value||0)>REC.bh+3)m.push(t.wBh);if((+$('bw').value||0)>REC.bw)m.push(t.wBw);
   $('warn2').textContent=m.join(' ');$('warn2').hidden=!m.length}
 $('rst').addEventListener('click',()=>{['lim','bw','bh','lh','br','co','sa','st'].forEach(k=>$(k).value=REC[k]);
   $('sm').checked=REC.sm;$('cp').checked=REC.cp;setEnh(REC.enh);setSize(REC.size);
@@ -424,7 +429,7 @@ function analyse(v){
   if(!/<mark=#[0-9a-f]{6}/i.test(v))return {bad:true};
   const p=parseCode(v),sz=p.sz||9,F=fieldGrid(sz),lim=Math.max(500,parseInt($('lim').value,10)||REC.lim);
   const W=Math.max(0,...p.rows.map(r=>r.reduce((n,s)=>n+s.n,0))),H=p.rows.length,iss=[];
-  if(p.lh==null)iss.push({k:'lh',t:fmt('iLhM')});else if(Math.abs(p.lh-lhNow())>2)iss.push({k:'lh',t:fmt('iLh',p.lh,lhNow())});
+  if(p.lh==null)iss.push({k:'lh',t:fmt('iLhM')});else if(Math.abs(p.lh-lhNow(sz))>3)iss.push({k:'lh',t:fmt('iLh',p.lh,lhNow(sz))});
   if(!p.cover)iss.push({k:'cover',t:fmt('iCov')});
   if(H>F.H)iss.push({k:'rows',t:fmt('iRows',H,F.H)});
   if(W>F.W)iss.push({k:'wide',t:fmt('iWide',W,F.W)});

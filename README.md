@@ -24,7 +24,7 @@ That's it.
 
 - The bio is **very wide and short** (about **9 : 1** since the December 2026 game update). Wide pictures fill it best.
 - Big shapes and strong colours look better than small details.
-- **Best results:** ask an AI image tool for *pixel art on the 138 × 15 grid* with the prompt in **[PROMPT.md](PROMPT.md)**. Those images convert almost perfectly.
+- **Best results:** ask an AI image tool for *pixel art on the 137 × 15 grid* with the prompt in **[PROMPT.md](PROMPT.md)**. Those images convert almost perfectly.
 - Using a photo? pick a **Photo fix** mode (Auto, Dark, Bright or Dull photo) and use **Zoom** so the face or main shape fills the banner.
 
 ## Features
@@ -63,7 +63,7 @@ Each row is split into colour runs with dynamic programming, spending more colou
 | Pixel size | 9 |
 | Character limit | 17,400 (safety margin below ~18,400) |
 | Field size | 1000 × 125 |
-| Grid | 138 × 15 pixels (row spacing 88%) |
+| Grid | 137 × 15 pixels (row spacing 88%) |
 
 The whole tool is one file, [`index.html`](index.html), with no dependencies. To run your own copy, fork this repo and turn on **Settings → Pages → Deploy from a branch → `main`**.
 

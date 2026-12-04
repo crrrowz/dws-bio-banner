@@ -273,7 +273,7 @@ function segRow(g,w,y,lam){
 }
 const encode=(g,w,lam)=>Array.from({length:g.H},(_,y)=>segRow(g,w,y,lam));
 // row spacing that gives square pixels for a pixel size (from the step model below); the field can override it
-const lhAuto=sz=>Math.round(40+455/sz);
+const lhAuto=sz=>Math.round(29.33+528/sz);   // 88% at size 9, 95% at 8, 105% at 7, 117% at 6
 const lhNow=(sz=size)=>{const v=parseInt($('lh').value,10);return isNaN(v)?lhAuto(sz):Math.max(1,Math.min(300,v))};
 const head=(sz=size)=>'<size='+sz+'><mspace=0.5em><line-height='+lhNow(sz)+'%>';
 const hx=v=>v.toString(16).toUpperCase().padStart(2,'0');
@@ -299,14 +299,14 @@ function fit(g,w,cp,target,sz){
 // the colour block of the last row hangs about 2 rows lower since the update
 // ---------- the game's bio field, measured from screenshots after the December 2026 update ----------
 // units: the game's text units; one pixel (one space) is 0.8 x size wide.
-const REAL={FW:1002,CAP:139};
-const BOX={W:1056,H:148,PL:29,PT:8};   // the whole grey bio box around the text area (measured)       // what really fits: row width, height from the first row's top to the lowest visible block
+const REAL={FW:1002,CAP:141,GEN:138};   // CAP: lowest visible block edge (game shows 139.8, hides 147.8); GEN: what the maker fills, with a small safety margin
+const BOX={W:1050,H:147,PL:26,PT:8};   // the whole grey bio box around the text area (measured)       // what really fits: row width, height from the first row's top to the lowest visible block
 // row-to-row distance in units, fitted to in-game measurements at sizes 8 and 9 and spacings 32-100%:
 // it grows with size x spacing minus a fixed offset (so small spacings make rows go upward)
-const stepU=(sz,lh)=>.02*sz*lh-9.1;
+const stepU=(sz,lh)=>.02727*sz*lh-14.4;   // fits: size 9 at 80/88/91/92/100%, size 8 at 70/88%
 const hbU=sz=>2.32*sz;               // a row's colour block is ~2.9 pixels tall; the next row paints over all but its top
 function lineCount(capU,sz,lh){const st=stepU(sz,lh);return st<=0?1:Math.max(1,Math.floor((capU-hbU(sz))/st+1e-6)+1)}
-function fieldGrid(sz){const bw=REAL.FW-2,bh=REAL.CAP,cw=.8*sz;   // the game's field, fixed
+function fieldGrid(sz){const bw=REAL.FW-2,bh=REAL.GEN,cw=.8*sz;   // the game's field, fixed
   // every row ends with an invisible '.', so it needs one cell more than its pixels; a row that does not fit wraps onto two lines.
   // the last line is the hidden cover row, so the picture gets one line less than what fits.
   const st=stepU(sz,lhNow(sz));
@@ -429,7 +429,7 @@ function analyse(v){
   if(!/<mark=#[0-9a-f]{6}/i.test(v))return {bad:true};
   const p=parseCode(v),sz=p.sz||9,F=fieldGrid(sz),lim=Math.max(500,parseInt($('lim').value,10)||REC.lim);
   const W=Math.max(0,...p.rows.map(r=>r.reduce((n,s)=>n+s.n,0))),H=p.rows.length,iss=[];
-  if(p.lh==null)iss.push({k:'lh',t:fmt('iLhM')});else if(Math.abs(p.lh-lhNow(sz))>3)iss.push({k:'lh',t:fmt('iLh',p.lh,lhNow(sz))});
+  if(p.lh==null)iss.push({k:'lh',t:fmt('iLhM')});else if(Math.abs(p.lh-lhNow(sz))>2)iss.push({k:'lh',t:fmt('iLh',p.lh,lhNow(sz))});
   if(!p.cover)iss.push({k:'cover',t:fmt('iCov')});
   if(H>F.H)iss.push({k:'rows',t:fmt('iRows',H,F.H)});
   if(W>F.W)iss.push({k:'wide',t:fmt('iWide',W,F.W)});

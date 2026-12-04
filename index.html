@@ -324,12 +324,12 @@ let padCache=null;
 function padded(fa){
   if(padCache&&padCache.img===img&&padCache.fa===fa)return padCache.c;
   const iw=img.width,ih=img.height,wide=iw/ih<fa,cw=wide?Math.round(ih*fa):iw,ch=wide?ih:Math.round(iw/fa);
-  const s=canvas(iw,ih),sx=s.getContext('2d',{willReadFrequently:true});sx.drawImage(img,0,0);
-  const d=sx.getImageData(0,0,iw,ih).data;let r=0,g=0,b=0,n=0;
-  const add=(x,y)=>{const i=(y*iw+x)*4;r+=d[i];g+=d[i+1];b+=d[i+2];n++};
-  if(wide)for(let y=0;y<ih;y+=2){add(0,y);add(iw-1,y)}else for(let x=0;x<iw;x+=2){add(x,0);add(x,ih-1)}
-  const c=canvas(cw,ch),cx=c.getContext('2d');cx.fillStyle='rgb('+[r/n,g/n,b/n].map(Math.round)+')';cx.fillRect(0,0,cw,ch);
-  cx.drawImage(img,Math.round((cw-iw)/2),Math.round((ch-ih)/2));
+  const c=canvas(cw,ch),cx=c.getContext('2d'),ox=Math.round((cw-iw)/2),oy=Math.round((ch-ih)/2);
+  cx.imageSmoothingEnabled=false;
+  // continue the picture's own edges into the bars (a wall or table carries on), instead of a flat block
+  if(wide){cx.drawImage(img,0,0,2,ih,0,0,ox+1,ih);cx.drawImage(img,iw-2,0,2,ih,ox+iw-1,0,cw-ox-iw+1,ih)}
+  else{cx.drawImage(img,0,0,iw,2,0,0,iw,oy+1);cx.drawImage(img,0,ih-2,iw,2,0,oy+ih-1,iw,ch-oy-ih+1)}
+  cx.drawImage(img,ox,oy);
   padCache={img,fa,c};return c;
 }
 function layout(){

@@ -115,6 +115,9 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
   <div class="row newOnly"><label for="co"><span data-i18n="co">Contrast</span> <output id="coO">0.1</output></label><input type="range" id="co" min="-0.5" max="0.8" step="0.05" value="0.1"></div>
   <div class="row newOnly"><label for="sa"><span data-i18n="sa">Colour</span> <output id="saO">0.2</output></label><input type="range" id="sa" min="-1" max="1" step="0.05" value="0.2"></div>
   <div class="row"><label for="st"><span data-i18n="st">Detail on busy areas</span> <output id="stO">0.6</output></label><input type="range" id="st" min="0" max="1.5" step="0.05" value="0.6"><small><span data-i18n="sth">Higher = more detail on faces and edges, less on the background.</span></small></div>
+  <div class="row newOnly"><span style="font-weight:600"><span data-i18n="qc">Merge similar colours</span></span>
+    <div class="seg" id="qcs"><button data-q="0" aria-pressed="true"><span data-i18n="qOff">Off</span></button><button data-q="8">8</button><button data-q="12">12</button><button data-q="16">16</button><button data-q="24">24</button></div>
+    <small><span data-i18n="qch">Joins colours that are almost the same, so a face, a wall or the sky becomes one clean colour and stray pixels disappear. 12 is good for AI pixel art.</span></small></div>
   <label class="chk newOnly"><input type="checkbox" id="pa"> <span data-i18n="pa">Sharp pixel art (for AI pixel-art pictures: takes each block's own colour, no blending)</span></label>
   <label class="chk newOnly"><input type="checkbox" id="sm"> <span data-i18n="sm">Smooth noisy backgrounds (snow, grain)</span></label>
   <details>
@@ -171,7 +174,7 @@ sub:'حوّل أي صورة لبانر ملوّن بوصف حسابك بـ <b>Da
 prev:'شلون راح يطلع بالوصف',empty:'اختار صورة حتى تشوفها هنا',
 drop:'اسحب صورة هنا، أو اضغط حتى تختار، أو الصقها (Ctrl+V)',
 px:'البكسلات:',len:'طول الكود:',segs:'تغييرات اللون:',set:'الإعدادات',
-frm:'شلون تدخل الصورة',fFill:'ملء (قص)',fFit:'الصورة كاملة',fStr:'ضغط',frmh:'البانر عريض كلش (تقريباً 9 : 1). الصورة كاملة: كل صورتك تدخل، وتختار انت شنو تقص بالتقريب والسحب. الملء: يملي البانر ويقص من فوق وجوه. الضغط: يكبس الصورة.',noX:'ماكو مجال تحرك يمين ويسار: العرض كله ظاهر. قرّب أول شي.',noY:'ماكو مجال تحرك فوق وجوه: الارتفاع كله ظاهر.',enh:'تصليح الصورة',eOff:'بدون',eAuto:'تلقائي',eDark:'صورة غامقة',eBright:'صورة فاتحة',eFlat:'صورة باهتة',hOff:'الصورة تبقى مثل ما هي. الأحسن لصور الـ pixel art والصور الواضحة.',hAuto:'يقرر وحده حسب الإضاءة، وبشكل خفيف.',hDark:'يفتّح الصور الغامقة والليلية.',hBright:'يغمّق الصور الفاتحة أو المحروقة بالضوء.',hFlat:'يقوّي التباين والألوان للصور الباهتة.',recm:'المقترح',pa:'بكسل آرت حاد (لصور البكسل من الذكاء الاصطناعي: ياخذ لون كل مربع مثل ما هو، بدون خلط)',rul:'سوّي كود قياس',rulh:'يحط كود تجربة بمربع الكود: 30 سطر أحمر وأزرق، وكل خامس سطر أخضر. الصقه باللعبة ودز صورة، حتى ينقاس حجم المربع بالضبط.',srcH:'صورتك. المربع الفاتح هو اللي يدخل بالبانر: اسحبه حتى تحركه، واستخدم التقريب حتى تصغّره.',mx:'الأعلى',auto:'تلقائي',rst:'رجّع كل شي للمقترح',fixd:'حجم مربع البايو باللعبة ثابت ومقاس من اللعبة، فمو إعداد. حتى تبين أكثر أو أقل من الصورة استخدم التقريب ويمين ↔ يسار وفوق ↔ جوه.',fxE:'الصق كود بانر جوه حتى تشوفه هنا',tNew:'بانر جديد من صورة',tOld:'افحص أو صلّح كود',oldSet:'الفحص والتصليح يستخدمون هذي الإعدادات. حجم البكسل ياخذه من الكود الملصوق.',fxc:'انسخ الكود',iNone:'ماكو مشاكل. هذا الكود يشتغل باللعبة الحالية.',iNo:'هذا مو كود بانر.',iLh:'المسافة بين الأسطر {a}، والصحيحة لهذا حجم البكسل {b}. باللعبة الصورة تنضغط أو تنمط (وإذا كلش صغيرة يبين سطر واحد بس).',iLhM:'ماكو مسافة بين الأسطر بالكود، فالأسطر تطلع متباعدة.',iRows:'البانر بيه {a} سطر، والوصف هسه يبين {b} بس. الباقي يختفي.',iWide:'عرض الأسطر {a} بكسل، والوصف يتحمل {b}. كل سطر ينكسر لسطرين، فيطلع آخر سطر بس أو الوصف فارغ.',wLh:'⚠ المسافة بين الأسطر مو التلقائية: الصورة راح تنضغط أو تنمط باللعبة. هذا ما يزيد عدد الأسطر.',prevh:'مرسومة مثل ما اللعبة ترسمها: نفس حجم المربع والمسافة بين الأسطر والقص.',gWrap:'⚠ باللعبة {a} سطر ينكسر لسطرين لأنه أعرض من المربع، فيبين آخر سطر بس.',gHid:'⚠ باللعبة {a} سطر ما يبين لأن المربع ما يتحمله.',iCov:'آخر سطر يطلع أطول من الباقي بثلاث مرات تقريباً (من تحديث اللعبة). التصليح يضيف سطر مخفي يغطيه.',iLong:'طول الكود {a} حرف، أكثر من الحد {b}. اللعبة ممكن ترفضه.',fxDone:'تصلّحت ✓ انسخه والصقه بالوصف',zm:'تقريب على الشخص أو الشعار',zmh:'البانر صغير جداً. قرّب حتى الشخص أو الشعار يملي البانر.',px2:'يمين ↔ يسار',py2:'فوق ↔ جوه',
+frm:'شلون تدخل الصورة',fFill:'ملء (قص)',fFit:'الصورة كاملة',fStr:'ضغط',frmh:'البانر عريض كلش (تقريباً 9 : 1). الصورة كاملة: كل صورتك تدخل، وتختار انت شنو تقص بالتقريب والسحب. الملء: يملي البانر ويقص من فوق وجوه. الضغط: يكبس الصورة.',noX:'ماكو مجال تحرك يمين ويسار: العرض كله ظاهر. قرّب أول شي.',noY:'ماكو مجال تحرك فوق وجوه: الارتفاع كله ظاهر.',enh:'تصليح الصورة',eOff:'بدون',eAuto:'تلقائي',eDark:'صورة غامقة',eBright:'صورة فاتحة',eFlat:'صورة باهتة',hOff:'الصورة تبقى مثل ما هي. الأحسن لصور الـ pixel art والصور الواضحة.',hAuto:'يقرر وحده حسب الإضاءة، وبشكل خفيف.',hDark:'يفتّح الصور الغامقة والليلية.',hBright:'يغمّق الصور الفاتحة أو المحروقة بالضوء.',hFlat:'يقوّي التباين والألوان للصور الباهتة.',recm:'المقترح',qc:'دمج الألوان المتقاربة',qOff:'بدون',qch:'يوحّد الألوان القريبة من بعض، فالوجه أو الجدار أو السما يصير لون واحد نظيف وتختفي النقاط المتفرقة. 12 زين لصور البكسل من الذكاء الاصطناعي.',pa:'بكسل آرت حاد (لصور البكسل من الذكاء الاصطناعي: ياخذ لون كل مربع مثل ما هو، بدون خلط)',rul:'سوّي كود قياس',rulh:'يحط كود تجربة بمربع الكود: 30 سطر أحمر وأزرق، وكل خامس سطر أخضر. الصقه باللعبة ودز صورة، حتى ينقاس حجم المربع بالضبط.',srcH:'صورتك. المربع الفاتح هو اللي يدخل بالبانر: اسحبه حتى تحركه، واستخدم التقريب حتى تصغّره.',mx:'الأعلى',auto:'تلقائي',rst:'رجّع كل شي للمقترح',fixd:'حجم مربع البايو باللعبة ثابت ومقاس من اللعبة، فمو إعداد. حتى تبين أكثر أو أقل من الصورة استخدم التقريب ويمين ↔ يسار وفوق ↔ جوه.',fxE:'الصق كود بانر جوه حتى تشوفه هنا',tNew:'بانر جديد من صورة',tOld:'افحص أو صلّح كود',oldSet:'الفحص والتصليح يستخدمون هذي الإعدادات. حجم البكسل ياخذه من الكود الملصوق.',fxc:'انسخ الكود',iNone:'ماكو مشاكل. هذا الكود يشتغل باللعبة الحالية.',iNo:'هذا مو كود بانر.',iLh:'المسافة بين الأسطر {a}، والصحيحة لهذا حجم البكسل {b}. باللعبة الصورة تنضغط أو تنمط (وإذا كلش صغيرة يبين سطر واحد بس).',iLhM:'ماكو مسافة بين الأسطر بالكود، فالأسطر تطلع متباعدة.',iRows:'البانر بيه {a} سطر، والوصف هسه يبين {b} بس. الباقي يختفي.',iWide:'عرض الأسطر {a} بكسل، والوصف يتحمل {b}. كل سطر ينكسر لسطرين، فيطلع آخر سطر بس أو الوصف فارغ.',wLh:'⚠ المسافة بين الأسطر مو التلقائية: الصورة راح تنضغط أو تنمط باللعبة. هذا ما يزيد عدد الأسطر.',prevh:'مرسومة مثل ما اللعبة ترسمها: نفس حجم المربع والمسافة بين الأسطر والقص.',gWrap:'⚠ باللعبة {a} سطر ينكسر لسطرين لأنه أعرض من المربع، فيبين آخر سطر بس.',gHid:'⚠ باللعبة {a} سطر ما يبين لأن المربع ما يتحمله.',iCov:'آخر سطر يطلع أطول من الباقي بثلاث مرات تقريباً (من تحديث اللعبة). التصليح يضيف سطر مخفي يغطيه.',iLong:'طول الكود {a} حرف، أكثر من الحد {b}. اللعبة ممكن ترفضه.',fxDone:'تصلّحت ✓ انسخه والصقه بالوصف',zm:'تقريب على الشخص أو الشعار',zmh:'البانر صغير جداً. قرّب حتى الشخص أو الشعار يملي البانر.',px2:'يمين ↔ يسار',py2:'فوق ↔ جوه',
 lh:'المسافة بين الأسطر %',br:'الإضاءة',co:'التباين',sa:'قوة الألوان',st:'التفاصيل بالأماكن المزدحمة',
 sth:'أعلى = تفاصيل أكثر بالوجوه والحواف، وأقل بالخلفية.',sm:'نعّم الخلفيات المشوشة (ثلج، حبيبات)',
 adv:'متقدم',psz:'حجم البكسل',pszh:'المقترح: 9 (مجرّب باللعبة). أصغر = صورة أدق بس كود أطول.',
@@ -196,8 +199,8 @@ function setLang(l){lang=l;const t=T[l];document.documentElement.lang=l;document
 $('lang').addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
 {let s=null;try{s=localStorage.getItem('dws-lang')}catch(e){}setLang(s||((navigator.language||'').startsWith('ar')?'ar':'en'))}
 const pv=$('pv'),pctx=pv.getContext('2d');
-let img=null,size=9,timer=0,last=null,enhMode='off',mode='new',frame='fit';
-const REC={size:9,lim:17400,lh:'',br:0,co:.1,sa:.2,st:.6,sm:false,pa:false,cp:false,enh:'off'};
+let qcN=0,img=null,size=9,timer=0,last=null,enhMode='off',mode='new',frame='fit';
+const REC={size:9,lim:17400,lh:'',br:0,co:.1,sa:.2,st:.6,sm:false,pa:false,qc:0,cp:false,enh:'off'};
 
 // ---------- grid: crop + resize (3× supersample) + colour adjust ----------
 function canvas(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
@@ -251,7 +254,22 @@ function adjust(d,W,H,o){
   for(let i=0;i<d.length;i+=3){let r=Math.pow(d[i]/255,gam),g=Math.pow(d[i+1]/255,gam),b=Math.pow(d[i+2]/255,gam);
     const l=.3*r+.59*g+.11*b;r=l+(r-l)*sat;g=l+(g-l)*sat;b=l+(b-l)*sat;
     d[i]=cl(((r-.5)*con+.5)*255);d[i+1]=cl(((g-.5)*con+.5)*255);d[i+2]=cl(((b-.5)*con+.5)*255)}
+  if(o.q)quantize(d,W*H,o.q);
   return {W,H,d};
+}
+// k-means on the grid's colours: every pixel gets the nearest of k colours (deterministic start: farthest-point picks)
+function quantize(d,n,k){
+  const wt=[.3,.59,.11],dist=(i,c)=>{let s=0;for(let j=0;j<3;j++){const v=d[i*3+j]-c[j];s+=wt[j]*v*v}return s};
+  let sum=[0,0,0];for(let i=0;i<n;i++)for(let j=0;j<3;j++)sum[j]+=d[i*3+j]/n;
+  const C=[sum],best=new Float64Array(n).fill(Infinity);
+  while(C.length<k){let far=0,fv=-1;const c=C[C.length-1];
+    for(let i=0;i<n;i++){const v=dist(i,c);if(v<best[i])best[i]=v;if(best[i]>fv){fv=best[i];far=i}}
+    if(fv<20)break;C.push([d[far*3],d[far*3+1],d[far*3+2]])}
+  const lab=new Int32Array(n);
+  for(let it=0;it<10;it++){const acc=C.map(()=>[0,0,0,0]);
+    for(let i=0;i<n;i++){let bi=0,bv=Infinity;for(let c=0;c<C.length;c++){const v=dist(i,C[c]);if(v<bv){bv=v;bi=c}}lab[i]=bi;const a=acc[bi];a[0]+=d[i*3];a[1]+=d[i*3+1];a[2]+=d[i*3+2];a[3]++}
+    acc.forEach((a,c)=>{if(a[3])C[c]=[a[0]/a[3],a[1]/a[3],a[2]/a[3]]})}
+  for(let i=0;i<n;i++)for(let j=0;j<3;j++)d[i*3+j]=Math.round(C[lab[i]][j]);
 }
 
 // ---------- importance: edges + colourful areas get more colour changes ----------
@@ -381,7 +399,7 @@ function run(){
   if(!img)return;
   const L=layout(),pan=frame!=='stretch';lastL=L;drawSrc(L);$('zRow').hidden=!pan;$('pxRow').hidden=!pan;$('pyRow').hidden=!pan;
   $('px').disabled=!L.canX;$('py').disabled=!L.canY;$('pxH').hidden=L.canX;$('pyH').hidden=L.canY;
-  const g=makeGrid(L.crop,L.W,L.H,{mode:enhMode,smooth:$('sm').checked,sharp:$('pa').checked,br:+$('br').value,co:+$('co').value,sa:+$('sa').value});
+  const g=makeGrid(L.crop,L.W,L.H,{mode:enhMode,smooth:$('sm').checked,sharp:$('pa').checked,q:qcN,br:+$('br').value,co:+$('co').value,sa:+$('sa').value});
   const w=importance(g,+$('st').value),cp=$('cp').checked,res=fit(g,w,cp,lim,size);
   const code=buildCode(res.rows,cp,size);last=code;
   $('code').value=code;
@@ -456,7 +474,7 @@ function markChanged(){['lim'].forEach(k=>$(k).classList.toggle('chg',+$(k).valu
   const m=[],t=T[lang];if($('lh').value!==''&&Math.abs(lhNow()-lhAuto(size))>3)m.push(t.wLh);
   $('warn2').textContent=m.join(' ');$('warn2').hidden=!m.length}
 $('rst').addEventListener('click',()=>{['lim','lh','br','co','sa','st'].forEach(k=>$(k).value=REC[k]);
-  $('sm').checked=REC.sm;$('pa').checked=REC.pa;$('cp').checked=REC.cp;setEnh(REC.enh);setSize(REC.size);
+  $('sm').checked=REC.sm;$('pa').checked=REC.pa;setQ(REC.qc);$('cp').checked=REC.cp;setEnh(REC.enh);setSize(REC.size);
   frame='fit';document.querySelectorAll('#frm button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='fit'?'true':'false'));run()});
 
 // ---------- check or fix a banner code ----------
@@ -518,6 +536,8 @@ $('frm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('tNew').addEventListener('click',()=>setMode('new'));$('tOld').addEventListener('click',()=>setMode('old'));
 $('ruler').addEventListener('click',()=>{const rows=[];for(let i=0;i<30;i++)rows.push('<mark=#'+(i%5===4?'00C000':i%2?'0000FF':'FF0000')+'>'+' '.repeat(60)+'<alpha=#00>.');
   const v=head(size)+rows.join('<br><alpha=#FF>');$('code').value=v;$('len').textContent=v.length.toLocaleString('en-US');simulate(v);$('code').scrollIntoView({behavior:'smooth',block:'center'})});
+function setQ(q){qcN=q;document.querySelectorAll('#qcs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===q?'true':'false'))}
+$('qcs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setQ(+b.dataset.q);later()});
 uiReady=true;setEnh('off');
 run();
 }

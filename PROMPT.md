@@ -32,9 +32,15 @@ MUST-SHOW DETAILS: [e.g. the eyes, the propeller hat, the lollipop]
 - Eyes: a dark 2 x 2 block with a 1-block white highlight.
 - 1-block dark outline around the subject and around each must-show detail.
 
+COLOURS (very important):
+- Use a small fixed palette of at most 10 colours for the whole picture, and reuse those exact colours everywhere.
+- Every part is ONE flat colour: the face/skin one colour, the hair one colour, each piece of clothing one colour, each object one colour. A part may have at most ONE extra darker shade, used only for its outline or one clear shadow shape.
+- The background is 1 or 2 flat colours in big simple shapes or wide horizontal bands. No clouds of mixed colours, no small patches, no texture.
+- Blocks next to each other inside the same part must be EXACTLY the same colour. No speckles, no single odd blocks, no noise, no slightly different shades.
+- Keep the real colours of the subject (skin tone, a red rose, a blue hat), but each as one clean colour.
+- Strong contrast between the subject and the background, and between neighbouring parts.
+
 STYLE:
-- At most 12 flat colours. Large areas of one colour and long horizontal runs of one colour.
-- Strong contrast between the subject and the background.
 - No gradients, no soft shading, no dithering, no anti-aliasing, no blur, no texture, no noise, no text, no logos, no frame.
 ```
 
@@ -46,7 +52,7 @@ Draw everything inside one horizontal band across the vertical middle of the ima
 The band is 16 big square blocks tall and about 140 blocks wide; every block one flat colour.
 Scene, composed left to right like a comic strip: [describe it, e.g. "a soldier in a gas mask lying behind a rifle, facing right, with a burning truck behind him"]. The subject is wide and short (head close-up, lying, leaning or side view), never a tall standing figure. Fill the whole width with the scene.
 MUST-SHOW DETAILS: [e.g. the gas-mask lenses, the red armband, the rifle], each at least 2 x 2 blocks with strong contrast and a 1-block dark outline.
-At most 12 flat colours, long horizontal runs of one colour, no gradients, no dithering, no anti-aliasing, no text, no logos, no frame.
+Palette of at most 10 colours reused everywhere; every part ONE flat colour (plus at most one darker shade for its outline); background 1-2 flat colours; blocks inside a part EXACTLY the same colour, no speckles or texture; no gradients, no dithering, no anti-aliasing, no text, no logos, no frame.
 ```
 
 ## Prompt C: a famous character or anything the AI refuses
@@ -62,7 +68,7 @@ Draw it as 16-bit game sprite pixel art for a very wide, very short banner (9 ti
 - The band is 16 big square blocks tall and about 140 blocks wide; every block one flat colour.
 - The character is wide and short (head close-up turned sideways, lying, leaning), never a tall standing figure; other things side by side with it; the scene fills the whole width.
 - Eyes a dark 2 x 2 block with a white highlight; every important detail at least 2 x 2 blocks with strong contrast and a dark outline.
-- At most 12 flat colours, long horizontal runs of one colour, no gradients, no dithering, no anti-aliasing, no text, no logos, no frame.
+- Palette of at most 10 colours reused everywhere; every part ONE flat colour (plus at most one darker shade for its outline); background 1-2 flat colours; blocks inside a part EXACTLY the same colour, no speckles or texture; no gradients, no dithering, no anti-aliasing, no text, no logos, no frame.
 ```
 
 ## Settings in the banner maker for these images
@@ -70,6 +76,8 @@ Draw it as 16-bit game sprite pixel art for a very wide, very short banner (9 ti
 - **Detail on busy areas: 1.0 – 1.5** (spends more of the code on the face and small details, less on the background).
 - **Smoothing: off** (it erases 1-pixel details like eye highlights and glasses frames).
 - **Sharp pixel art: on** (takes each block's own colour instead of blending neighbours).
+- **Merge similar colours: 12** (joins almost-equal shades the AI still leaves, so every area becomes one clean colour).
+- Pixel size **6** for AI pictures (23 rows, closest to how many blocks the AI really draws).
 - **Photo fix: Off**, brightness, contrast and colour at **0** (the colours are already clean).
 - **Fit the picture: Fill (crop)**, then drag the box onto the band (and Zoom if the band is thinner than the box).
 - Pixel size **9** (16 rows). Pixel size 8 gives 17 rows, 6 gives 23.

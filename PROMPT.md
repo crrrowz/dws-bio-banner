@@ -12,30 +12,31 @@ AI image tools (Gemini, ChatGPT and others) only make a few fixed shapes: square
 
 So the prompts below ask for **21:9** and put everything that matters in **a thin band across the middle**. Above and below that band is plain background that the banner maker cuts off. In the banner maker choose **Fill (crop)** and drag the box onto the band.
 
-## Prompt A: turn my picture into a banner
+## Prompt A: redraw my picture for the banner (same idea, made to convert perfectly)
+
+The AI may change the pose and layout. It keeps the idea and the look of your picture, but redraws it so every detail survives at 16 pixels tall.
 
 ```
-Redraw this image as pixel art in the style of a 16-bit game sprite.
+Use this image only as the idea. Re-create it from scratch as a new picture made for a tiny 16-pixel-tall game banner. Keep who/what it is, the colours and the mood. You may change the pose and layout so it fits a wide, short strip.
 
-Aspect ratio 21:9 (the widest you can make).
+Size and layout:
+- Aspect ratio 21:9 (the widest you can make).
+- Only a thin strip across the middle (about 30% of the height) will be used. Put EVERYTHING inside that strip, spread across the full width. Above and below it: one plain flat background colour, nothing else.
+- Make the subject wide and short: a close-up of the face (forehead to chin), a side view, or the subject lying or leaning, with the key objects placed next to it.
 
-Composition (very important):
-- The picture will be cut down to a thin horizontal strip: only the middle 30% of the height is kept.
-- Put the subject and ALL important details inside that middle strip, stretched across the width. Use a close-up of the face (from the forehead to the chin) or a side view, so the subject is wide and short.
-- Above and below the strip: only plain background in one flat colour. No details there.
+Pixel grid (most important):
+- Draw ONLY with big square blocks, as if the strip were exactly 16 blocks tall and 137 blocks wide. Each block is one solid flat colour.
+- No detail smaller than one block. Nothing in between blocks.
 
-Pixel grid: draw it on a coarse grid of about 140 x 60 big square blocks, so the middle strip is about 16 blocks tall. Every block is a hard square of one flat colour.
+Make it readable at that tiny size:
+- MUST-SHOW DETAILS: [e.g. the eyes, the nose, the pink tongue, the cup]. Draw each one bigger than real life, at least 2 x 2 blocks, in a colour that strongly contrasts with what is around it.
+- Eyes: a dark 2 x 2 block with 1 white highlight block.
+- A 1-block dark outline around the subject and around each must-show detail.
+- Use at most 10 colours in the whole picture.
+- Big areas of the same colour, and long horizontal runs of the same colour. No single stray blocks except eye highlights.
+- Bright subject on a simple dark background, or dark subject on a bright one.
 
-MUST-SHOW DETAILS: [e.g. the eyes, the glasses, the tongue, the cup]
-- Draw each one bigger than real life, at least 2 x 2 blocks, with strong contrast against what is around it.
-- Eyes: a dark block with 1 bright white highlight block.
-- Keep at least 1 block of contrasting colour between neighbouring details.
-
-Style rules:
-- Hard square pixels only: no anti-aliasing, no blur, no gradients, no dithering, no texture, no noise.
-- At most 16 flat colours. Thick dark 1-block outline around the subject.
-- High contrast: bright subject on a simple dark background, or the opposite.
-- No text, no logos, no frame, no borders.
+Never: gradients, shading with many tones, dithering, anti-aliasing, blur, texture, noise, text, logos, frames or borders.
 ```
 
 ## Prompt B: make a banner from scratch
@@ -52,6 +53,7 @@ Max 16 flat colours, thick dark outline, no gradients, no dithering, no anti-ali
 
 - **Detail on busy areas: 1.0 – 1.5** (spends more of the code on the face and small details, less on the background).
 - **Smoothing: off** (it erases 1-pixel details like eye highlights and glasses frames).
+- **Sharp pixel art: on** (takes each block's own colour instead of blending neighbours).
 - **Photo fix: Off**, brightness, contrast and colour at **0** (the colours are already clean).
 - **Fit the picture: Fill (crop)**, then drag the box in the picture view onto the middle strip (use Zoom if the strip is thinner than the box).
 - Pixel size **9** (16 rows). Pixel size 8 gives 17 rows, 6 gives 23.

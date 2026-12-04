@@ -1,10 +1,14 @@
 # AI image prompt: make a picture that converts perfectly
 
-The bio banner is a tiny grid: **137 × 16 pixels** at the default size (155 × 17 at pixel size 8; it was 140 × 25 before the December 2026 game update), and the code length only allows roughly **one colour change every 4 pixels**. A normal photo has thousands of colours and fine detail, so it turns blurry, and small things like eyes or glasses vanish.
+**Most people only need Prompt A.** Upload your picture to an AI image tool (Gemini, ChatGPT, …) together with Prompt A, and write the 3 or 4 most important things of your picture in the `MUST-SHOW DETAILS` line.
 
-The fix is to ask the AI for **pixel art with big square blocks**, the way old 16-bit game sprites were drawn: big flat colours, a dark outline, and the important details (eyes, glasses, mouth, weapon) **drawn bigger than real life** so they still show at 16 pixels tall.
+| Prompt | Use it when |
+|---|---|
+| **A** | You have a picture (a photo, a drawing, a pet, yourself). **Start here.** |
+| B | You have no picture and want the AI to draw a scene you describe. |
+| C | The AI refuses your picture because it is a film, cartoon or game character. |
 
-Upload your picture to an AI image tool (one that can edit images) with prompt A. Fill in the `[MUST-SHOW DETAILS]` line with what matters in your picture. No picture? Use prompt B. A famous character, or the AI refuses? Use prompt C.
+Then in the banner maker: pixel size **6**, **Sharp pixel art** on, **Merge similar colours: 12**, **Whole picture**. The maker cuts off the plain border around the AI's strip by itself.
 
 ## The real problem: the banner is a thin strip
 

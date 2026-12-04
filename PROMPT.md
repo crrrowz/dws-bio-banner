@@ -6,47 +6,49 @@ The fix is to ask the AI for **pixel art with big square blocks**, the way old 1
 
 Upload your picture to an AI image tool (one that can edit images) with prompt A. Fill in the `[MUST-SHOW DETAILS]` line with what matters in your picture. No picture? Use prompt B.
 
-## Why the AI ignores "2740 x 320"
+## Why this canvas size
 
-AI image tools (Gemini, ChatGPT and others) only make a few fixed shapes: square, 4:3, 16:9 and at most **21:9**. They ignore an exact size like 2740 x 320 and give you a square or 16:9 picture. The banner is about **8.6 : 1**, much wider than any of those.
+AI image tools make a 2800 x 500 (5.6 : 1) picture well, but often refuse something as wide as the banner (about 8.6 : 1). So the prompt keeps the 2800 x 500 canvas on a 140 x 25 grid, and puts everything that matters in the **middle 16 rows**. The banner maker cuts off the plain rows above and below, so every grid block becomes one banner pixel.
 
-So the prompts below ask for **21:9** and put everything that matters in **a thin band across the middle**. Above and below that band is plain background that the banner maker cuts off. In the banner maker choose **Fill (crop)** and drag the box onto the band.
-
-## Prompt A: redraw my picture for the banner (same idea, made to convert perfectly)
-
-The AI may change the pose and layout. It keeps the idea and the look of your picture, but redraws it so every detail survives at 16 pixels tall.
+## Prompt A: turn my picture into a banner
 
 ```
-Use this image only as the idea. Re-create it from scratch as a new picture made for a tiny 16-pixel-tall game banner. Keep who/what it is, the colours and the mood. You may change the pose and layout so it fits a wide, short strip.
+Redraw this image as a pixel-art banner for a tiny in-game profile, in the style of a 16-bit game sprite.
 
-Size and layout:
-- Aspect ratio 21:9 (the widest you can make).
-- Only a thin strip across the middle (about 30% of the height) will be used. Put EVERYTHING inside that strip, spread across the full width. Above and below it: one plain flat background colour, nothing else.
-- Make the subject wide and short: a close-up of the face (forehead to chin), a side view, or the subject lying or leaning, with the key objects placed next to it.
+Canvas: exactly 2800 x 500 pixels (ultra-wide 5.6:1). Draw it as if the real canvas were only 140 x 25 pixels, then scale it up 20x with nearest-neighbour, so every "pixel" is a sharp 20 x 20 square block aligned to the grid.
 
-Pixel grid (most important):
-- Draw ONLY with big square blocks, as if the strip were exactly 16 blocks tall and 137 blocks wide. Each block is one solid flat colour.
-- No detail smaller than one block. Nothing in between blocks.
+IMPORTANT: only the middle 16 rows of the 25 will be shown (rows 5 to 20). Put the subject and every important detail inside those middle 16 rows. The top 4 rows and the bottom 5 rows must be plain background only.
 
-Make it readable at that tiny size:
-- MUST-SHOW DETAILS: [e.g. the eyes, the nose, the pink tongue, the cup]. Draw each one bigger than real life, at least 2 x 2 blocks, in a colour that strongly contrasts with what is around it.
-- Eyes: a dark 2 x 2 block with 1 white highlight block.
-- A 1-block dark outline around the subject and around each must-show detail.
-- Use at most 10 colours in the whole picture.
-- Big areas of the same colour, and long horizontal runs of the same colour. No single stray blocks except eye highlights.
-- Bright subject on a simple dark background, or dark subject on a bright one.
+MUST-SHOW DETAILS: [e.g. her round glasses, both eyes, the white hair, the shotgun]
+These details are the most important part of the image. Every one of them must be clearly readable inside the middle 140 x 16:
+- Exaggerate them like a game sprite: draw each detail bigger than it is in real life, at least 2 x 2 grid pixels.
+- Eyes: a dark 2-pixel block for each eye with 1 bright white highlight pixel, clearly separated from the skin.
+- Glasses: a continuous 1-pixel frame line in a colour that contrasts strongly with the skin (dark frame on light skin, bright frame on dark skin), with lens pixels a different colour from the skin.
+- Mouth, nose, eyebrows, hair edge, hands and held objects: simplify to 1-2 strong pixel shapes each, never blended into the surrounding colour.
+- Keep at least 1 pixel of contrasting colour between neighbouring details so they do not merge.
 
-Never: gradients, shading with many tones, dithering, anti-aliasing, blur, texture, noise, text, logos, frames or borders.
+Composition:
+- Close-up framing: the face (forehead to chin) fills at least 10 of the 16 middle rows, so the face has room for eyes and glasses.
+- Subject placed [left / center / right]; extend the background sideways to fill the width. Do not stretch the subject.
+
+Style rules:
+- Pixel art only: hard square pixels, no anti-aliasing, no blur, no gradients, no dithering, no noise, no texture.
+- Maximum 16 flat colours. Skin, hair, clothes and background each 1-3 colours.
+- Thick 1-pixel dark outline around the subject.
+- High contrast: bright subject on a simple dark background (or the opposite). No mid-grey on mid-grey.
+- Background: one or two flat colours or wide horizontal bands, with no objects that compete with the subject.
+- No text, no logos, no borders, no frame, no black bars.
 ```
 
 ## Prompt B: make a banner from scratch
 
 ```
-16-bit game sprite style pixel art. Aspect ratio 21:9 (the widest you can make).
-Only the middle 30% of the height will be used: draw [describe it, e.g. "a soldier in a gas mask lying behind a rifle, facing right"] wide and short inside that middle strip, across the whole width. Above and below the strip: plain flat background only.
-Coarse grid of about 140 x 60 big square blocks (the strip is about 16 blocks tall).
-MUST-SHOW DETAILS: [e.g. the gas-mask lenses, the red armband, the rifle], each at least 2 x 2 blocks with strong contrast.
-Max 16 flat colours, thick dark outline, no gradients, no dithering, no anti-aliasing, no text, no border.
+16-bit game sprite style pixel-art banner, exactly 2800 x 500 pixels, drawn on a 140 x 25 pixel grid and scaled up 20x with nearest-neighbour (hard square 20 x 20 blocks).
+Only the middle 16 rows (rows 5 to 20) will be shown: put the subject and all details there; the top 4 and bottom 5 rows are plain background.
+Subject: [describe it, e.g. "a soldier in a gas mask holding a rifle, facing right"], close-up, the face filling at least 10 of the 16 middle rows, placed [left / center / right].
+MUST-SHOW DETAILS: [e.g. the gas-mask eye lenses, the red armband, the rifle]. Exaggerate each one to at least 2 x 2 pixels with strong contrast against its surroundings, separated by at least 1 contrasting pixel.
+Background: [e.g. "dark red sky with a black ruined city skyline as flat silhouettes"].
+Style: max 16 flat colours, thick dark outline, high contrast, no gradients, no dithering, no anti-aliasing, no texture, no text, no border.
 ```
 
 ## Settings in the banner maker for these images
@@ -55,7 +57,7 @@ Max 16 flat colours, thick dark outline, no gradients, no dithering, no anti-ali
 - **Smoothing: off** (it erases 1-pixel details like eye highlights and glasses frames).
 - **Sharp pixel art: on** (takes each block's own colour instead of blending neighbours).
 - **Photo fix: Off**, brightness, contrast and colour at **0** (the colours are already clean).
-- **Fit the picture: Fill (crop)**, then drag the box in the picture view onto the middle strip (use Zoom if the strip is thinner than the box).
+- **Fit the picture: Fill (crop)**, box in the middle (Up ↔ down 50%), so the middle 16 rows are used.
 - Pixel size **9** (16 rows). Pixel size 8 gives 17 rows, 6 gives 23.
 
 ## For real photos

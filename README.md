@@ -25,11 +25,13 @@ That's it.
 - The bio is **very wide and short** (about **9 : 1** since the December 2026 game update). Wide pictures fill it best.
 - Big shapes and strong colours look better than small details.
 - **Best results:** ask an AI image tool for *pixel art on the 138 × 15 grid* with the prompt in **[PROMPT.md](PROMPT.md)**. Those images convert almost perfectly.
-- Using a photo? Keep **Auto enhance** on and use **Zoom** so the face or main shape fills the banner.
+- Using a photo? pick a **Photo fix** mode (Auto, Dark, Bright or Dull photo) and use **Zoom** so the face or main shape fills the banner.
 
 ## Features
 
-- **Fix an old banner:** after the December 2026 game update, old codes show only one line. Paste the old code into *Fix an old banner* and it gets the new row spacing.
+- **Check or fix a banner code:** paste any code to see a preview and a list of problems (old row spacing, too many rows, too wide, too long). *Fix problems* repairs them with the settings above. Old codes from before the December 2026 game update show only one line until fixed.
+- **Photo fix modes:** Off, Auto, Dark photo, Bright photo, Dull photo.
+- **Recommended values** shown under every Advanced setting, with a *Reset everything to recommended* button.
 
 - Live preview of how it will look in your bio
 - Automatically fits the game's ~18,400 character limit

@@ -79,11 +79,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 details{border-top:1px solid var(--line);padding-top:8px}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .num{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:6px 0}
+.num input.chg{border-color:#e0a030;box-shadow:0 0 0 1px #e0a030}
+.rec{display:block;color:var(--mut);font-size:12px;line-height:1.3}
+.btn2{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
 .num input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px;direction:ltr}
 </style>
 <section class="panel ctl" aria-label="Settings">
   <h2 style="font-size:22px"><span data-i18n="set">Settings</span></h2>
-  <label class="chk"><input type="checkbox" id="au" checked> <span data-i18n="au">Auto enhance (fixes dark or dull photos)</span></label>
+  <div class="row"><span style="font-weight:600"><span data-i18n="enh">Photo fix</span></span>
+    <div class="seg" id="enh"><button data-m="off" aria-pressed="true"><span data-i18n="eOff">Off</span></button><button data-m="auto"><span data-i18n="eAuto">Auto</span></button><button data-m="dark"><span data-i18n="eDark">Dark photo</span></button><button data-m="bright"><span data-i18n="eBright">Bright photo</span></button><button data-m="flat"><span data-i18n="eFlat">Dull photo</span></button></div>
+    <small id="enhH"></small></div>
   <div class="row" id="zRow" hidden><label for="zm"><span data-i18n="zm">Zoom on the subject</span> <output id="zmO">1.0×</output></label><input type="range" id="zm" min="1" max="4" step="0.05" value="1"><small><span data-i18n="zmh">The banner is tiny. Zoom in so the person or logo fills it.</span></small></div>
   <div class="row" id="pxRow" hidden><label for="px"><span data-i18n="px2">Left ↔ right</span> <output id="pxO">50%</output></label><input type="range" id="px" min="0" max="100" value="50"></div>
   <div class="row" id="pyRow" hidden><label for="py"><span data-i18n="py2">Up ↔ down</span> <output id="pyO">50%</output></label><input type="range" id="py" min="0" max="100" value="50"></div>
@@ -96,13 +101,14 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <summary><span data-i18n="adv">Advanced</span></summary>
     <div class="row"><span style="font-weight:600"><span data-i18n="psz">Pixel size</span></span>
       <div class="seg" id="sizes"><button>6</button><button>7</button><button>8</button><button aria-pressed="true">9</button><button>10</button><button>11</button><button>12</button></div>
-      <small><span data-i18n="pszh">9 is tested in game. Smaller = sharper picture but longer code.</span></small></div>
-    <div class="num"><label for="lim"><span data-i18n="lim">Character limit</span></label><input type="number" id="lim" min="1000" max="100000" step="100" value="17400"></div>
-    <div class="num"><label for="bw"><span data-i18n="bw">Field width</span></label><input type="number" id="bw" min="300" max="2000" step="5" value="1000"></div>
-    <div class="num"><label for="bh"><span data-i18n="bh">Field height</span></label><input type="number" id="bh" min="50" max="600" step="5" value="125"></div>
-    <div class="num"><label for="lh"><span data-i18n="lh">Row spacing %</span></label><input type="number" id="lh" min="5" max="200" step="1" value="88"></div>
+      <small><span data-i18n="pszh">Recommended: 9 (tested in game). Smaller = sharper picture but longer code.</span></small></div>
+    <div class="num"><label for="lim"><span data-i18n="lim">Character limit</span><span class="rec"><span data-i18n="recm">Recommended</span>: 17,400</span></label><input type="number" id="lim" min="1000" max="100000" step="100" value="17400"></div>
+    <div class="num"><label for="bw"><span data-i18n="bw">Field width</span><span class="rec"><span data-i18n="recm">Recommended</span>: 1000</span></label><input type="number" id="bw" min="300" max="2000" step="5" value="1000"></div>
+    <div class="num"><label for="bh"><span data-i18n="bh">Field height</span><span class="rec"><span data-i18n="recm">Recommended</span>: 125</span></label><input type="number" id="bh" min="50" max="600" step="5" value="125"></div>
+    <div class="num"><label for="lh"><span data-i18n="lh">Row spacing %</span><span class="rec"><span data-i18n="recm">Recommended</span>: 88</span></label><input type="number" id="lh" min="5" max="200" step="1" value="88"></div>
     <label class="chk"><input type="checkbox" id="cp"> <span data-i18n="cp">Compatibility mode (#RRGGBBFF + &lt;/mark&gt;, longer code)</span></label>
-    <small style="color:var(--mut);font-size:13px"><span data-i18n="def">Defaults are tested in the Dark War: Survival profile field. Only change them if the banner wraps, is cut off or the game rejects it.</span></small>
+    <small style="color:var(--mut);font-size:13px"><span data-i18n="def">The recommended values are tested in the game (after the December 2026 update). A changed value gets an orange border. Only change them if the banner is cut off, squashed, or the game shows nothing.</span></small>
+    <div class="bar"><button class="btn2" id="rst" type="button"><span data-i18n="rst">Reset everything to recommended</span></button></div>
   </details>
 </section>
 
@@ -113,6 +119,11 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .btn{min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--acc);color:#14200a;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 3px 0 #3d6119}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #3d6119}
 .msg{color:var(--accd);font-weight:600}
+.iss{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.iss li{padding:8px 12px;border-radius:10px;font-weight:600;font-size:15px;line-height:1.4}
+.iss li.bad{background:light-dark(#f6d9cf,#3a1d16);color:light-dark(#9a2b14,#ff9f87)}
+.iss li.ok{background:light-dark(#dfeccd,#22301a);color:light-dark(#3c6a17,#a5d67a)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
 .steps{margin:14px 0 0;padding-inline-start:1.2em;color:var(--mut);font-size:15px}
 </style>
 <section class="panel out" aria-label="Code">
@@ -125,11 +136,13 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <li><span data-i18n="s3">Blank field? The code is too long or too wide. Under Advanced, lower the character limit or raise the pixel size.</span></li>
   </ol>
 </section>
-<section class="panel out" aria-label="Fix old banner">
-  <h2 style="font-size:22px"><span data-i18n="fx">Fix an old banner</span></h2>
-  <p style="color:var(--mut);font-size:15px;margin:6px 0 10px"><span data-i18n="fxh">Made a banner before the game update and now only one line shows? Paste the old code here. It gets the new row spacing. The game now shows fewer rows, so a little is trimmed from the top and bottom. For the best result, make it again from the original picture.</span></p>
-  <textarea id="fxIn" placeholder="Paste your old banner code here"></textarea>
-  <div class="bar"><button class="btn" id="fxBtn"><span data-i18n="fxb">Fix and copy</span></button><span class="msg" id="fxMsg" aria-live="polite"></span></div>
+<section class="panel out" aria-label="Check or fix a banner code">
+  <h2 style="font-size:22px"><span data-i18n="fx">Check or fix a banner code</span></h2>
+  <p style="color:var(--mut);font-size:15px;margin:6px 0 10px"><span data-i18n="fxh">Paste any banner code, old or new. You see a preview and a list of problems. Press <b>Fix problems</b> and they go away. It uses the same settings as above (row spacing, field size, character limit).</span></p>
+  <textarea id="fxIn" placeholder="Paste a banner code here"></textarea>
+  <div class="field" style="margin-top:12px"><div class="empty" id="fxEmpty"><span data-i18n="fxE">The preview of the pasted code appears here</span></div><canvas id="fxPv" hidden></canvas></div>
+  <ul class="iss" id="fxIss"></ul>
+  <div class="bar"><button class="btn" id="fxBtn" disabled><span data-i18n="fxb">Fix problems</span></button><button class="btn2" id="fxCopy" type="button"><span data-i18n="fxc">Copy code</span></button><span class="msg" id="fxMsg" aria-live="polite"></span></div>
 </section>
 </main>
 <footer style="text-align:center;color:var(--mut);font-size:13px;padding:0 16px 28px"><span data-i18n="by">Made by</span> <b>crrowz</b> · <a href="https://github.com/crrrowz/dws-bio-banner" style="color:var(--accd)">GitHub</a></footer>
@@ -137,6 +150,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <script>
 {
 const $=id=>document.getElementById(id);
+var uiReady=false;
 
 const T={en:{},ar:{
 title:'صانع صورة البايو',
@@ -144,32 +158,33 @@ sub:'حوّل أي صورة لبانر ملوّن بوصف حسابك بـ <b>Da
 prev:'شلون راح يطلع بالوصف',empty:'اختار صورة حتى تشوفها هنا',
 drop:'اسحب صورة هنا، أو اضغط حتى تختار، أو الصقها (Ctrl+V)',
 px:'البكسلات:',len:'طول الكود:',segs:'تغييرات اللون:',set:'الإعدادات',
-au:'تحسين تلقائي (يصلّح الصور الغامقة أو الباهتة)',zm:'تقريب على الشخص أو الشعار',zmh:'البانر صغير جداً. قرّب حتى الشخص أو الشعار يملي البانر.',px2:'يمين ↔ يسار',py2:'فوق ↔ جوه',
+enh:'تصليح الصورة',eOff:'بدون',eAuto:'تلقائي',eDark:'صورة غامقة',eBright:'صورة فاتحة',eFlat:'صورة باهتة',hOff:'الصورة تبقى مثل ما هي. الأحسن لصور الـ pixel art والصور الواضحة.',hAuto:'يقرر وحده حسب الإضاءة، وبشكل خفيف.',hDark:'يفتّح الصور الغامقة والليلية.',hBright:'يغمّق الصور الفاتحة أو المحروقة بالضوء.',hFlat:'يقوّي التباين والألوان للصور الباهتة.',recm:'المقترح',rst:'رجّع كل شي للمقترح',fxE:'معاينة الكود الملصوق تطلع هنا',fxc:'انسخ الكود',iNone:'ماكو مشاكل. هذا الكود يشتغل باللعبة الحالية.',iNo:'هذا مو كود بانر.',iLh:'المسافة بين الأسطر {a}%. من تحديث اللعبة (ديسمبر 2026) هذا يبين سطر واحد بس. لازم {b}%.',iLhM:'ماكو مسافة بين الأسطر بالكود، فالأسطر تطلع متباعدة.',iRows:'البانر بيه {a} سطر، والوصف هسه يبين {b} بس. الباقي يختفي.',iWide:'عرض الأسطر {a} بكسل، والوصف يتحمل {b}. الوصف كله يطلع فارغ.',iLong:'طول الكود {a} حرف، أكثر من الحد {b}. اللعبة ممكن ترفضه.',fxDone:'تصلّحت ✓ انسخه والصقه بالوصف',zm:'تقريب على الشخص أو الشعار',zmh:'البانر صغير جداً. قرّب حتى الشخص أو الشعار يملي البانر.',px2:'يمين ↔ يسار',py2:'فوق ↔ جوه',
 lh:'المسافة بين الأسطر %',br:'الإضاءة',co:'التباين',sa:'قوة الألوان',st:'التفاصيل بالأماكن المزدحمة',
 sth:'أعلى = تفاصيل أكثر بالوجوه والحواف، وأقل بالخلفية.',sm:'نعّم الخلفيات المشوشة (ثلج، حبيبات)',
-adv:'متقدم',psz:'حجم البكسل',pszh:'9 هو المجرّب باللعبة. أصغر = صورة أدق بس كود أطول.',
+adv:'متقدم',psz:'حجم البكسل',pszh:'المقترح: 9 (مجرّب باللعبة). أصغر = صورة أدق بس كود أطول.',
 lim:'الحد الأقصى للأحرف',bw:'عرض المربع',bh:'ارتفاع المربع',
 cp:'وضع التوافق (#RRGGBBFF و &lt;/mark&gt;، كود أطول)',
-def:'الإعدادات الافتراضية مجرّبة بوصف اللعبة. غيّرها بس إذا البانر انكسر أو انقطع أو اللعبة رفضته.',
+def:'القيم المقترحة مجرّبة باللعبة (بعد تحديث ديسمبر 2026). أي قيمة تغيّرها يصير إطارها برتقالي. غيّرها بس إذا البانر انقطع أو انضغط أو الوصف طلع فارغ.',
 code:'الكود',copy:'انسخ الكود',
 s1:'افتح بروفايلك باللعبة واضغط على مربع الوصف.',s2:'امسح النص القديم، والصق الكود، وأكّد.',
 s3:'إذا المربع طلع فارغ: الكود طويل أو عريض. من "متقدم" نزّل الحد الأقصى للأحرف أو كبّر حجم البكسل.',
-by:'من صنع',fx:'صلّح بانر قديم',fxh:'سويت بانر قبل تحديث اللعبة وهسه يطلع سطر واحد بس؟ الصق الكود القديم هنا. ياخذ المسافة الجديدة بين الأسطر. اللعبة هسه تبين أسطر أقل، فينقص شوية من فوق وجوه. للأحسن نتيجة سوّيه من جديد من الصورة الأصلية.',fxb:'صلّح وانسخ',fxph:'الصق كود البانر القديم هنا',fxOk:'تصلّح وانسخ ✓ الصقه بالوصف',fxNo:'هذا مو كود بانر',fxEmpty:'الصق الكود القديم أول شي',
+by:'من صنع',fx:'افحص أو صلّح كود بانر',fxh:'الصق أي كود بانر، قديم أو جديد. تشوف معاينة وقائمة بالمشاكل. اضغط <b>صلّح المشاكل</b> وتروح. يستخدم نفس الإعدادات اللي فوق (المسافة بين الأسطر، حجم المربع، حد الأحرف).',fxb:'صلّح المشاكل',fxph:'الصق كود البانر هنا',fxEmpty:'الصق كود أول شي',
 ph:'الكود يطلع هنا بعد ما تختار صورة',
 mFirst:'اختار صورة أول شي',mCopied:'انسخ ✓ هسه الصقه بالوصف',mSel:'الكود متحدد، اضغط Ctrl+C حتى تنسخه',
 mOver:'حتى بأقل عدد ألوان الكود أطول من الحد. من "متقدم" كبّر حجم البكسل أو صغّر عرض المربع.',other:'English'}};
 document.querySelectorAll('[data-i18n]').forEach(e=>T.en[e.dataset.i18n]=e.innerHTML);
-Object.assign(T.en,{fxph:$('fxIn').placeholder,fxOk:'Fixed and copied ✓ paste it into your bio',fxNo:'This is not a banner code',fxEmpty:'Paste the old code first',ph:$('code').placeholder,mFirst:'Choose an image first',mCopied:'Copied ✓ now paste it into your bio',mSel:'Code selected, press Ctrl+C to copy it',
+Object.assign(T.en,{fxph:$('fxIn').placeholder,fxEmpty:'Paste a code first',hOff:'The picture stays as it is. Best for pixel art and clear pictures.',hAuto:'Decides by itself from the lighting, gently.',hDark:'Brightens dark and night photos.',hBright:'Darkens bright or overexposed photos.',hFlat:'Boosts contrast and colour in dull photos.',iNone:'No problems. This code works with the current game.',iNo:'This is not a banner code.',iLh:'Row spacing is {a}%. Since the December 2026 game update this shows only one line. Needs {b}%.',iLhM:'The code has no row spacing, so rows show far apart.',iRows:'The banner has {a} rows, but the bio now shows only {b}. The rest is hidden.',iWide:'Rows are {a} pixels wide, but the bio fits {b}. The whole bio goes blank.',iLong:'The code is {a} characters, over the {b} limit. The game may reject it.',fxDone:'Fixed ✓ copy it and paste it into your bio',ph:$('code').placeholder,mFirst:'Choose an image first',mCopied:'Copied ✓ now paste it into your bio',mSel:'Code selected, press Ctrl+C to copy it',
 mOver:'Even with the fewest colours the code is over the limit. Under Advanced, raise the pixel size or lower the field width.',other:'العربية'});
 let lang='en';
 function setLang(l){lang=l;const t=T[l];document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-i18n]').forEach(e=>{const v=t[e.dataset.i18n];if(v!=null)e.innerHTML=v});
-  $('code').placeholder=t.ph;$('fxIn').placeholder=t.fxph;$('fxMsg').textContent='';$('lang').textContent=t.other;$('warn').textContent=t.mOver;$('msg').textContent='';
+  $('code').placeholder=t.ph;$('fxIn').placeholder=t.fxph;$('fxMsg').textContent='';if(uiReady){enhHint();fxCheck()}$('lang').textContent=t.other;$('warn').textContent=t.mOver;$('msg').textContent='';
   try{localStorage.setItem('dws-lang',l)}catch(e){}}
 $('lang').addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
 {let s=null;try{s=localStorage.getItem('dws-lang')}catch(e){}setLang(s||((navigator.language||'').startsWith('ar')?'ar':'en'))}
 const pv=$('pv'),pctx=pv.getContext('2d');
-let img=null,size=9,timer=0,last=null;
+let img=null,size=9,timer=0,last=null,enhMode='off';
+const REC={size:9,lim:17400,bw:1000,bh:125,lh:88,br:0,co:.1,sa:.2,st:.6,sm:false,cp:false,enh:'off'};
 
 // ---------- grid: crop + resize (3× supersample) + colour adjust ----------
 function canvas(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
@@ -187,6 +202,22 @@ function median(a,w,h){
   return o;
 }
 const cl=v=>v<0?0:v>255?255:v;
+// ---------- photo fix modes ----------
+const lumOf=(d,i)=>.3*d[i*3]+.59*d[i*3+1]+.11*d[i*3+2];
+function levels(d,n,pl,ph,mix){const L=new Float32Array(n);for(let i=0;i<n;i++)L[i]=lumOf(d,i);
+  const s=Array.from(L).sort((a,b)=>a-b),lo=s[Math.floor((n-1)*pl)],hi=s[Math.floor((n-1)*ph)];
+  if(hi-lo<=8)return;const k=255/(hi-lo);for(let i=0;i<d.length;i++)d[i]+=(cl((d[i]-lo)*k)-d[i])*mix}
+function meanL(d,n){let m=0;for(let i=0;i<n;i++)m+=lumOf(d,i);return Math.max(.02,Math.min(.98,m/n/255))}
+function gammaTo(d,n,target,gmin,gmax){const ag=Math.max(gmin,Math.min(gmax,Math.log(target)/Math.log(meanL(d,n))));
+  for(let i=0;i<d.length;i++)d[i]=255*Math.pow(d[i]/255,ag)}
+function enhance(d,n,mode){
+  if(mode==='dark'){levels(d,n,.01,.99,1);gammaTo(d,n,.45,.45,1)}
+  else if(mode==='bright'){levels(d,n,.01,.99,1);gammaTo(d,n,.45,1,2.2)}
+  else if(mode==='flat'){levels(d,n,.03,.97,1);
+    for(let i=0;i<n;i++){const l=lumOf(d,i);for(let c=0;c<3;c++){const v=l+(d[i*3+c]-l)*1.3;d[i*3+c]=cl(((v/255-.5)*1.15+.5)*255)}}}
+  else if(mode==='auto'){const m=meanL(d,n);levels(d,n,.01,.99,.6);
+    if(m<.35)gammaTo(d,n,.42,.6,1);else if(m>.65)gammaTo(d,n,.5,1,1.6)}
+}
 function makeGrid(crop,W,H,o){
   const f=3,id=shrink(crop,W*f,H*f);let big=new Float32Array(W*f*H*f*3);
   for(let i=0,j=0;i<id.length;i+=4,j+=3){big[j]=id[i];big[j+1]=id[i+1];big[j+2]=id[i+2]}
@@ -194,14 +225,7 @@ function makeGrid(crop,W,H,o){
   const d=new Float32Array(W*H*3);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)for(let c=0;c<3;c++){let s=0;
     for(let dy=0;dy<f;dy++)for(let dx=0;dx<f;dx++)s+=big[((y*f+dy)*W*f+(x*f+dx))*3+c];d[(y*W+x)*3+c]=s/(f*f)}
-  if(o.auto){ // stretch luminance to the 1st–99th percentile, then lift dark images
-    const n=W*H,L=new Float32Array(n);for(let i=0;i<n;i++)L[i]=.3*d[i*3]+.59*d[i*3+1]+.11*d[i*3+2];
-    const s=Array.from(L).sort((a,b)=>a-b),lo=s[Math.floor(n*.01)],hi=s[Math.floor(n*.99)];
-    if(hi-lo>8){const k=255/(hi-lo);for(let i=0;i<d.length;i++)d[i]=cl((d[i]-lo)*k)}
-    let m=0;for(let i=0;i<n;i++)m+=.3*d[i*3]+.59*d[i*3+1]+.11*d[i*3+2];m=Math.max(.02,Math.min(.98,m/n/255));
-    const ag=Math.max(.55,Math.min(1.3,Math.log(.45)/Math.log(m)));
-    for(let i=0;i<d.length;i++)d[i]=255*Math.pow(d[i]/255,ag);
-  }
+  enhance(d,W*H,o.mode);
   const gam=Math.pow(2,-o.br*1.2),con=1+o.co,sat=1+o.sa;
   for(let i=0;i<d.length;i+=3){let r=Math.pow(d[i]/255,gam),g=Math.pow(d[i+1]/255,gam),b=Math.pow(d[i+2]/255,gam);
     const l=.3*r+.59*g+.11*b;r=l+(r-l)*sat;g=l+(g-l)*sat;b=l+(b-l)*sat;
@@ -240,24 +264,27 @@ function segRow(g,w,y,lam){
   return segs.reverse();
 }
 const encode=(g,w,lam)=>Array.from({length:g.H},(_,y)=>segRow(g,w,y,lam));
-const head=()=>'<size='+size+'><mspace=0.5em><line-height='+(Math.max(1,Math.min(300,parseInt($('lh').value,10)||88)))+'%>';
+const lhNow=()=>Math.max(1,Math.min(300,parseInt($('lh').value,10)||REC.lh));
+const head=(sz=size)=>'<size='+sz+'><mspace=0.5em><line-height='+lhNow()+'%>';
 const hx=v=>v.toString(16).toUpperCase().padStart(2,'0');
-function codeLen(rows,cp){let n=head().length;const per=cp?23:14;
+function codeLen(rows,cp,sz){let n=head(sz).length;const per=cp?23:14;
   rows.forEach((r,y)=>{if(y)n+=15;n+=r.length*per+12;r.forEach(s=>n+=s.e-s.s)});return n}
-function buildCode(rows,cp){
-  return head()+rows.map((r,y)=>(y?'<br><alpha=#FF>':'')+r.map(s=>'<mark=#'+hx(s.r)+hx(s.g)+hx(s.b)+(cp?'FF':'')+'>'+' '.repeat(s.e-s.s)+(cp?'</mark>':'')).join('')+'<alpha=#00>.').join('');
+function buildCode(rows,cp,sz){
+  return head(sz)+rows.map((r,y)=>(y?'<br><alpha=#FF>':'')+r.map(s=>'<mark=#'+hx(s.r)+hx(s.g)+hx(s.b)+(cp?'FF':'')+'>'+' '.repeat(s.e-s.s)+(cp?'</mark>':'')).join('')+'<alpha=#00>.').join('');
 }
-function fit(g,w,cp,target){
+function fit(g,w,cp,target,sz){
   let lo=.5,hi=1e9,rows=encode(g,w,hi);
-  if(codeLen(rows,cp)>target)return {rows,fits:false};
-  for(let it=0;it<24&&hi/lo>=1.01;it++){const mid=Math.sqrt(lo*hi),r=encode(g,w,mid);if(codeLen(r,cp)>target)lo=mid;else{hi=mid;rows=r}}
+  if(codeLen(rows,cp,sz)>target)return {rows,fits:false};
+  for(let it=0;it<24&&hi/lo>=1.01;it++){const mid=Math.sqrt(lo*hi),r=encode(g,w,mid);if(codeLen(r,cp,sz)>target)lo=mid;else{hi=mid;rows=r}}
   return {rows,fits:true};
 }
 
 // ---------- layout: one space = one pixel, 0.8 × size wide and tall ----------
+// the colour block of the last row hangs about 2 rows lower since the update
+function fieldGrid(sz){const bw=+$('bw').value||REC.bw,bh=+$('bh').value||REC.bh,px=.8*sz;
+  return {W:Math.max(8,Math.floor(bw/px)),H:Math.max(2,Math.floor(bh/px)-2)}}
 function layout(){
-  const bw=+$('bw').value||1000,bh=+$('bh').value||125,px=.8*size;
-  const W=Math.max(8,Math.floor(bw/px)),maxH=Math.max(2,Math.floor(bh/px)-2);
+  const F=fieldGrid(size),W=F.W,maxH=F.H;
   const fa=W/maxH,z=+$('zm').value||1;
   const cw=Math.min(img.width,img.width/z),ch=Math.min(img.height,cw/fa);
   const crop={x:(img.width-cw)*(+$('px').value/100),y:(img.height-ch)*(+$('py').value/100),w:cw,h:ch};
@@ -266,14 +293,16 @@ function layout(){
 }
 
 function run(){
+  markChanged();
   ['br','co','sa','st'].forEach(id=>$(id+'O').textContent=$(id).value);
   $('zmO').textContent=(+$('zm').value).toFixed(1)+'×';$('pxO').textContent=$('px').value+'%';$('pyO').textContent=$('py').value+'%';
   const lim=Math.max(500,parseInt($('lim').value,10)||17400);$('limO').textContent=lim.toLocaleString('en-US');
+  if(uiReady)fxCheck();
   if(!img)return;
   const L=layout();$('zRow').hidden=false;$('pxRow').hidden=!L.canX;$('pyRow').hidden=!L.canY;
-  const g=makeGrid(L.crop,L.W,L.H,{auto:$('au').checked,smooth:$('sm').checked,br:+$('br').value,co:+$('co').value,sa:+$('sa').value});
-  const w=importance(g,+$('st').value),cp=$('cp').checked,res=fit(g,w,cp,lim);
-  const code=buildCode(res.rows,cp);last=code;
+  const g=makeGrid(L.crop,L.W,L.H,{mode:enhMode,smooth:$('sm').checked,br:+$('br').value,co:+$('co').value,sa:+$('sa').value});
+  const w=importance(g,+$('st').value),cp=$('cp').checked,res=fit(g,w,cp,lim,size);
+  const code=buildCode(res.rows,cp,size);last=code;
   $('code').value=code;
   $('len').textContent=code.length.toLocaleString('en-US');
   $('sz').textContent=L.W+' × '+L.H;
@@ -303,32 +332,82 @@ const dr=$('drop');
 ['dragleave','drop'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove('on')}));
 dr.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
 document.addEventListener('paste',e=>{const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it)load(it.getAsFile())});
-['br','co','sa','st','au','zm','px','py','sm','lim','bw','bh','lh','cp'].forEach(id=>$(id).addEventListener('input',later));
-$('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=+b.textContent;
-  document.querySelectorAll('#sizes button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));later()});
+['br','co','sa','st','zm','px','py','sm','lim','bw','bh','lh','cp'].forEach(id=>$(id).addEventListener('input',later));
+$('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setSize(+b.textContent);later()});
 $('copy').addEventListener('click',async()=>{
   const t=$('code');if(!t.value){$('msg').textContent=T[lang].mFirst;return}
   try{await navigator.clipboard.writeText(t.value);$('msg').textContent=T[lang].mCopied}
   catch(err){t.select();$('msg').textContent=T[lang].mSel}
 });
-// ---------- fix an old banner: only the row spacing changed in the game update ----------
-$('fxBtn').addEventListener('click',async()=>{
-  const t=$('fxIn'),m=$('fxMsg');let v=t.value.trim();
-  if(!v){m.textContent=T[lang].fxEmpty;return}
-  if(!/<mark=/i.test(v)){m.textContent=T[lang].fxNo;return}
-  const nl='<line-height='+(Math.max(1,Math.min(300,parseInt($('lh').value,10)||88)))+'%>';
-  const rows=v.split(/<br>/i),hm=rows[0].match(/^(<size=[^>]*>)?(<mspace=[^>]*>)?(<line-height=[^>]*>)?/i);
-  const sz=hm[1]?parseFloat(hm[1].slice(6)):9;
-  const head=(hm[1]||'<size=9>')+(hm[2]||'<mspace=0.5em>')+nl;
-  let body=[rows[0].slice(hm[0].length),...rows.slice(1).map(r=>r.replace(/^<alpha=#FF>/i,''))];
-  // the game now shows fewer rows: keep the middle ones
-  const maxR=Math.max(2,Math.floor((+$('bh').value||125)/(.8*sz))-2);
-  if(body.length>maxR){const c=Math.floor((body.length-maxR)/2);body=body.slice(c,c+maxR)}
-  v=head+body.join('<br><alpha=#FF>');
-  t.value=v;
-  try{await navigator.clipboard.writeText(v);m.textContent=T[lang].fxOk}
-  catch(err){t.select();m.textContent=T[lang].mSel}
-});
+// ---------- photo fix buttons, recommended values ----------
+function enhHint(){$('enhH').textContent=T[lang]['h'+enhMode[0].toUpperCase()+enhMode.slice(1)]}
+function setEnh(m){enhMode=m;document.querySelectorAll('#enh button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false'));enhHint()}
+$('enh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setEnh(b.dataset.m);later()});
+function setSize(n){size=n;document.querySelectorAll('#sizes button').forEach(x=>x.setAttribute('aria-pressed',+x.textContent===n?'true':'false'))}
+function markChanged(){['lim','bw','bh','lh'].forEach(k=>$(k).classList.toggle('chg',+$(k).value!==REC[k]))}
+$('rst').addEventListener('click',()=>{['lim','bw','bh','lh','br','co','sa','st'].forEach(k=>$(k).value=REC[k]);
+  $('sm').checked=REC.sm;$('cp').checked=REC.cp;setEnh(REC.enh);setSize(REC.size);run()});
+
+// ---------- check or fix a banner code ----------
+const FIELD=[204,190,174];
+function parseCode(v){
+  const sm=v.match(/<size=([\d.]+)/i),lm=v.match(/<line-height=(-?[\d.]+)%?/i);
+  const rows=v.split(/<br>/i).map(r=>{const segs=[],re=/<mark=#([0-9a-f]{6})(?:[0-9a-f]{2})?>( *)/gi;let m;
+    while((m=re.exec(r))){if(m[2].length)segs.push({c:[0,2,4].map(i=>parseInt(m[1].substr(i,2),16)),n:m[2].length})}
+    return segs}).filter((r,i,a)=>r.length||i<a.length-1);
+  return {sz:sm?+sm[1]:null,lh:lm?+lm[1]:null,rows,cp:/<mark=#[0-9a-f]{8}>/i.test(v)};
+}
+const fmt=(k,a,b)=>T[lang][k].replace('{a}',a).replace('{b}',b);
+function analyse(v){
+  if(!/<mark=#[0-9a-f]{6}/i.test(v))return {bad:true};
+  const p=parseCode(v),sz=p.sz||9,F=fieldGrid(sz),lim=Math.max(500,parseInt($('lim').value,10)||REC.lim);
+  const W=Math.max(0,...p.rows.map(r=>r.reduce((n,s)=>n+s.n,0))),H=p.rows.length,iss=[];
+  if(p.lh==null)iss.push({k:'lh',t:fmt('iLhM')});else if(Math.abs(p.lh-lhNow())>2)iss.push({k:'lh',t:fmt('iLh',p.lh,lhNow())});
+  if(H>F.H)iss.push({k:'rows',t:fmt('iRows',H,F.H)});
+  if(W>F.W)iss.push({k:'wide',t:fmt('iWide',W,F.W)});
+  if(v.length>lim)iss.push({k:'long',t:fmt('iLong',v.length.toLocaleString('en-US'),lim.toLocaleString('en-US'))});
+  return {p,sz,F,W,H,lim,iss};
+}
+function drawFx(a){
+  const c=$('fxPv'),x=c.getContext('2d'),W=Math.max(a.W,a.F.W),H=Math.max(a.H,a.F.H),cell=Math.max(3,Math.floor(1400/W));
+  c.width=W*cell;c.height=H*cell;x.fillStyle='rgb('+FIELD+')';x.fillRect(0,0,c.width,c.height);
+  a.p.rows.forEach((r,y)=>{let px=0;r.forEach(s=>{x.fillStyle='rgb('+s.c+')';x.fillRect(px*cell,y*cell,s.n*cell,cell);px+=s.n})});
+  // what the game will not show: shade it and mark the edge
+  x.fillStyle='rgba(30,10,5,.55)';
+  if(a.H>a.F.H)x.fillRect(0,a.F.H*cell,c.width,(H-a.F.H)*cell);
+  if(a.W>a.F.W)x.fillRect(a.F.W*cell,0,(W-a.F.W)*cell,a.F.H*cell);
+  x.strokeStyle='#e0402a';x.lineWidth=Math.max(2,cell/3);x.setLineDash([cell*2,cell]);
+  if(a.H>a.F.H){x.beginPath();x.moveTo(0,a.F.H*cell);x.lineTo(c.width,a.F.H*cell);x.stroke()}
+  if(a.W>a.F.W){x.beginPath();x.moveTo(a.F.W*cell,0);x.lineTo(a.F.W*cell,a.F.H*cell);x.stroke()}
+  c.hidden=false;$('fxEmpty').hidden=true;
+}
+let fxLast=null;
+function fxCheck(){
+  const v=$('fxIn').value.trim(),ul=$('fxIss');ul.innerHTML='';fxLast=null;$('fxBtn').disabled=true;
+  if(!v){$('fxPv').hidden=true;$('fxEmpty').hidden=false;return}
+  const a=analyse(v),li=(cls,t)=>{const e=document.createElement('li');e.className=cls;e.textContent=t;ul.appendChild(e)};
+  if(a.bad){li('bad',T[lang].iNo);$('fxPv').hidden=true;$('fxEmpty').hidden=false;return}
+  fxLast=a;drawFx(a);
+  if(!a.iss.length)li('ok',T[lang].iNone);else a.iss.forEach(i=>li('bad',i.t));
+  $('fxBtn').disabled=!a.iss.length;
+}
+function fixCode(a){
+  const v=$('fxIn').value.trim(),only=a.iss.every(i=>i.k==='lh');
+  if(only){ // keep the picture exactly, only swap the header
+    const body=v.replace(/^(<size=[^>]*>)?(<mspace=[^>]*>)?(<line-height=[^>]*>)?/i,'');return head(a.sz)+body}
+  // rebuild: pixels -> centre crop to what the field shows -> same encoder as the maker
+  const W=Math.min(a.W,a.F.W),H=Math.min(a.H,a.F.H),x0=Math.floor((a.W-W)/2),y0=Math.floor((a.H-H)/2),d=new Float32Array(W*H*3);
+  for(let y=0;y<H;y++){const row=[];a.p.rows[y0+y].forEach(s=>{for(let k=0;k<s.n;k++)row.push(s.c)});
+    for(let x=0;x<W;x++){const c=row[x0+x]||FIELD;for(let k=0;k<3;k++)d[(y*W+x)*3+k]=c[k]}}
+  const g={W,H,d},cp=$('cp').checked||a.p.cp,res=fit(g,importance(g,+$('st').value),cp,a.lim,a.sz);
+  return buildCode(res.rows,cp,a.sz);
+}
+let fxT=0;
+$('fxIn').addEventListener('input',()=>{clearTimeout(fxT);$('fxMsg').textContent='';fxT=setTimeout(fxCheck,200)});
+$('fxBtn').addEventListener('click',()=>{if(!fxLast||!fxLast.iss.length)return;$('fxIn').value=fixCode(fxLast);fxCheck();$('fxMsg').textContent=T[lang].fxDone});
+$('fxCopy').addEventListener('click',async()=>{const t=$('fxIn'),m=$('fxMsg');if(!t.value.trim()){m.textContent=T[lang].fxEmpty;return}
+  try{await navigator.clipboard.writeText(t.value.trim());m.textContent=T[lang].mCopied}catch(err){t.select();m.textContent=T[lang].mSel}});
+uiReady=true;setEnh('off');
 run();
 }
 </script>

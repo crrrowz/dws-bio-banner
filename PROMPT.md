@@ -48,9 +48,9 @@ Style: max 16 flat colours, thick dark outline, high contrast, no gradients, no 
 
 - **Detail on busy areas: 1.0 – 1.5** (spends more of the code on the face and small details, less on the background).
 - **Smoothing: off** (it erases 1-pixel details like eye highlights and glasses frames).
-- **Auto enhance: off**, brightness, contrast and colour at **0** (the colours are already clean).
+- **Photo fix: Off**, brightness, contrast and colour at **0** (the colours are already clean).
 - Pixel size **9** (the 138 × 15 grid the prompt uses). If you use pixel size 8, change the prompt to "156 x 17 grid, scaled 20x, 3120 x 340 pixels" and "10 of the 17 pixels".
 
 ## For real photos
 
-Photos will never be 100% sharp at 15 pixels tall. To get the best out of one: keep **Auto enhance** on, raise **Detail** to about 1.2, turn **Smoothing** off, and use **Zoom** so the face fills the banner, then move it with **Left ↔ right / Up ↔ down**.
+Photos will never be 100% sharp at 15 pixels tall. To get the best out of one: pick the **Photo fix** mode that matches it (Dark, Bright or Dull photo, or Auto), raise **Detail** to about 1.2, turn **Smoothing** off, and use **Zoom** so the face fills the banner, then move it with **Left ↔ right / Up ↔ down**.

@@ -4,7 +4,7 @@ The bio banner is a tiny grid: **137 × 16 pixels** at the default size (155 × 
 
 The fix is to ask the AI for **pixel art with big square blocks**, the way old 16-bit game sprites were drawn: big flat colours, a dark outline, and the important details (eyes, glasses, mouth, weapon) **drawn bigger than real life** so they still show at 16 pixels tall.
 
-Upload your picture to an AI image tool (one that can edit images) with prompt A. Fill in the `[MUST-SHOW DETAILS]` line with what matters in your picture. No picture? Use prompt B.
+Upload your picture to an AI image tool (one that can edit images) with prompt A. Fill in the `[MUST-SHOW DETAILS]` line with what matters in your picture. No picture? Use prompt B. A famous character, or the AI refuses? Use prompt C.
 
 ## Why this canvas size
 
@@ -49,6 +49,22 @@ Subject: [describe it, e.g. "a soldier in a gas mask holding a rifle, facing rig
 MUST-SHOW DETAILS: [e.g. the gas-mask eye lenses, the red armband, the rifle]. Exaggerate each one to at least 2 x 2 pixels with strong contrast against its surroundings, separated by at least 1 contrasting pixel.
 Background: [e.g. "dark red sky with a black ruined city skyline as flat silhouettes"].
 Style: max 16 flat colours, thick dark outline, high contrast, no gradients, no dithering, no anti-aliasing, no texture, no text, no border.
+```
+
+## Prompt C: a famous character or anything the AI refuses
+
+AI tools refuse to draw film, cartoon and game characters. This prompt asks the AI to invent its **own original character** that keeps only the mood of your picture (size, expression, attitude, colours, setting), and that nobody would mistake for the original.
+
+```
+Look at this image only for its mood: the kind of figure (size, build, attitude), the facial expression, the main colours and the setting.
+Do NOT draw the character in the image, and do not copy its face, costume, ears, hairstyle or any signature feature. Invent a brand-new original character of your own design that gives the same feeling, fitting a post-apocalyptic survival world. Nobody should be able to recognise the original character in it.
+Choose the new character's details yourself, based on what you see: different species or face shape, different signature features, different outfit, keeping only the mood.
+
+Then draw it as a pixel-art banner in the style of a 16-bit game sprite:
+Canvas: exactly 2800 x 500 pixels (ultra-wide 5.6:1), drawn as if the real canvas were only 140 x 25 pixels and scaled up 20x with nearest-neighbour (sharp 20 x 20 blocks).
+Only the middle 16 rows (rows 5 to 20) will be shown: put the character and all details there; the top 4 and bottom 5 rows are plain background.
+Close-up: the face fills at least 10 of the 16 middle rows. Eyes as a dark 2-pixel block with a white highlight pixel; every important detail at least 2 x 2 pixels with strong contrast.
+Max 16 flat colours, thick dark outline, high contrast, no gradients, no dithering, no anti-aliasing, no texture, no text, no logos, no border.
 ```
 
 ## Settings in the banner maker for these images

@@ -29,6 +29,8 @@ That's it.
 
 ## Features
 
+- **Fix an old banner:** after the December 2026 game update, old codes show only one line. Paste the old code into *Fix an old banner* and it gets the new row spacing.
+
 - Live preview of how it will look in your bio
 - Automatically fits the game's ~18,400 character limit
 - Rows sized to the bio field, so it never breaks

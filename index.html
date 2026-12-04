@@ -100,6 +100,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <div class="num"><label for="lim"><span data-i18n="lim">Character limit</span></label><input type="number" id="lim" min="1000" max="100000" step="100" value="17400"></div>
     <div class="num"><label for="bw"><span data-i18n="bw">Field width</span></label><input type="number" id="bw" min="300" max="2000" step="5" value="1010"></div>
     <div class="num"><label for="bh"><span data-i18n="bh">Field height</span></label><input type="number" id="bh" min="50" max="600" step="5" value="185"></div>
+    <div class="num"><label for="lh"><span data-i18n="lh">Row spacing %</span></label><input type="number" id="lh" min="5" max="200" step="1" value="32"></div>
     <label class="chk"><input type="checkbox" id="cp"> <span data-i18n="cp">Compatibility mode (#RRGGBBFF + &lt;/mark&gt;, longer code)</span></label>
     <small style="color:var(--mut);font-size:13px"><span data-i18n="def">Defaults are tested in the Dark War: Survival profile field. Only change them if the banner wraps, is cut off or the game rejects it.</span></small>
   </details>
@@ -138,7 +139,7 @@ prev:'شلون راح يطلع بالوصف',empty:'اختار صورة حتى �
 drop:'اسحب صورة هنا، أو اضغط حتى تختار، أو الصقها (Ctrl+V)',
 px:'البكسلات:',len:'طول الكود:',segs:'تغييرات اللون:',set:'الإعدادات',
 au:'تحسين تلقائي (يصلّح الصور الغامقة أو الباهتة)',zm:'تقريب على الشخص أو الشعار',zmh:'البانر صغير جداً. قرّب حتى الشخص أو الشعار يملي البانر.',px2:'يمين ↔ يسار',py2:'فوق ↔ جوه',
-br:'الإضاءة',co:'التباين',sa:'قوة الألوان',st:'التفاصيل بالأماكن المزدحمة',
+lh:'المسافة بين الأسطر %',br:'الإضاءة',co:'التباين',sa:'قوة الألوان',st:'التفاصيل بالأماكن المزدحمة',
 sth:'أعلى = تفاصيل أكثر بالوجوه والحواف، وأقل بالخلفية.',sm:'نعّم الخلفيات المشوشة (ثلج، حبيبات)',
 adv:'متقدم',psz:'حجم البكسل',pszh:'9 هو المجرّب باللعبة. أصغر = صورة أدق بس كود أطول.',
 lim:'الحد الأقصى للأحرف',bw:'عرض المربع',bh:'ارتفاع المربع',
@@ -233,7 +234,7 @@ function segRow(g,w,y,lam){
   return segs.reverse();
 }
 const encode=(g,w,lam)=>Array.from({length:g.H},(_,y)=>segRow(g,w,y,lam));
-const head=()=>'<size='+size+'><mspace=0.5em><line-height=32%>';
+const head=()=>'<size='+size+'><mspace=0.5em><line-height='+(Math.max(1,Math.min(300,parseInt($('lh').value,10)||32)))+'%>';
 const hx=v=>v.toString(16).toUpperCase().padStart(2,'0');
 function codeLen(rows,cp){let n=head().length;const per=cp?23:14;
   rows.forEach((r,y)=>{if(y)n+=15;n+=r.length*per+12;r.forEach(s=>n+=s.e-s.s)});return n}
@@ -296,7 +297,7 @@ const dr=$('drop');
 ['dragleave','drop'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove('on')}));
 dr.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
 document.addEventListener('paste',e=>{const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it)load(it.getAsFile())});
-['br','co','sa','st','au','zm','px','py','sm','lim','bw','bh','cp'].forEach(id=>$(id).addEventListener('input',later));
+['br','co','sa','st','au','zm','px','py','sm','lim','bw','bh','lh','cp'].forEach(id=>$(id).addEventListener('input',later));
 $('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=+b.textContent;
   document.querySelectorAll('#sizes button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));later()});
 $('copy').addEventListener('click',async()=>{

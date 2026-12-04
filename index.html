@@ -334,10 +334,15 @@ function padded(fa){
   if(padCache&&padCache.img===img&&padCache.fa===fa)return padCache.c;
   const iw=img.width,ih=img.height,wide=iw/ih<fa,cw=wide?Math.round(ih*fa):iw,ch=wide?ih:Math.round(iw/fa);
   const c=canvas(cw,ch),cx=c.getContext('2d'),ox=Math.round((cw-iw)/2),oy=Math.round((ch-ih)/2);
+  const s=canvas(iw,ih),sx=s.getContext('2d',{willReadFrequently:true});sx.drawImage(img,0,0);
+  // continue the picture's edge into the bars (a wall or table carries on). The edge line is median-filtered
+  // along its length first, so single specks on the edge do not turn into long thin stripes.
+  const strip=(X,Y,W,H)=>{const d=sx.getImageData(X,Y,W,H).data,n=W*H,r=Math.max(2,Math.round(n/60)),o=canvas(W,H),ox2=o.getContext('2d'),od=ox2.createImageData(W,H);
+    for(let i=0;i<n;i++)for(let k=0;k<3;k++){const v=[];for(let j=Math.max(0,i-r);j<=Math.min(n-1,i+r);j++)v.push(d[j*4+k]);v.sort((p,q)=>p-q);od.data[i*4+k]=v[v.length>>1]}
+    for(let i=0;i<n;i++)od.data[i*4+3]=255;ox2.putImageData(od,0,0);return o};
   cx.imageSmoothingEnabled=false;
-  // continue the picture's own edges into the bars (a wall or table carries on), instead of a flat block
-  if(wide){cx.drawImage(img,0,0,2,ih,0,0,ox+1,ih);cx.drawImage(img,iw-2,0,2,ih,ox+iw-1,0,cw-ox-iw+1,ih)}
-  else{cx.drawImage(img,0,0,iw,2,0,0,iw,oy+1);cx.drawImage(img,0,ih-2,iw,2,0,oy+ih-1,iw,ch-oy-ih+1)}
+  if(wide){const L=strip(0,0,1,ih),R=strip(iw-1,0,1,ih);cx.drawImage(L,0,0,1,ih,0,0,ox+1,ih);cx.drawImage(R,0,0,1,ih,ox+iw-1,0,cw-ox-iw+1,ih)}
+  else{const T=strip(0,0,iw,1),B=strip(0,ih-1,iw,1);cx.drawImage(T,0,0,iw,1,0,0,iw,oy+1);cx.drawImage(B,0,0,iw,1,0,oy+ih-1,iw,ch-oy-ih+1)}
   cx.drawImage(img,ox,oy);
   padCache={img,fa,c};return c;
 }
@@ -410,10 +415,23 @@ function simulate(v){
 }
 const later=()=>{clearTimeout(timer);timer=setTimeout(run,120)};
 
+// AI pictures often put the banner in a band with plain colour above/below (or beside): cut that plain border off
+function trimBorder(im){
+  const w=im.width,h=im.height,c=canvas(w,h),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
+  const d=x.getImageData(0,0,w,h).data,px=(X,Y)=>{const i=(Y*w+X)*4;return [d[i],d[i+1],d[i+2]]};
+  const bg=px(0,0),diff=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);
+  // all four corners must share the border colour, otherwise there is no plain border
+  if([px(w-1,0),px(0,h-1),px(w-1,h-1)].some(p=>diff(p,bg)>40))return im;
+  const rowPlain=Y=>{let n=0;for(let X=0;X<w;X+=2)if(diff(px(X,Y),bg)>40)n++;return n<w*.01};
+  const colPlain=X=>{let n=0;for(let Y=0;Y<h;Y+=2)if(diff(px(X,Y),bg)>40)n++;return n<h*.01};
+  let t=0,b=h-1,l=0,r=w-1;while(t<b&&rowPlain(t))t++;while(b>t&&rowPlain(b))b--;while(l<r&&colPlain(l))l++;while(r>l&&colPlain(r))r--;
+  const cw=r-l+1,ch=b-t+1;if(cw<w*.2||ch<h*.1||(cw>w*.97&&ch>h*.97))return im;
+  const o=canvas(cw,ch);o.getContext('2d').drawImage(im,l,t,cw,ch,0,0,cw,ch);return o;
+}
 function load(f){
   if(!f||!f.type||!f.type.startsWith('image/'))return;
   const u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{img=im;$('zm').value=1;$('px').value=50;$('py').value=50;run();URL.revokeObjectURL(u)};
+  im.onload=()=>{img=trimBorder(im);padCache=null;$('zm').value=1;$('px').value=50;$('py').value=50;run();URL.revokeObjectURL(u)};
   im.src=u;
 }
 $('file').addEventListener('change',e=>load(e.target.files[0]));

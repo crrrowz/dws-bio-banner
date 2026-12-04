@@ -29,6 +29,7 @@ That's it.
 
 ## Features
 
+- **Two modes at the top:** *New banner from a picture* and *Check or fix a code*. Same preview, settings and code box in both.
 - **Check or fix a banner code:** paste any code to see a preview and a list of problems (old row spacing, too many rows, too wide, too long). *Fix problems* repairs them with the settings above. Old codes from before the December 2026 game update show only one line until fixed.
 - **Photo fix modes:** Off, Auto, Dark photo, Bright photo, Dull photo.
 - **Recommended values** shown under every Advanced setting, with a *Reset everything to recommended* button.

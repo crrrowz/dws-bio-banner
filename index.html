@@ -52,16 +52,25 @@ button,input,select,textarea{font:inherit}
 .meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}
 .meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
 .meter i.over{background:#d9452b}
+.tabs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}
+.tabs button{min-height:52px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-weight:700;font-size:17px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#14200a;box-shadow:0 3px 0 #3d6119}
+.mode-old .newOnly,body:not(.mode-old) .oldOnly{display:none!important}
+.codein{width:100%;min-height:120px;margin-top:12px;direction:ltr;text-align:left;font:12px/1.4 ui-monospace,Consolas,monospace;background:var(--bg);color:var(--ink);border:2px dashed var(--line);border-radius:12px;padding:10px;resize:vertical}
 .warn{margin:8px 0 0;color:light-dark(#b23a22,#ff8a70);font-weight:600;font-size:14px}
 </style>
 <main class="wrap">
+<div class="tabs" role="group" aria-label="Mode"><button id="tNew" aria-pressed="true"><span data-i18n="tNew">New banner from a picture</span></button><button id="tOld" aria-pressed="false"><span data-i18n="tOld">Check or fix a code</span></button></div>
 <section class="panel" aria-label="Preview">
   <h2 style="font-size:22px;margin-bottom:10px"><span data-i18n="prev">How it will look in your bio</span></h2>
-  <div class="field"><div class="empty" id="empty"><span data-i18n="empty">Choose an image to see it here</span></div><canvas id="pv" hidden></canvas></div>
-  <label class="drop" id="drop"><span data-i18n="drop">Drop an image here, tap to choose one, or paste it (Ctrl+V)</span><input type="file" id="file" accept="image/*"></label>
+  <div class="field"><div class="empty" id="empty"><span class="newOnly"><span data-i18n="empty">Choose an image to see it here</span></span><span class="oldOnly"><span data-i18n="fxE">Paste a banner code below to see it here</span></span></div><canvas id="pv" hidden></canvas></div>
+  <textarea id="fxIn" class="codein oldOnly" placeholder="Paste your banner code here (old or new)"></textarea>
+  <label class="drop newOnly" id="drop"><span data-i18n="drop">Drop an image here, tap to choose one, or paste it (Ctrl+V)</span><input type="file" id="file" accept="image/*"></label>
   <div class="stats"><span><span data-i18n="px">Pixels:</span> <b id="sz">-</b></span><span><span data-i18n="len">Code length:</span> <b id="len">-</b> / <b id="limO">17,400</b></span><span><span data-i18n="segs">Colour changes:</span> <b id="segs">-</b></span></div>
   <div class="meter" aria-hidden="true"><i id="mbar"></i></div>
   <p class="warn" id="warn" hidden></p>
+  <ul class="iss oldOnly" id="fxIss"></ul>
+  <div class="bar oldOnly"><button class="btn" id="fxBtn" disabled><span data-i18n="fxb">Fix problems</span></button><span class="msg" id="fxMsg" aria-live="polite"></span></div>
 </section>
 
 <style>
@@ -86,20 +95,21 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 </style>
 <section class="panel ctl" aria-label="Settings">
   <h2 style="font-size:22px"><span data-i18n="set">Settings</span></h2>
-  <div class="row"><span style="font-weight:600"><span data-i18n="enh">Photo fix</span></span>
+  <small class="oldOnly" style="color:var(--mut);font-size:14px"><span data-i18n="oldSet">The check and the fix use these settings. The pixel size comes from the pasted code.</span></small>
+  <div class="row newOnly"><span style="font-weight:600"><span data-i18n="enh">Photo fix</span></span>
     <div class="seg" id="enh"><button data-m="off" aria-pressed="true"><span data-i18n="eOff">Off</span></button><button data-m="auto"><span data-i18n="eAuto">Auto</span></button><button data-m="dark"><span data-i18n="eDark">Dark photo</span></button><button data-m="bright"><span data-i18n="eBright">Bright photo</span></button><button data-m="flat"><span data-i18n="eFlat">Dull photo</span></button></div>
     <small id="enhH"></small></div>
-  <div class="row" id="zRow" hidden><label for="zm"><span data-i18n="zm">Zoom on the subject</span> <output id="zmO">1.0×</output></label><input type="range" id="zm" min="1" max="4" step="0.05" value="1"><small><span data-i18n="zmh">The banner is tiny. Zoom in so the person or logo fills it.</span></small></div>
-  <div class="row" id="pxRow" hidden><label for="px"><span data-i18n="px2">Left ↔ right</span> <output id="pxO">50%</output></label><input type="range" id="px" min="0" max="100" value="50"></div>
-  <div class="row" id="pyRow" hidden><label for="py"><span data-i18n="py2">Up ↔ down</span> <output id="pyO">50%</output></label><input type="range" id="py" min="0" max="100" value="50"></div>
-  <div class="row"><label for="br"><span data-i18n="br">Brightness</span> <output id="brO">0</output></label><input type="range" id="br" min="-1" max="1" step="0.05" value="0"></div>
-  <div class="row"><label for="co"><span data-i18n="co">Contrast</span> <output id="coO">0.1</output></label><input type="range" id="co" min="-0.5" max="0.8" step="0.05" value="0.1"></div>
-  <div class="row"><label for="sa"><span data-i18n="sa">Colour</span> <output id="saO">0.2</output></label><input type="range" id="sa" min="-1" max="1" step="0.05" value="0.2"></div>
+  <div class="row newOnly" id="zRow" hidden><label for="zm"><span data-i18n="zm">Zoom on the subject</span> <output id="zmO">1.0×</output></label><input type="range" id="zm" min="1" max="4" step="0.05" value="1"><small><span data-i18n="zmh">The banner is tiny. Zoom in so the person or logo fills it.</span></small></div>
+  <div class="row newOnly" id="pxRow" hidden><label for="px"><span data-i18n="px2">Left ↔ right</span> <output id="pxO">50%</output></label><input type="range" id="px" min="0" max="100" value="50"></div>
+  <div class="row newOnly" id="pyRow" hidden><label for="py"><span data-i18n="py2">Up ↔ down</span> <output id="pyO">50%</output></label><input type="range" id="py" min="0" max="100" value="50"></div>
+  <div class="row newOnly"><label for="br"><span data-i18n="br">Brightness</span> <output id="brO">0</output></label><input type="range" id="br" min="-1" max="1" step="0.05" value="0"></div>
+  <div class="row newOnly"><label for="co"><span data-i18n="co">Contrast</span> <output id="coO">0.1</output></label><input type="range" id="co" min="-0.5" max="0.8" step="0.05" value="0.1"></div>
+  <div class="row newOnly"><label for="sa"><span data-i18n="sa">Colour</span> <output id="saO">0.2</output></label><input type="range" id="sa" min="-1" max="1" step="0.05" value="0.2"></div>
   <div class="row"><label for="st"><span data-i18n="st">Detail on busy areas</span> <output id="stO">0.6</output></label><input type="range" id="st" min="0" max="1.5" step="0.05" value="0.6"><small><span data-i18n="sth">Higher = more detail on faces and edges, less on the background.</span></small></div>
-  <label class="chk"><input type="checkbox" id="sm"> <span data-i18n="sm">Smooth noisy backgrounds (snow, grain)</span></label>
+  <label class="chk newOnly"><input type="checkbox" id="sm"> <span data-i18n="sm">Smooth noisy backgrounds (snow, grain)</span></label>
   <details>
     <summary><span data-i18n="adv">Advanced</span></summary>
-    <div class="row"><span style="font-weight:600"><span data-i18n="psz">Pixel size</span></span>
+    <div class="row newOnly"><span style="font-weight:600"><span data-i18n="psz">Pixel size</span></span>
       <div class="seg" id="sizes"><button>6</button><button>7</button><button>8</button><button aria-pressed="true">9</button><button>10</button><button>11</button><button>12</button></div>
       <small><span data-i18n="pszh">Recommended: 9 (tested in game). Smaller = sharper picture but longer code.</span></small></div>
     <div class="num"><label for="lim"><span data-i18n="lim">Character limit</span><span class="rec"><span data-i18n="recm">Recommended</span>: 17,400</span></label><input type="number" id="lim" min="1000" max="100000" step="100" value="17400"></div>
@@ -136,14 +146,6 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <li><span data-i18n="s3">Blank field? The code is too long or too wide. Under Advanced, lower the character limit or raise the pixel size.</span></li>
   </ol>
 </section>
-<section class="panel out" aria-label="Check or fix a banner code">
-  <h2 style="font-size:22px"><span data-i18n="fx">Check or fix a banner code</span></h2>
-  <p style="color:var(--mut);font-size:15px;margin:6px 0 10px"><span data-i18n="fxh">Paste any banner code, old or new. You see a preview and a list of problems. Press <b>Fix problems</b> and they go away. It uses the same settings as above (row spacing, field size, character limit).</span></p>
-  <textarea id="fxIn" placeholder="Paste a banner code here"></textarea>
-  <div class="field" style="margin-top:12px"><div class="empty" id="fxEmpty"><span data-i18n="fxE">The preview of the pasted code appears here</span></div><canvas id="fxPv" hidden></canvas></div>
-  <ul class="iss" id="fxIss"></ul>
-  <div class="bar"><button class="btn" id="fxBtn" disabled><span data-i18n="fxb">Fix problems</span></button><button class="btn2" id="fxCopy" type="button"><span data-i18n="fxc">Copy code</span></button><span class="msg" id="fxMsg" aria-live="polite"></span></div>
-</section>
 </main>
 <footer style="text-align:center;color:var(--mut);font-size:13px;padding:0 16px 28px"><span data-i18n="by">Made by</span> <b>crrowz</b> · <a href="https://github.com/crrrowz/dws-bio-banner" style="color:var(--accd)">GitHub</a></footer>
 
@@ -158,7 +160,7 @@ sub:'حوّل أي صورة لبانر ملوّن بوصف حسابك بـ <b>Da
 prev:'شلون راح يطلع بالوصف',empty:'اختار صورة حتى تشوفها هنا',
 drop:'اسحب صورة هنا، أو اضغط حتى تختار، أو الصقها (Ctrl+V)',
 px:'البكسلات:',len:'طول الكود:',segs:'تغييرات اللون:',set:'الإعدادات',
-enh:'تصليح الصورة',eOff:'بدون',eAuto:'تلقائي',eDark:'صورة غامقة',eBright:'صورة فاتحة',eFlat:'صورة باهتة',hOff:'الصورة تبقى مثل ما هي. الأحسن لصور الـ pixel art والصور الواضحة.',hAuto:'يقرر وحده حسب الإضاءة، وبشكل خفيف.',hDark:'يفتّح الصور الغامقة والليلية.',hBright:'يغمّق الصور الفاتحة أو المحروقة بالضوء.',hFlat:'يقوّي التباين والألوان للصور الباهتة.',recm:'المقترح',rst:'رجّع كل شي للمقترح',fxE:'معاينة الكود الملصوق تطلع هنا',fxc:'انسخ الكود',iNone:'ماكو مشاكل. هذا الكود يشتغل باللعبة الحالية.',iNo:'هذا مو كود بانر.',iLh:'المسافة بين الأسطر {a}%. من تحديث اللعبة (ديسمبر 2026) هذا يبين سطر واحد بس. لازم {b}%.',iLhM:'ماكو مسافة بين الأسطر بالكود، فالأسطر تطلع متباعدة.',iRows:'البانر بيه {a} سطر، والوصف هسه يبين {b} بس. الباقي يختفي.',iWide:'عرض الأسطر {a} بكسل، والوصف يتحمل {b}. الوصف كله يطلع فارغ.',iLong:'طول الكود {a} حرف، أكثر من الحد {b}. اللعبة ممكن ترفضه.',fxDone:'تصلّحت ✓ انسخه والصقه بالوصف',zm:'تقريب على الشخص أو الشعار',zmh:'البانر صغير جداً. قرّب حتى الشخص أو الشعار يملي البانر.',px2:'يمين ↔ يسار',py2:'فوق ↔ جوه',
+enh:'تصليح الصورة',eOff:'بدون',eAuto:'تلقائي',eDark:'صورة غامقة',eBright:'صورة فاتحة',eFlat:'صورة باهتة',hOff:'الصورة تبقى مثل ما هي. الأحسن لصور الـ pixel art والصور الواضحة.',hAuto:'يقرر وحده حسب الإضاءة، وبشكل خفيف.',hDark:'يفتّح الصور الغامقة والليلية.',hBright:'يغمّق الصور الفاتحة أو المحروقة بالضوء.',hFlat:'يقوّي التباين والألوان للصور الباهتة.',recm:'المقترح',rst:'رجّع كل شي للمقترح',fxE:'الصق كود بانر جوه حتى تشوفه هنا',tNew:'بانر جديد من صورة',tOld:'افحص أو صلّح كود',oldSet:'الفحص والتصليح يستخدمون هذي الإعدادات. حجم البكسل ياخذه من الكود الملصوق.',fxc:'انسخ الكود',iNone:'ماكو مشاكل. هذا الكود يشتغل باللعبة الحالية.',iNo:'هذا مو كود بانر.',iLh:'المسافة بين الأسطر {a}%. من تحديث اللعبة (ديسمبر 2026) هذا يبين سطر واحد بس. لازم {b}%.',iLhM:'ماكو مسافة بين الأسطر بالكود، فالأسطر تطلع متباعدة.',iRows:'البانر بيه {a} سطر، والوصف هسه يبين {b} بس. الباقي يختفي.',iWide:'عرض الأسطر {a} بكسل، والوصف يتحمل {b}. الوصف كله يطلع فارغ.',iLong:'طول الكود {a} حرف، أكثر من الحد {b}. اللعبة ممكن ترفضه.',fxDone:'تصلّحت ✓ انسخه والصقه بالوصف',zm:'تقريب على الشخص أو الشعار',zmh:'البانر صغير جداً. قرّب حتى الشخص أو الشعار يملي البانر.',px2:'يمين ↔ يسار',py2:'فوق ↔ جوه',
 lh:'المسافة بين الأسطر %',br:'الإضاءة',co:'التباين',sa:'قوة الألوان',st:'التفاصيل بالأماكن المزدحمة',
 sth:'أعلى = تفاصيل أكثر بالوجوه والحواف، وأقل بالخلفية.',sm:'نعّم الخلفيات المشوشة (ثلج، حبيبات)',
 adv:'متقدم',psz:'حجم البكسل',pszh:'المقترح: 9 (مجرّب باللعبة). أصغر = صورة أدق بس كود أطول.',
@@ -168,7 +170,7 @@ def:'القيم المقترحة مجرّبة باللعبة (بعد تحديث 
 code:'الكود',copy:'انسخ الكود',
 s1:'افتح بروفايلك باللعبة واضغط على مربع الوصف.',s2:'امسح النص القديم، والصق الكود، وأكّد.',
 s3:'إذا المربع طلع فارغ: الكود طويل أو عريض. من "متقدم" نزّل الحد الأقصى للأحرف أو كبّر حجم البكسل.',
-by:'من صنع',fx:'افحص أو صلّح كود بانر',fxh:'الصق أي كود بانر، قديم أو جديد. تشوف معاينة وقائمة بالمشاكل. اضغط <b>صلّح المشاكل</b> وتروح. يستخدم نفس الإعدادات اللي فوق (المسافة بين الأسطر، حجم المربع، حد الأحرف).',fxb:'صلّح المشاكل',fxph:'الصق كود البانر هنا',fxEmpty:'الصق كود أول شي',
+by:'من صنع',fx:'افحص أو صلّح كود بانر',fxh:'الصق أي كود بانر، قديم أو جديد. تشوف معاينة وقائمة بالمشاكل. اضغط <b>صلّح المشاكل</b> وتروح. يستخدم نفس الإعدادات اللي فوق (المسافة بين الأسطر، حجم المربع، حد الأحرف).',fxb:'صلّح المشاكل',fxph:'الصق كود البانر هنا (قديم أو جديد)',fxEmpty:'الصق كود أول شي',
 ph:'الكود يطلع هنا بعد ما تختار صورة',
 mFirst:'اختار صورة أول شي',mCopied:'انسخ ✓ هسه الصقه بالوصف',mSel:'الكود متحدد، اضغط Ctrl+C حتى تنسخه',
 mOver:'حتى بأقل عدد ألوان الكود أطول من الحد. من "متقدم" كبّر حجم البكسل أو صغّر عرض المربع.',other:'English'}};
@@ -178,12 +180,12 @@ mOver:'Even with the fewest colours the code is over the limit. Under Advanced, 
 let lang='en';
 function setLang(l){lang=l;const t=T[l];document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-i18n]').forEach(e=>{const v=t[e.dataset.i18n];if(v!=null)e.innerHTML=v});
-  $('code').placeholder=t.ph;$('fxIn').placeholder=t.fxph;$('fxMsg').textContent='';if(uiReady){enhHint();fxCheck()}$('lang').textContent=t.other;$('warn').textContent=t.mOver;$('msg').textContent='';
+  $('code').placeholder=t.ph;$('fxIn').placeholder=t.fxph;$('fxMsg').textContent='';if(uiReady){enhHint();refresh()}$('lang').textContent=t.other;$('warn').textContent=t.mOver;$('msg').textContent='';
   try{localStorage.setItem('dws-lang',l)}catch(e){}}
 $('lang').addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
 {let s=null;try{s=localStorage.getItem('dws-lang')}catch(e){}setLang(s||((navigator.language||'').startsWith('ar')?'ar':'en'))}
 const pv=$('pv'),pctx=pv.getContext('2d');
-let img=null,size=9,timer=0,last=null,enhMode='off';
+let img=null,size=9,timer=0,last=null,enhMode='off',mode='new';
 const REC={size:9,lim:17400,bw:1000,bh:125,lh:88,br:0,co:.1,sa:.2,st:.6,sm:false,cp:false,enh:'off'};
 
 // ---------- grid: crop + resize (3× supersample) + colour adjust ----------
@@ -294,10 +296,10 @@ function layout(){
 
 function run(){
   markChanged();
+  if(mode==='old'){fxCheck();return}
   ['br','co','sa','st'].forEach(id=>$(id+'O').textContent=$(id).value);
   $('zmO').textContent=(+$('zm').value).toFixed(1)+'×';$('pxO').textContent=$('px').value+'%';$('pyO').textContent=$('py').value+'%';
   const lim=Math.max(500,parseInt($('lim').value,10)||17400);$('limO').textContent=lim.toLocaleString('en-US');
-  if(uiReady)fxCheck();
   if(!img)return;
   const L=layout();$('zRow').hidden=false;$('pxRow').hidden=!L.canX;$('pyRow').hidden=!L.canY;
   const g=makeGrid(L.crop,L.W,L.H,{mode:enhMode,smooth:$('sm').checked,br:+$('br').value,co:+$('co').value,sa:+$('sa').value});
@@ -331,11 +333,11 @@ const dr=$('drop');
 ['dragover','dragenter'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.add('on')}));
 ['dragleave','drop'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove('on')}));
 dr.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
-document.addEventListener('paste',e=>{const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it)load(it.getAsFile())});
+document.addEventListener('paste',e=>{if(mode==='old')return;const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it)load(it.getAsFile())});
 ['br','co','sa','st','zm','px','py','sm','lim','bw','bh','lh','cp'].forEach(id=>$(id).addEventListener('input',later));
 $('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setSize(+b.textContent);later()});
 $('copy').addEventListener('click',async()=>{
-  const t=$('code');if(!t.value){$('msg').textContent=T[lang].mFirst;return}
+  const t=$('code');if(!t.value){$('msg').textContent=mode==='old'?T[lang].fxEmpty:T[lang].mFirst;return}
   try{await navigator.clipboard.writeText(t.value);$('msg').textContent=T[lang].mCopied}
   catch(err){t.select();$('msg').textContent=T[lang].mSel}
 });
@@ -369,7 +371,7 @@ function analyse(v){
   return {p,sz,F,W,H,lim,iss};
 }
 function drawFx(a){
-  const c=$('fxPv'),x=c.getContext('2d'),W=Math.max(a.W,a.F.W),H=Math.max(a.H,a.F.H),cell=Math.max(3,Math.floor(1400/W));
+  const c=pv,x=pctx,W=Math.max(a.W,a.F.W),H=Math.max(a.H,a.F.H),cell=Math.max(3,Math.floor(1400/W));
   c.width=W*cell;c.height=H*cell;x.fillStyle='rgb('+FIELD+')';x.fillRect(0,0,c.width,c.height);
   a.p.rows.forEach((r,y)=>{let px=0;r.forEach(s=>{x.fillStyle='rgb('+s.c+')';x.fillRect(px*cell,y*cell,s.n*cell,cell);px+=s.n})});
   // what the game will not show: shade it and mark the edge
@@ -379,15 +381,19 @@ function drawFx(a){
   x.strokeStyle='#e0402a';x.lineWidth=Math.max(2,cell/3);x.setLineDash([cell*2,cell]);
   if(a.H>a.F.H){x.beginPath();x.moveTo(0,a.F.H*cell);x.lineTo(c.width,a.F.H*cell);x.stroke()}
   if(a.W>a.F.W){x.beginPath();x.moveTo(a.F.W*cell,0);x.lineTo(a.F.W*cell,a.F.H*cell);x.stroke()}
-  c.hidden=false;$('fxEmpty').hidden=true;
+  x.setLineDash([]);c.hidden=false;$('empty').hidden=true;
 }
 let fxLast=null;
+function clearOut(){pv.hidden=true;$('empty').hidden=false;$('code').value='';['sz','len','segs'].forEach(k=>$(k).textContent='-');$('mbar').style.width='0';$('mbar').classList.remove('over');$('warn').hidden=true}
 function fxCheck(){
   const v=$('fxIn').value.trim(),ul=$('fxIss');ul.innerHTML='';fxLast=null;$('fxBtn').disabled=true;
-  if(!v){$('fxPv').hidden=true;$('fxEmpty').hidden=false;return}
+  if(!v){clearOut();return}
   const a=analyse(v),li=(cls,t)=>{const e=document.createElement('li');e.className=cls;e.textContent=t;ul.appendChild(e)};
-  if(a.bad){li('bad',T[lang].iNo);$('fxPv').hidden=true;$('fxEmpty').hidden=false;return}
+  if(a.bad){clearOut();li('bad',T[lang].iNo);return}
   fxLast=a;drawFx(a);
+  $('code').value=v;$('sz').textContent=a.W+' × '+a.H;$('len').textContent=v.length.toLocaleString('en-US');
+  $('segs').textContent=a.p.rows.reduce((n,r)=>n+r.length,0).toLocaleString('en-US');
+  $('mbar').style.width=Math.min(100,v.length/a.lim*100)+'%';$('mbar').classList.toggle('over',v.length>a.lim);$('warn').hidden=true;
   if(!a.iss.length)li('ok',T[lang].iNone);else a.iss.forEach(i=>li('bad',i.t));
   $('fxBtn').disabled=!a.iss.length;
 }
@@ -405,8 +411,10 @@ function fixCode(a){
 let fxT=0;
 $('fxIn').addEventListener('input',()=>{clearTimeout(fxT);$('fxMsg').textContent='';fxT=setTimeout(fxCheck,200)});
 $('fxBtn').addEventListener('click',()=>{if(!fxLast||!fxLast.iss.length)return;$('fxIn').value=fixCode(fxLast);fxCheck();$('fxMsg').textContent=T[lang].fxDone});
-$('fxCopy').addEventListener('click',async()=>{const t=$('fxIn'),m=$('fxMsg');if(!t.value.trim()){m.textContent=T[lang].fxEmpty;return}
-  try{await navigator.clipboard.writeText(t.value.trim());m.textContent=T[lang].mCopied}catch(err){t.select();m.textContent=T[lang].mSel}});
+function refresh(){if(mode==='old'){markChanged();fxCheck()}else if(img)run();else{clearOut();markChanged()}}
+function setMode(m){mode=m;document.body.classList.toggle('mode-old',m==='old');
+  $('tNew').setAttribute('aria-pressed',m==='new');$('tOld').setAttribute('aria-pressed',m==='old');$('msg').textContent='';$('fxMsg').textContent='';refresh()}
+$('tNew').addEventListener('click',()=>setMode('new'));$('tOld').addEventListener('click',()=>setMode('old'));
 uiReady=true;setEnh('off');
 run();
 }

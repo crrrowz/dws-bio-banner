@@ -1,6 +1,6 @@
 # AI image prompt: make a picture that converts perfectly
 
-The bio banner is a tiny grid: **137 × 16 pixels** at the default size (155 × 18 at pixel size 8; it was 140 × 25 before the December 2026 game update), and the code length only allows roughly **one colour change every 4 pixels**. A normal photo has thousands of colours and fine detail, so it turns blurry, and small things like eyes or glasses vanish.
+The bio banner is a tiny grid: **137 × 16 pixels** at the default size (155 × 17 at pixel size 8; it was 140 × 25 before the December 2026 game update), and the code length only allows roughly **one colour change every 4 pixels**. A normal photo has thousands of colours and fine detail, so it turns blurry, and small things like eyes or glasses vanish.
 
 The fix is to ask the AI for **pixel art drawn on that exact grid**, the way old 16-bit game sprites were drawn: big flat colours, a dark outline, and the important details (eyes, glasses, mouth, weapon) **drawn bigger than real life** so they still show at 16 pixels tall.
 
@@ -49,7 +49,7 @@ Style: max 16 flat colours, thick dark outline, high contrast, no gradients, no 
 - **Detail on busy areas: 1.0 – 1.5** (spends more of the code on the face and small details, less on the background).
 - **Smoothing: off** (it erases 1-pixel details like eye highlights and glasses frames).
 - **Photo fix: Off**, brightness, contrast and colour at **0** (the colours are already clean).
-- Pixel size **9** (the 137 × 16 grid the prompt uses). If you use pixel size 8, change the prompt to "155 x 18 grid, scaled 20x, 3100 x 360 pixels" and "11 of the 18 pixels".
+- Pixel size **9** (the 137 × 16 grid the prompt uses). If you use pixel size 8, change the prompt to "155 x 17 grid, scaled 20x, 3100 x 340 pixels" and "10 of the 17 pixels".
 
 ## For real photos
 

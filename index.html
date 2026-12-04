@@ -277,9 +277,15 @@ function segRow(g,w,y,lam){
 }
 const encode=(g,w,lam)=>Array.from({length:g.H},(_,y)=>segRow(g,w,y,lam));
 // row spacing that gives square pixels for a pixel size (from the step model below); the field can override it
-const lhAuto=sz=>Math.round(29.33+528/sz);   // 88% at size 9, 95% at 8, 105% at 7, 117% at 6
-const lhNow=(sz=size)=>{const v=parseInt($('lh').value,10);return isNaN(v)?lhAuto(sz):Math.max(1,Math.min(300,v))};
-const head=(sz=size)=>'<size='+sz+'><mspace=0.5em><line-height='+lhNow(sz)+'%>';
+// Row spacing. Measured in game: a row moves down by (line-height in em) x size - 7.1 font units, and 100% = 1.465 em.
+// Internally it is kept as a percent; the code writes em, which the game treats the same at every pixel size.
+const EM_PER_PCT=1.465/100,ROW_OFF=7.1;
+const lhAuto=sz=>(.5*sz+ROW_OFF)/(EM_PER_PCT*sz);            // square pixels: one row = one pixel width (0.5 em)
+const lhNow=(sz=size)=>{const v=parseFloat($('lh').value);return isNaN(v)?lhAuto(sz):Math.max(1,Math.min(300,v))};
+const emOf=pct=>(pct*EM_PER_PCT).toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
+const head=(sz=size)=>'<size='+sz+'><mspace=0.5em><line-height='+emOf(lhNow(sz))+'em>';
+function pctFromTag(m,sz){if(!m)return null;const v=+m[1],u=(m[2]||'').toLowerCase();
+  return u==='%'?v:u==='em'?v/EM_PER_PCT:v/(EM_PER_PCT*sz)}
 const hx=v=>v.toString(16).toUpperCase().padStart(2,'0');
 // since the update the colour block of the last row hangs ~3 rows low, so the last picture row looks stretched.
 // An extra row in the bio's own background colour covers that overhang and is invisible itself.
@@ -303,14 +309,17 @@ function fit(g,w,cp,target,sz){
 // the colour block of the last row hangs about 2 rows lower since the update
 // ---------- the game's bio field, measured from screenshots after the December 2026 update ----------
 // units: the game's text units; one pixel (one space) is 0.8 x size wide.
-const REAL={FW:1002,CAP:141,GEN:138};   // CAP: lowest visible block edge (game shows 139.8, hides 147.8); GEN: what the maker fills, with a small safety margin
+const REAL={FW:1002};
+// how far down (from the first row's top) a row's block may reach and still be shown; the game hides whole rows past it.
+// it grows with the pixel size (bigger text sits lower in the box): size 6 shows up to ~126, size 9 up to ~139.
+const capOf=sz=>104+3.8*sz,genOf=sz=>capOf(sz)-2;
 const BOX={W:1050,H:147,PL:26,PT:8};   // the whole grey bio box around the text area (measured)       // what really fits: row width, height from the first row's top to the lowest visible block
 // row-to-row distance in units, fitted to in-game measurements at sizes 8 and 9 and spacings 32-100%:
 // it grows with size x spacing minus a fixed offset (so small spacings make rows go upward)
-const stepU=(sz,lh)=>.02727*sz*lh-14.4;   // fits: size 9 at 80/88/91/92/100%, size 8 at 70/88%
+const stepU=(sz,lh)=>(lh*EM_PER_PCT*sz-ROW_OFF)*1.6;   // in field units (1 unit = 0.625 font units); fits sizes 6/8/9
 const hbU=sz=>2.32*sz;               // a row's colour block is ~2.9 pixels tall; the next row paints over all but its top
 function lineCount(capU,sz,lh){const st=stepU(sz,lh);return st<=0?1:Math.max(1,Math.floor((capU-hbU(sz))/st+1e-6)+1)}
-function fieldGrid(sz){const bw=REAL.FW-2,bh=REAL.GEN,cw=.8*sz;   // the game's field, fixed
+function fieldGrid(sz){const bw=REAL.FW-2,bh=genOf(sz),cw=.8*sz;   // the game's field, fixed
   // every row ends with an invisible '.', so it needs one cell more than its pixels; a row that does not fit wraps onto two lines.
   // the last line is the hidden cover row, so the picture gets one line less than what fits.
   const st=stepU(sz,lhNow(sz));
@@ -377,23 +386,23 @@ function run(){
 }
 // draws a code the way the game paints it: real field size, row overlap, tall last block, wrapping, hidden rows
 function parseRaw(v){
-  const sm=v.match(/<size=([\d.]+)/i),lm=v.match(/<line-height=(-?[\d.]+)%?/i);
+  const sm=v.match(/<size=([\d.]+)/i),lm=v.match(/<line-height=(-?[\d.]+)(%|em|px)?/i);
   const rows=v.split(/<br>/i).map(r=>{const segs=[],re=/<mark=#([0-9a-f]{6})(?:[0-9a-f]{2})?>( *)/gi;let m;
     while((m=re.exec(r))){if(m[2].length)segs.push({c:[0,2,4].map(i=>parseInt(m[1].substr(i,2),16)),n:m[2].length})}
     return segs}).filter((r,i,a)=>r.length||i<a.length-1);
-  return {sz:sm?+sm[1]:16,lh:lm?+lm[1]:120,rows};
+  const sz=sm?+sm[1]:16;return {sz,lh:lm?pctFromTag(lm,sz):120,rows};
 }
 function simulate(v){
   const p=parseRaw(v),cw=.8*p.sz,st=stepU(p.sz,p.lh),hb=hbU(p.sz),lines=[];let wrapped=0;
   p.rows.forEach(r=>{const w=r.reduce((n,s)=>n+s.n,0);lines.push(r);if((w+1)*cw>REAL.FW+.01){wrapped++;lines.push([])}});
   const ys=lines.map((_,i)=>i*st),y0=Math.min(0,...ys);let vis=0;
-  while(vis<lines.length&&ys[vis]-y0+hb<=REAL.CAP+.01)vis++;
+  const cap=capOf(p.sz);while(vis<lines.length&&ys[vis]-y0+hb<=cap+.01)vis++;
   const k=1400/BOX.W;pv.width=1400;pv.height=Math.round(BOX.H*k);pctx.imageSmoothingEnabled=false;
   pctx.fillStyle='rgb('+FIELD+')';pctx.fillRect(0,0,pv.width,pv.height);
   const paint=(r,yU)=>{let x=0;const y=Math.round((yU+BOX.PT)*k),h=Math.round(hb*k);
     r.forEach(s=>{if(x*cw<REAL.FW){pctx.fillStyle='rgb('+s.c+')';pctx.fillRect(Math.round((x*cw+BOX.PL)*k),y,Math.ceil(Math.min(s.n*cw,REAL.FW-x*cw)*k),h)}x+=s.n})};
   // seen in the game: once rows wrap, the field jumps to the end and only the last row shows, at the bottom
-  if(wrapped){const r=[...p.rows].reverse().find(r=>!(r.length===1&&r[0].c.join()===FIELD.join()))||[];paint(r,REAL.CAP-hb);vis=0}
+  if(wrapped){const r=[...p.rows].reverse().find(r=>!(r.length===1&&r[0].c.join()===FIELD.join()))||[];paint(r,cap-hb);vis=0}
   else for(let i=0;i<vis;i++)paint(lines[i],ys[i]-y0);
   pv.hidden=false;$('empty').hidden=true;
   const hidden=wrapped?0:lines.length-vis,m=[],t=T[lang];
@@ -427,7 +436,7 @@ function enhHint(){$('enhH').textContent=T[lang]['h'+enhMode[0].toUpperCase()+en
 function setEnh(m){enhMode=m;document.querySelectorAll('#enh button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false'));enhHint()}
 $('enh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setEnh(b.dataset.m);later()});
 function setSize(n){size=n;document.querySelectorAll('#sizes button').forEach(x=>x.setAttribute('aria-pressed',+x.textContent===n?'true':'false'))}
-function markChanged(){['lim'].forEach(k=>$(k).classList.toggle('chg',+$(k).value!==REC[k]));$('lh').classList.toggle('chg',$('lh').value!=='');$('lhA').textContent=lhAuto(size);$('lh').placeholder=(T[lang].auto||'auto')+' '+lhAuto(size);
+function markChanged(){['lim'].forEach(k=>$(k).classList.toggle('chg',+$(k).value!==REC[k]));$('lh').classList.toggle('chg',$('lh').value!=='');$('lhA').textContent=lhAuto(size).toFixed(1);$('lh').placeholder=(T[lang].auto||'auto')+' '+lhAuto(size).toFixed(1);
   const m=[],t=T[lang];if($('lh').value!==''&&Math.abs(lhNow()-lhAuto(size))>3)m.push(t.wLh);
   $('warn2').textContent=m.join(' ');$('warn2').hidden=!m.length}
 $('rst').addEventListener('click',()=>{['lim','lh','br','co','sa','st'].forEach(k=>$(k).value=REC[k]);
@@ -437,19 +446,19 @@ $('rst').addEventListener('click',()=>{['lim','lh','br','co','sa','st'].forEach(
 // ---------- check or fix a banner code ----------
 const FIELD=[204,190,174];
 function parseCode(v){
-  const sm=v.match(/<size=([\d.]+)/i),lm=v.match(/<line-height=(-?[\d.]+)%?/i);
+  const sm=v.match(/<size=([\d.]+)/i),lm=v.match(/<line-height=(-?[\d.]+)(%|em|px)?/i);
   const rows=v.split(/<br>/i).map(r=>{const segs=[],re=/<mark=#([0-9a-f]{6})(?:[0-9a-f]{2})?>( *)/gi;let m;
     while((m=re.exec(r))){if(m[2].length)segs.push({c:[0,2,4].map(i=>parseInt(m[1].substr(i,2),16)),n:m[2].length})}
     return segs}).filter((r,i,a)=>r.length||i<a.length-1);
   const L=rows[rows.length-1],cover=rows.length>1&&L.length===1&&L[0].c.join()===FIELD.join();if(cover)rows.pop();
-  return {sz:sm?+sm[1]:null,lh:lm?+lm[1]:null,rows,cover,cp:/<mark=#[0-9a-f]{8}>/i.test(v)};
+  return {sz:sm?+sm[1]:null,lh:lm?pctFromTag(lm,sm?+sm[1]:9):null,rows,cover,cp:/<mark=#[0-9a-f]{8}>/i.test(v)};
 }
 const fmt=(k,a,b)=>T[lang][k].replace('{a}',a).replace('{b}',b);
 function analyse(v){
   if(!/<mark=#[0-9a-f]{6}/i.test(v))return {bad:true};
   const p=parseCode(v),sz=p.sz||9,F=fieldGrid(sz),lim=Math.max(500,parseInt($('lim').value,10)||REC.lim);
   const W=Math.max(0,...p.rows.map(r=>r.reduce((n,s)=>n+s.n,0))),H=p.rows.length,iss=[];
-  if(p.lh==null)iss.push({k:'lh',t:fmt('iLhM')});else if(Math.abs(p.lh-lhNow(sz))>2)iss.push({k:'lh',t:fmt('iLh',p.lh,lhNow(sz))});
+  if(p.lh==null)iss.push({k:'lh',t:fmt('iLhM')});else if(Math.abs(p.lh-lhNow(sz))>2)iss.push({k:'lh',t:fmt('iLh',Math.round(p.lh),Math.round(lhNow(sz)))});
   if(!p.cover)iss.push({k:'cover',t:fmt('iCov')});
   if(H>F.H)iss.push({k:'rows',t:fmt('iRows',H,F.H)});
   if(W>F.W)iss.push({k:'wide',t:fmt('iWide',W,F.W)});

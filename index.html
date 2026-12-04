@@ -98,7 +98,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
       <div class="seg" id="sizes"><button>6</button><button>7</button><button>8</button><button aria-pressed="true">9</button><button>10</button><button>11</button><button>12</button></div>
       <small><span data-i18n="pszh">9 is tested in game. Smaller = sharper picture but longer code.</span></small></div>
     <div class="num"><label for="lim"><span data-i18n="lim">Character limit</span></label><input type="number" id="lim" min="1000" max="100000" step="100" value="17400"></div>
-    <div class="num"><label for="bw"><span data-i18n="bw">Field width</span></label><input type="number" id="bw" min="300" max="2000" step="5" value="1010"></div>
+    <div class="num"><label for="bw"><span data-i18n="bw">Field width</span></label><input type="number" id="bw" min="300" max="2000" step="5" value="1000"></div>
     <div class="num"><label for="bh"><span data-i18n="bh">Field height</span></label><input type="number" id="bh" min="50" max="600" step="5" value="125"></div>
     <div class="num"><label for="lh"><span data-i18n="lh">Row spacing %</span></label><input type="number" id="lh" min="5" max="200" step="1" value="88"></div>
     <label class="chk"><input type="checkbox" id="cp"> <span data-i18n="cp">Compatibility mode (#RRGGBBFF + &lt;/mark&gt;, longer code)</span></label>
@@ -256,7 +256,7 @@ function fit(g,w,cp,target){
 
 // ---------- layout: one space = one pixel, 0.8 × size wide and tall ----------
 function layout(){
-  const bw=+$('bw').value||1010,bh=+$('bh').value||125,px=.8*size;
+  const bw=+$('bw').value||1000,bh=+$('bh').value||125,px=.8*size;
   const W=Math.max(8,Math.floor(bw/px)),maxH=Math.max(2,Math.floor(bh/px)-2);
   const fa=W/maxH,z=+$('zm').value||1;
   const cw=Math.min(img.width,img.width/z),ch=Math.min(img.height,cw/fa);
